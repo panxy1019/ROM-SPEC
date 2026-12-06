@@ -1,0 +1,37 @@
+{
+  "native": [
+    "P2-R1-eager-native-001",
+    "P2-R2-graph-native-s1-001",
+    "P2-R2-native-fi-n1-001",
+    "P2-R2-native-fi-page16-n1-001"
+  ],
+  "dflash": [
+    "P2-R1-eager-dflash-001",
+    "P2-R2-graph-dflash-s1-001",
+    "P2-R2-dflash-q12-n1-001",
+    "P2-R2-dflash-q8-n1-001"
+  ],
+  "eagle3": [
+    "P2-R1-eager-eagle3-001",
+    "P2-R2-graph-eagle3-v2-s1-001",
+    "P2-R2-eagle3-tree-n1-001"
+  ],
+  "rom": [
+    "P2-R1-eager-rom8-001",
+    "P2-R1-eager-rom16-001",
+    "P2-R1-eager-rom28-001",
+    "P2-R2-graph-rom8-s1-001",
+    "P2-R2-rom8-draftgraph-n1-001",
+    "P2-R2-rom8-bothgraph-n1-001",
+    "P2-R2-rom8-compact-n1-001",
+    "P2-R2-rom8-device-geometry-n1-001",
+    "P2-R2-rom8-fused-n1-001",
+    "P2-R2-rom8-packed-commit-n1-001",
+    "P2-R2-rom6-eager-n1-001",
+    "P2-R2-rom4-eager-n1-001",
+    "P2-R2-rom6-cumulative-n1-001",
+    "P2-R2-rom8-cumulative-n1-001",
+    "P2-R2-rom8-device-stable-n1-001",
+    "P2-R2-rom6-cumulative-graph-n1-001"
+  ]
+}

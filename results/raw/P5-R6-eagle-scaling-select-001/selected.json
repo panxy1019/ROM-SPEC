@@ -1,0 +1,77 @@
+{
+  "winner": {
+    "run": "P5-R6-eagle-dev-d50-operator-q6-001",
+    "family": "rom",
+    "arm": "pod_eagle",
+    "flags": [
+      "--phase5-eagle-student",
+      "results/raw/P5-R6-eagle-fit-d50-001/operator-best.pt",
+      "--phase5-eagle-basis",
+      "results/raw/P5-R1-dspark-teacher-head-001/target_context_basis.pt",
+      "--phase5-eagle-tree",
+      "4",
+      "2",
+      "6",
+      "--phase5-target-graph"
+    ],
+    "by_width_relative_native": {
+      "1": 1.7382317022736236,
+      "4": 1.3644341200364072,
+      "16": 0.9637780145423891
+    },
+    "score": 1.3172829911341946,
+    "measured_sha256": "7f7a47865e5ee021d5593498ad483e02b1b3f99a96b3f4ba27d2af67d8ace7ae"
+  },
+  "alternatives": [
+    {
+      "run": "P5-R6-eagle-dev-d50-operator-q6-001",
+      "family": "rom",
+      "arm": "pod_eagle",
+      "flags": [
+        "--phase5-eagle-student",
+        "results/raw/P5-R6-eagle-fit-d50-001/operator-best.pt",
+        "--phase5-eagle-basis",
+        "results/raw/P5-R1-dspark-teacher-head-001/target_context_basis.pt",
+        "--phase5-eagle-tree",
+        "4",
+        "2",
+        "6",
+        "--phase5-target-graph"
+      ],
+      "by_width_relative_native": {
+        "1": 1.7382317022736236,
+        "4": 1.3644341200364072,
+        "16": 0.9637780145423891
+      },
+      "score": 1.3172829911341946,
+      "measured_sha256": "7f7a47865e5ee021d5593498ad483e02b1b3f99a96b3f4ba27d2af67d8ace7ae"
+    },
+    {
+      "run": "P5-R6-eagle-dev-d50-operator-q4-001",
+      "family": "rom",
+      "arm": "pod_eagle",
+      "flags": [
+        "--phase5-eagle-student",
+        "results/raw/P5-R6-eagle-fit-d50-001/operator-best.pt",
+        "--phase5-eagle-basis",
+        "results/raw/P5-R1-dspark-teacher-head-001/target_context_basis.pt",
+        "--phase5-eagle-tree",
+        "3",
+        "1",
+        "4",
+        "--phase5-target-graph"
+      ],
+      "by_width_relative_native": {
+        "1": 1.6356938916205372,
+        "4": 1.341782799774228,
+        "16": 1.033902385253158
+      },
+      "score": 1.3140783590565972,
+      "measured_sha256": "75edf3da18fdc09548eb1b20578abce4dbef65942449dcebbff937e5ed0d0ca8"
+    }
+  ],
+  "excluded": {},
+  "reference": "P5-R1-geometry-native-001",
+  "reference_sha256": "318c6462b567cfeaf05faca28195f0482a59b5485630903c924bb8c586139fcd",
+  "scope": "Select physical geometry from short development timing before reading scaling-panel output."
+}

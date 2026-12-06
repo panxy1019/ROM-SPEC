@@ -1,0 +1,8 @@
+model,horizon,exact_anchor,fit_matched_problems,calibration_matched_problems,heldout_matched_problems,heldout_error_observations,finite_estimates,unestimable,realized_linf_median,realized_linf_p90,predicted_epsilon_median,predicted_epsilon_p90,covered_finite,teacher_fp32_agreement,dynamic_top1_matched,projection_oracle_top1_matched,projection_oracle_top1_all,projection_oracle_all_n,position_gate_pass,reachable_gate_pass,reachable_gate_correct,reachable_gate_incorrect,status
+qwen,1,True,0,0,0,0,0,0,,,,,0,0,0,0,27,48,0,0,0,0,exact anchor
+qwen,2,False,128,48,48,48,48,0,0.0,18.35181427001953,47.635643005371094,123.53626251220703,48,48,25,35,35,48,1,1,1,0,finite estimates available
+qwen,3,False,128,48,48,48,48,0,14.063152313232422,20.597450256347656,87.06253814697266,152.08978271484375,48,48,13,33,33,48,2,1,1,0,finite estimates available
+qwen,4,False,127,48,48,48,48,0,13.424100875854492,19.928340911865234,79.84963989257812,176.23385620117188,48,48,11,33,33,48,0,0,0,0,finite estimates available
+qwen,5,False,127,48,48,48,48,0,11.117881774902344,19.201215744018555,105.71827697753906,179.23411560058594,48,48,17,31,31,48,0,0,0,0,finite estimates available
+qwen,6,False,127,48,48,48,48,0,13.662537574768066,26.007549285888672,119.2981185913086,237.7774658203125,48,48,14,32,32,48,0,0,0,0,finite estimates available
+qwen,7,False,127,47,48,48,48,0,13.616120338439941,26.218461990356445,120.33314514160156,266.1000671386719,47,48,12,35,35,48,0,0,0,0,finite estimates available

@@ -1,0 +1,100 @@
+{
+  "depth": 6,
+  "alpha": 0.1,
+  "caps": [
+    1,
+    2,
+    4
+  ],
+  "rom": "artifacts/qwen-scaled.pt",
+  "rom_sha256": "51318d0ec0284750cc333cc48af744c55fdbe961b6205c80704b10d34384d269",
+  "calibration_order": 45,
+  "multiplier": 46.16110813003413,
+  "results": {
+    "fit": {
+      "problems": 128,
+      "jointly_covered_problems": 128,
+      "any_cap": 18,
+      "rows": [
+        {
+          "split": "fit",
+          "cap": 1,
+          "positions": 764,
+          "certified": 8,
+          "disagree_with_recorded_bf16": 0
+        },
+        {
+          "split": "fit",
+          "cap": 2,
+          "positions": 764,
+          "certified": 12,
+          "disagree_with_recorded_bf16": 0
+        },
+        {
+          "split": "fit",
+          "cap": 4,
+          "positions": 764,
+          "certified": 16,
+          "disagree_with_recorded_bf16": 0
+        }
+      ]
+    },
+    "calibration": {
+      "problems": 48,
+      "jointly_covered_problems": 45,
+      "any_cap": 8,
+      "rows": [
+        {
+          "split": "calibration",
+          "cap": 1,
+          "positions": 287,
+          "certified": 5,
+          "disagree_with_recorded_bf16": 0
+        },
+        {
+          "split": "calibration",
+          "cap": 2,
+          "positions": 287,
+          "certified": 7,
+          "disagree_with_recorded_bf16": 0
+        },
+        {
+          "split": "calibration",
+          "cap": 4,
+          "positions": 287,
+          "certified": 7,
+          "disagree_with_recorded_bf16": 0
+        }
+      ]
+    },
+    "heldout": {
+      "problems": 48,
+      "jointly_covered_problems": 47,
+      "any_cap": 4,
+      "rows": [
+        {
+          "split": "heldout",
+          "cap": 1,
+          "positions": 288,
+          "certified": 2,
+          "disagree_with_recorded_bf16": 0
+        },
+        {
+          "split": "heldout",
+          "cap": 2,
+          "positions": 288,
+          "certified": 2,
+          "disagree_with_recorded_bf16": 0
+        },
+        {
+          "split": "heldout",
+          "cap": 4,
+          "positions": 288,
+          "certified": 4,
+          "disagree_with_recorded_bf16": 0
+        }
+      ]
+    }
+  },
+  "scale_kind": "Half erosion of draft margin to the best full-vocabulary token outside the cap"
+}

@@ -1,0 +1,5 @@
+[sglang.srt.plugins]
+rom_spec_icml = benchmarks.next_sglang_rom:register
+rom_serving_compat = benchmarks.next_sglang_compat:configure
+rom_lifecycle = benchmarks.next_sglang_lifecycle:register
+rom_profile = benchmarks.next_sglang_rom_profile:register

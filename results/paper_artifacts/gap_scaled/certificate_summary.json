@@ -1,0 +1,39 @@
+{
+  "alpha": 0.1,
+  "max_horizon": 8,
+  "models": {
+    "qwen": {
+      "artifact": "artifacts/qwen-scaled-state-cert-gap-erosion.pt",
+      "calibration_order": 45,
+      "error_multiplier": 4997.979629103287,
+      "fit_problems": 128,
+      "calibration_problems": 48,
+      "supported_slots": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "heldout_problems": 48,
+      "finite_heldout_problems": 48,
+      "finite_covered_problems": 47,
+      "matched_positions": 96,
+      "finite_positions": 96,
+      "covered_finite_positions": 95,
+      "recorded_teacher_greedy_matches": 48,
+      "gate_approved": 14,
+      "gate_incorrect": 0,
+      "projection_oracle_all_top1": 260,
+      "projection_oracle_all_n": 384,
+      "projection_oracle_matched_top1": 69
+    }
+  },
+  "target_error": "Half the positive loss of ROM top-one logit gap against the strongest target competitor",
+  "error_kind": "gap-erosion",
+  "target_acceptance": "recorded BF16 teacher greedy agreement at a matched prefix",
+  "bootstrap": "95% percentile intervals by resampling held-out problem IDs. Requires two represented problems."
+}

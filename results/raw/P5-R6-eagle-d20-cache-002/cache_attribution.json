@@ -1,0 +1,441 @@
+{
+  "volume": "d20",
+  "teacher_package": {
+    "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-eagle-official-package-001/official_eagle.json",
+    "sha256": "8a8c2d1d0bea9e20deb7f95cbb2de610dc1259c2d21f46d43852430f7a421761",
+    "bytes": 474,
+    "run": "P5-R2-eagle-official-package-001",
+    "code_commit": "4c2b9762d77ff25fca5b073150b13210a4320915",
+    "command_sha256": "198cd32a54b0d6805804ae1b28b15eb6ebac315e53306ad8f357667d2bbdf2bd"
+  },
+  "teacher_config": {
+    "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-eagle-official-package-001/model/config.json",
+    "sha256": "225bd346a9794efae2bf3762eedeac82bb7ea3d58feb37ed81c730c324e4f0e5",
+    "bytes": 1293
+  },
+  "selected_official_eagle": {
+    "selection": {
+      "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R4-native-official-eagle-select-001/selected.json",
+      "sha256": "dfb4907e605f5c0ae01485915fdaecfa279aeaf88a1b605c0f5131fdcf1fc387",
+      "bytes": 3077,
+      "run": "P5-R4-native-official-eagle-select-001",
+      "code_commit": "1ecba5d23fb1891359ba0b1883de404091d75bf9",
+      "command_sha256": "651f4dfb10c003c87982e747282f5f151b6a17d3cf992b163369f751f5b9cd99"
+    },
+    "raw": {
+      "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-eagle-official-314-002/horizon_results.json",
+      "sha256": "f621016c4d3861e7846ea43483c1ccf443a2103fe4b2d5690b8fa39f0384477b",
+      "bytes": 392129
+    },
+    "tree": [
+      3,
+      1,
+      4
+    ]
+  },
+  "widths": [
+    {
+      "width": 4,
+      "tree": [
+        3,
+        1,
+        4
+      ],
+      "gpu": [
+        "NVIDIA A40",
+        "8.6",
+        "550.54.15",
+        "49140 MiB"
+      ],
+      "pair": {
+        "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R6-eagle-d20-pair-q4-001/paired_horizons.json",
+        "sha256": "30fe9394baf9b4f1e5cb5090f951af58409709aab61b4ef372694744e30e97a4",
+        "bytes": 53455,
+        "run": "P5-R6-eagle-d20-pair-q4-001",
+        "code_commit": "550a4e22b75256057b80bf9a6071f8e8ee1cce97",
+        "command_sha256": "0b35cdd8d91c9d14ff40c0e3a5aacc4c93af78e0f1097801046e62768937c654"
+      },
+      "compact_graph_receipt": {
+        "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R6-eagle-dev-d20-operator-q4-001/drafter_graph.jsonl",
+        "sha256": "cd386ad544568e78911465961dad2ea13fbaf3c32cfa1e3a64663615084c9315",
+        "bytes": 1415
+      },
+      "raw": {
+        "d20_operator": {
+          "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R6-eagle-dev-d20-operator-q4-001/horizon_results.json",
+          "sha256": "0a6e4bcf11f2b3ced9e8ab25e522931aaecb094ebf9e03f68dd7ce17055530b4",
+          "bytes": 392397
+        },
+        "matched_official_eagle": {
+          "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-eagle-official-314-002/horizon_results.json",
+          "sha256": "f621016c4d3861e7846ea43483c1ccf443a2103fe4b2d5690b8fa39f0384477b",
+          "bytes": 392129
+        },
+        "dspark": {
+          "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-dspark-live-original-001/horizon_results.json",
+          "sha256": "4932d9a06443fae0ba1b037671d7e940eef9e19b03487570a71867ce7b1f6216",
+          "bytes": 378980
+        }
+      },
+      "target_kv": {
+        "slots": 94946,
+        "logged_K": 6.52,
+        "logged_V": 6.52
+      },
+      "official_draft_kv": {
+        "slots": 94946,
+        "logged_K": 0.18,
+        "logged_V": 0.18
+      },
+      "official_draft_logical_bf16_bytes": 388898816,
+      "compact_history": 512,
+      "compact_parameters_bf16_bytes": 273768962,
+      "compact_committed_state_bytes": 17965056,
+      "cells": [
+        {
+          "batch": 1,
+          "compact_max_mib": 31442.1875,
+          "official_max_mib": 32048.1875,
+          "paired_throughput_ratio": {
+            "matched_official_eagle": {
+              "paired_groups": 16,
+              "median": 0.9621926045839115,
+              "iqr": [
+                0.8932970466533541,
+                1.0837158068307278
+              ],
+              "ci95": [
+                0.8987555902239758,
+                1.07221942997179
+              ]
+            },
+            "selected_official_eagle": {
+              "paired_groups": 16,
+              "median": 0.9621926045839115,
+              "iqr": [
+                0.8932970466533541,
+                1.0837158068307278
+              ],
+              "ci95": [
+                0.8987555902239758,
+                1.07221942997179
+              ]
+            },
+            "dspark": {
+              "paired_groups": 16,
+              "median": 0.7258198122780513,
+              "iqr": [
+                0.6456011533044663,
+                0.8603335669092407
+              ],
+              "ci95": [
+                0.655455764900917,
+                0.8600684679859507
+              ]
+            }
+          },
+          "paired_nvml_peak_delta_mib": {
+            "paired_groups": 16,
+            "median": -606.0,
+            "iqr": [
+              -658.0,
+              -606.0
+            ],
+            "ci95": [
+              -658.0,
+              -606.0
+            ]
+          }
+        },
+        {
+          "batch": 4,
+          "compact_max_mib": 31572.1875,
+          "official_max_mib": 32048.1875,
+          "paired_throughput_ratio": {
+            "matched_official_eagle": {
+              "paired_groups": 4,
+              "median": 0.9748221524066321,
+              "iqr": [
+                0.9237860032451122,
+                1.036404055214359
+              ],
+              "ci95": [
+                0.889596979003244,
+                1.1022303403948481
+              ]
+            },
+            "selected_official_eagle": {
+              "paired_groups": 4,
+              "median": 0.9748221524066321,
+              "iqr": [
+                0.9237860032451122,
+                1.036404055214359
+              ],
+              "ci95": [
+                0.889596979003244,
+                1.1022303403948481
+              ]
+            },
+            "dspark": {
+              "paired_groups": 4,
+              "median": 0.7229885754820946,
+              "iqr": [
+                0.6986497936789319,
+                0.8078752194673389
+              ],
+              "ci95": [
+                0.6851705257316761,
+                1.0029980739608393
+              ]
+            }
+          },
+          "paired_nvml_peak_delta_mib": {
+            "paired_groups": 4,
+            "median": -504.0,
+            "iqr": [
+              -542.5,
+              -476.0
+            ],
+            "ci95": [
+              -574.0,
+              -476.0
+            ]
+          }
+        },
+        {
+          "batch": 16,
+          "compact_max_mib": 32090.1875,
+          "official_max_mib": 32048.1875,
+          "paired_throughput_ratio": {
+            "matched_official_eagle": {
+              "paired_groups": 1,
+              "median": 0.9064543882739138,
+              "iqr": null,
+              "ci95": null
+            },
+            "selected_official_eagle": {
+              "paired_groups": 1,
+              "median": 0.9064543882739138,
+              "iqr": null,
+              "ci95": null
+            },
+            "dspark": {
+              "paired_groups": 1,
+              "median": 0.7593505137177852,
+              "iqr": null,
+              "ci95": null
+            }
+          },
+          "paired_nvml_peak_delta_mib": {
+            "paired_groups": 1,
+            "median": 42.0,
+            "iqr": null,
+            "ci95": null
+          }
+        }
+      ]
+    },
+    {
+      "width": 6,
+      "tree": [
+        4,
+        2,
+        6
+      ],
+      "gpu": [
+        "NVIDIA A40",
+        "8.6",
+        "550.54.15",
+        "49140 MiB"
+      ],
+      "pair": {
+        "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R6-eagle-d20-pair-q6-001/paired_horizons.json",
+        "sha256": "f0570161ceabd361a5c77ce6c367978bd0fd849c3a0269f61d3165dfb52a7f09",
+        "bytes": 53500,
+        "run": "P5-R6-eagle-d20-pair-q6-001",
+        "code_commit": "9c091a6fbc7a0cbfa1fecd6fb2f94b4e3665a642",
+        "command_sha256": "f09523123e1c841a94890933011a18b7d888e3bb4b0a2bc74e70cb21749b31f2"
+      },
+      "compact_graph_receipt": {
+        "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R6-eagle-dev-d20-operator-q6-001/drafter_graph.jsonl",
+        "sha256": "6db887d1ff487b265541a48f7926463b905f91e8925976d50c15f94809fa09e2",
+        "bytes": 1415
+      },
+      "raw": {
+        "d20_operator": {
+          "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R6-eagle-dev-d20-operator-q6-001/horizon_results.json",
+          "sha256": "928f96dff11e30028f4ba7819f7a0b7443b24452385cf721f1d3c8d4e31c6a6a",
+          "bytes": 393964
+        },
+        "matched_official_eagle": {
+          "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-eagle-official-426-002/horizon_results.json",
+          "sha256": "f7c3e128b3545f9b859e6468c4bb79c1cd0b91120fbab3906edd6e6c9bf2c390",
+          "bytes": 393665
+        },
+        "dspark": {
+          "path": "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-dspark-live-original-001/horizon_results.json",
+          "sha256": "4932d9a06443fae0ba1b037671d7e940eef9e19b03487570a71867ce7b1f6216",
+          "bytes": 378980
+        }
+      },
+      "target_kv": {
+        "slots": 94946,
+        "logged_K": 6.52,
+        "logged_V": 6.52
+      },
+      "official_draft_kv": {
+        "slots": 94946,
+        "logged_K": 0.18,
+        "logged_V": 0.18
+      },
+      "official_draft_logical_bf16_bytes": 388898816,
+      "compact_history": 512,
+      "compact_parameters_bf16_bytes": 273768962,
+      "compact_committed_state_bytes": 17965056,
+      "cells": [
+        {
+          "batch": 1,
+          "compact_max_mib": 32178.1875,
+          "official_max_mib": 32058.1875,
+          "paired_throughput_ratio": {
+            "matched_official_eagle": {
+              "paired_groups": 16,
+              "median": 0.9695974243568819,
+              "iqr": [
+                0.9352005232499563,
+                1.1997251228928532
+              ],
+              "ci95": [
+                0.930099192220073,
+                1.1942749553021872
+              ]
+            },
+            "selected_official_eagle": {
+              "paired_groups": 16,
+              "median": 1.0132400590193047,
+              "iqr": [
+                0.9403281847103849,
+                1.2065108036305912
+              ],
+              "ci95": [
+                0.948928611349863,
+                1.2015722651356193
+              ]
+            },
+            "dspark": {
+              "paired_groups": 16,
+              "median": 0.7539660981446108,
+              "iqr": [
+                0.6600203255953001,
+                0.9591921435014427
+              ],
+              "ci95": [
+                0.675709922455712,
+                0.9552705277561218
+              ]
+            }
+          },
+          "paired_nvml_peak_delta_mib": {
+            "paired_groups": 16,
+            "median": 120.0,
+            "iqr": [
+              84.0,
+              120.0
+            ],
+            "ci95": [
+              84.0,
+              120.0
+            ]
+          }
+        },
+        {
+          "batch": 4,
+          "compact_max_mib": 32294.1875,
+          "official_max_mib": 32058.1875,
+          "paired_throughput_ratio": {
+            "matched_official_eagle": {
+              "paired_groups": 4,
+              "median": 1.1977625221778447,
+              "iqr": [
+                1.1644102296925896,
+                1.2289720578933379
+              ],
+              "ci95": [
+                1.1526692969156398,
+                1.2342847203610012
+              ]
+            },
+            "selected_official_eagle": {
+              "paired_groups": 4,
+              "median": 0.974387302134957,
+              "iqr": [
+                0.9348386884066122,
+                1.0348336059966015
+              ],
+              "ci95": [
+                0.9211841555016069,
+                1.111181209301506
+              ]
+            },
+            "dspark": {
+              "paired_groups": 4,
+              "median": 0.7336129179013939,
+              "iqr": [
+                0.7181455480484311,
+                0.8071229688967425
+              ],
+              "ci95": [
+                0.6882534517988191,
+                1.0111431085735119
+              ]
+            }
+          },
+          "paired_nvml_peak_delta_mib": {
+            "paired_groups": 4,
+            "median": 194.0,
+            "iqr": [
+              152.0,
+              236.0
+            ],
+            "ci95": [
+              152.0,
+              236.0
+            ]
+          }
+        },
+        {
+          "batch": 16,
+          "compact_max_mib": 32812.1875,
+          "official_max_mib": 32058.1875,
+          "paired_throughput_ratio": {
+            "matched_official_eagle": {
+              "paired_groups": 1,
+              "median": 1.0350372746309413,
+              "iqr": null,
+              "ci95": null
+            },
+            "selected_official_eagle": {
+              "paired_groups": 1,
+              "median": 0.8476709999648638,
+              "iqr": null,
+              "ci95": null
+            },
+            "dspark": {
+              "paired_groups": 1,
+              "median": 0.7101067826619424,
+              "iqr": null,
+              "ci95": null
+            }
+          },
+          "paired_nvml_peak_delta_mib": {
+            "paired_groups": 1,
+            "median": 754.0,
+            "iqr": null,
+            "ci95": null
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Closed-loop 128-token development measurements on A40. Official draft KV payload uses the recorded pool capacity and BF16 shape. Compact committed state comes from live allocated tensors and covers a bounded 512-position history. Whole-device NVML includes weights, graph workspace and all pools."
+}

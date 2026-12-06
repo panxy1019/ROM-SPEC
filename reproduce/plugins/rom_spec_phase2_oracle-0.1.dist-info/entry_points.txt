@@ -1,0 +1,5 @@
+[sglang.srt.plugins]
+rom_phase2_oracle = phase2.oracle_worker:register
+rom_phase2_g0 = phase2.oracle_g0_worker:register
+rom_phase2_lifecycle = phase2.oracle_lifecycle:register
+rom_phase2_drift = phase2.oracle_drift_worker:register

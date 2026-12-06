@@ -1,0 +1,553 @@
+{
+  "stage": "full",
+  "panels": [
+    {
+      "name": "Independent C2",
+      "run": "P5-R4-full-d20-fit-c2-001",
+      "arms": {
+        "C2Local": {
+          "label": "Local history",
+          "trainable_parameters": 5221440,
+          "best_step": 5600,
+          "points": [
+            {
+              "step": 700,
+              "all": 1.4727112676056338,
+              "late": 1.2814498933901919,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 1400,
+              "all": 1.4841549295774648,
+              "late": 1.2878464818763327,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 2100,
+              "all": 1.4498239436619718,
+              "late": 1.2473347547974414,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 2800,
+              "all": 1.4559859154929577,
+              "late": 1.251599147121535,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 3500,
+              "all": 1.460387323943662,
+              "late": 1.2452025586353945,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 4200,
+              "all": 1.4964788732394365,
+              "late": 1.2729211087420043,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 4900,
+              "all": 1.4955985915492958,
+              "late": 1.2942430703624734,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 5600,
+              "all": 1.528169014084507,
+              "late": 1.328358208955224,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 6300,
+              "all": 1.5237676056338028,
+              "late": 1.3198294243070363,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            }
+          ]
+        },
+        "C2G": {
+          "label": "Local + global summaries",
+          "trainable_parameters": 5222208,
+          "best_step": 5600,
+          "points": [
+            {
+              "step": 700,
+              "all": 1.4691901408450705,
+              "late": 1.2857142857142858,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 1400,
+              "all": 1.488556338028169,
+              "late": 1.2963752665245203,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 2100,
+              "all": 1.448943661971831,
+              "late": 1.2473347547974414,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 2800,
+              "all": 1.4647887323943662,
+              "late": 1.2537313432835822,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 3500,
+              "all": 1.4630281690140845,
+              "late": 1.2452025586353945,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 4200,
+              "all": 1.4973591549295775,
+              "late": 1.279317697228145,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 4900,
+              "all": 1.4982394366197183,
+              "late": 1.2985074626865671,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 5600,
+              "all": 1.5299295774647887,
+              "late": 1.328358208955224,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            },
+            {
+              "step": 6300,
+              "all": 1.5246478873239437,
+              "late": 1.328358208955224,
+              "all_anchors": 1136,
+              "late_anchors": 469
+            }
+          ]
+        }
+      },
+      "batch": 96,
+      "steps": 6300,
+      "train_index_sha256": "64e09ceb8a601645ca5fd9a1d5ae41f714d08160383d397e8764a22b72f05899"
+    },
+    {
+      "name": "POD-DSpark",
+      "run": "P5-R4-full-d20-fit-dspark-001",
+      "arms": {
+        "operator": {
+          "label": "POD/operator init.",
+          "trainable_parameters": 327747330,
+          "best_step": 6300,
+          "points": [
+            {
+              "step": 0,
+              "all": 1.1991525888442993,
+              "late": 0.717125415802002,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 0
+            },
+            {
+              "step": 700,
+              "all": 1.5399516820907593,
+              "late": 1.0519877672195435,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 465501
+            },
+            {
+              "step": 1400,
+              "all": 1.6955206394195557,
+              "late": 1.1834862232208252,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 930872
+            },
+            {
+              "step": 2100,
+              "all": 1.748184084892273,
+              "late": 1.2492355108261108,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 1396506
+            },
+            {
+              "step": 2800,
+              "all": 1.85774827003479,
+              "late": 1.3440366983413696,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 1837950
+            },
+            {
+              "step": 3500,
+              "all": 1.8704601526260376,
+              "late": 1.3623853921890259,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 2282612
+            },
+            {
+              "step": 4200,
+              "all": 1.924334168434143,
+              "late": 1.3792049884796143,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 2730296
+            },
+            {
+              "step": 4900,
+              "all": 1.9067797660827637,
+              "late": 1.3593273162841797,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 3179724
+            },
+            {
+              "step": 5600,
+              "all": 1.9364407062530518,
+              "late": 1.3776758909225464,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 3631201
+            },
+            {
+              "step": 6300,
+              "all": 1.958837866783142,
+              "late": 1.406727910041809,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 4083281
+            }
+          ]
+        },
+        "learned": {
+          "label": "Learned init.",
+          "trainable_parameters": 327747330,
+          "best_step": 5600,
+          "points": [
+            {
+              "step": 0,
+              "all": 0.79539954662323,
+              "late": 0.32415902614593506,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 0
+            },
+            {
+              "step": 700,
+              "all": 0.9763922691345215,
+              "late": 0.5443425178527832,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 465501
+            },
+            {
+              "step": 1400,
+              "all": 1.081719160079956,
+              "late": 0.6376147270202637,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 930872
+            },
+            {
+              "step": 2100,
+              "all": 1.110169529914856,
+              "late": 0.6758409738540649,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 1396506
+            },
+            {
+              "step": 2800,
+              "all": 1.182808756828308,
+              "late": 0.6987767815589905,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 1839643
+            },
+            {
+              "step": 3500,
+              "all": 1.1973365545272827,
+              "late": 0.7385321259498596,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 2286502
+            },
+            {
+              "step": 4200,
+              "all": 1.2384988069534302,
+              "late": 0.7308868765830994,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 2736916
+            },
+            {
+              "step": 4900,
+              "all": 1.2409201860427856,
+              "late": 0.7538226842880249,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 3189038
+            },
+            {
+              "step": 5600,
+              "all": 1.2802664041519165,
+              "late": 0.7874618172645569,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 3643677
+            },
+            {
+              "step": 6300,
+              "all": 1.2772397994995117,
+              "late": 0.7813456058502197,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 4099060
+            }
+          ]
+        }
+      },
+      "batch": 96,
+      "steps": 6300,
+      "train_index_sha256": "64e09ceb8a601645ca5fd9a1d5ae41f714d08160383d397e8764a22b72f05899",
+      "teacher": {
+        "all": 3.585956573486328,
+        "late": 3.3883793354034424
+      }
+    },
+    {
+      "name": "POD-EAGLE-3",
+      "run": "P5-R4-full-d20-fit-eagle-001",
+      "arms": {
+        "operator": {
+          "label": "POD/operator init.",
+          "trainable_parameters": 136884481,
+          "best_step": 5600,
+          "points": [
+            {
+              "step": 0,
+              "all": 1.9322035312652588,
+              "late": 1.576452612876892,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 0
+            },
+            {
+              "step": 700,
+              "all": 2.009079933166504,
+              "late": 1.6299694776535034,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 465501
+            },
+            {
+              "step": 1400,
+              "all": 2.1240921020507812,
+              "late": 1.686544418334961,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 930872
+            },
+            {
+              "step": 2100,
+              "all": 2.1016950607299805,
+              "late": 1.6376147270202637,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 1396506
+            },
+            {
+              "step": 2800,
+              "all": 2.1912834644317627,
+              "late": 1.7186545133590698,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 1841575
+            },
+            {
+              "step": 3500,
+              "all": 2.220944404602051,
+              "late": 1.8149847984313965,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 2289261
+            },
+            {
+              "step": 4200,
+              "all": 2.2742130756378174,
+              "late": 1.7905199527740479,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 2738978
+            },
+            {
+              "step": 4900,
+              "all": 2.254237413406372,
+              "late": 1.8073395490646362,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 3189852
+            },
+            {
+              "step": 5600,
+              "all": 2.2960050106048584,
+              "late": 1.799694299697876,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 3642246
+            },
+            {
+              "step": 6300,
+              "all": 2.275423765182495,
+              "late": 1.7813456058502197,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 4094966
+            }
+          ]
+        },
+        "learned": {
+          "label": "Learned init.",
+          "trainable_parameters": 136884481,
+          "best_step": 6300,
+          "points": [
+            {
+              "step": 0,
+              "all": 1.1331719160079956,
+              "late": 0.7431192994117737,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 0
+            },
+            {
+              "step": 700,
+              "all": 1.2015738487243652,
+              "late": 0.7629969716072083,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 465501
+            },
+            {
+              "step": 1400,
+              "all": 1.2403148412704468,
+              "late": 0.8486238718032837,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 930872
+            },
+            {
+              "step": 2100,
+              "all": 1.2633172273635864,
+              "late": 0.8440366983413696,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 1396506
+            },
+            {
+              "step": 2800,
+              "all": 1.312954068183899,
+              "late": 0.8868501782417297,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 1833996
+            },
+            {
+              "step": 3500,
+              "all": 1.3807506561279297,
+              "late": 0.9296636581420898,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 2274547
+            },
+            {
+              "step": 4200,
+              "all": 1.4085956811904907,
+              "late": 0.9617737531661987,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 2718014
+            },
+            {
+              "step": 4900,
+              "all": 1.414043664932251,
+              "late": 0.9617737531661987,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 3163297
+            },
+            {
+              "step": 5600,
+              "all": 1.4461259841918945,
+              "late": 0.9801223278045654,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 3611066
+            },
+            {
+              "step": 6300,
+              "all": 1.452784538269043,
+              "late": 0.9969419240951538,
+              "all_anchors": 1652,
+              "late_anchors": 654,
+              "scored_training_positions": 4059660
+            }
+          ]
+        }
+      },
+      "batch": 96,
+      "steps": 6300,
+      "train_index_sha256": "64e09ceb8a601645ca5fd9a1d5ae41f714d08160383d397e8764a22b72f05899",
+      "teacher": {
+        "all": 2.4430992603302,
+        "late": 2.539755344390869
+      }
+    }
+  ],
+  "sources": {
+    "results/raw/P5-R4-full-d20-fit-c2-001/fit_protocol.json": "dd4df991567a635f08545424d040651934a18e6e176a08a96022fbe658d27d03",
+    "results/raw/P5-R4-full-d20-fit-c2-001/fit_summary.json": "6a00838cb9b263596c5da43e5c31fad071208210613673fef3bc367ffbc64d38",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2Local-val-00700.json": "827291c2ded62ddc710714c8ea28d70e6112a80bac90ebd561e1d25d5919b165",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2Local-val-01400.json": "4d6518a62f300b08e6ada5fad211fe425b96c9df19b54ec742be30600aa2ebc0",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2Local-val-02100.json": "ad4e561e364de7e10ab6e39a3d6c80b02b8605579fa5c15ed45c67b25320b58f",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2Local-val-02800.json": "bfcc2c51c6f60fdcddce799d7de550fbadfd9a5cf74c7550c11cfaba3277ad57",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2Local-val-03500.json": "3ceed4ec5d574a6b14c960f184c17b264010019f5571e9bf8e788c48c40c4f73",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2Local-val-04200.json": "04a82d242543b51bfae91cbdff32d62e37e910e43619a46ccfec12c9d3368346",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2Local-val-04900.json": "116b17feed5fd766b77a97a775fccc68f3b43513812aef76cf4334fab5ca1e04",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2Local-val-05600.json": "6169cedeb5851c1cb8e28927ee47d64cffb94e7a61a7ff2add4c14932d990c36",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2Local-val-06300.json": "b3d2dd1978f4deb615c9415b4bb31f8fdf02775cf9a0c88c2381cd583eb5e2dd",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2G-val-00700.json": "69c4f5c0e34e17ab7374ba3fb4d1621184139530a40d4aa6cb69dd9c159dc3d5",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2G-val-01400.json": "8310fbf33f46acaebb9f9648262abfb46dd01bb88247b9d3f35f3bad8a9da5f7",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2G-val-02100.json": "2807c5c2a31133c1d7d587f460b51f2df94e6bc8eb617bffc587857c84b86431",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2G-val-02800.json": "4aae871f4717f5cdb6d88c969239e16842462d38170c2769266c1ff060652c69",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2G-val-03500.json": "4c688c48ed89ae14aaedbd7ab9b9ae8354c3237263586e19ebabeb69fc10fef4",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2G-val-04200.json": "121a4f00d3d3dd26865b23b7ab8b348c4651295525263c924391c90c9c93fe50",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2G-val-04900.json": "e6df971e5fa88338f55686044515f5e98cdaab4178c6fffd26cd5843a61de6fe",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2G-val-05600.json": "f3ccede1815428053eae4ceb0f7fb76ea797a5e1f659a53c38338493bed4ab35",
+    "results/raw/P5-R4-full-d20-fit-c2-001/C2G-val-06300.json": "071210d2c5ca530a0b023604a520d054453aac38ac2ed6bf1ffb106202f55bfb",
+    "results/raw/P5-R4-full-d20-fit-dspark-001/student_fit.json": "a1bee041b857790ad6043b2b69e19f3e66425cc2b1de62500ac645e858f892c2",
+    "results/raw/P5-R4-full-d20-fit-eagle-001/student_fit.json": "52fe0a884c64179c7ea748719cb3672ed6040cdeb5fd19286e6ef06073cc8b89"
+  },
+  "scope": "Development rankings within each route. The dashed trajectories restrict to anchors with offsets at least 128. The two student panels include the corresponding frozen teacher mean on that panel's development cohort."
+}

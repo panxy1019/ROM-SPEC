@@ -1,0 +1,57 @@
+\subsection{Held-out error-to-margin reliability}
+\label{app:ratio-reliability}
+
+For each deployed drafter and certificate, we replay one archived greedy anchor per held-out problem, with 24 problems from the GSM8K training split and 24 MBPP problems per target. The CPU replay uses the frozen shortlist and the certificate's anchor seed. It scores the six speculative depths after the known anchor and retains rows whose consumed tokens continue to match the archived BF16 teacher prefix. Llama loses depths two through six on one problem at this alignment check. Qwen3-8B, Llama-3.1-8B, and Qwen3-14B have 288, 283, and 288 eligible positions, respectively. Every eligible position has a finite error estimate and a positive draft margin.
+
+A hit occurs when the draft shortlist winner equals the stored BF16 teacher token at the aligned position. Reported hit rates pool hits and positions within each bin. For cumulative selection at threshold \(t\), selection coverage is the fraction of all eligible positions with \(r\leq t\), and the corresponding hit rate uses those selected positions as its denominator. Separately, the erosion bound covers every eligible position on 47/48, 45/48, and 37/48 problems for Qwen3-8B, Llama-3.1-8B, and Qwen3-14B. The replay reproduces the archived position coverage counts of 287/288, 280/283, and 276/288 and the strict-gate approval counts of 4, 7, and 10. Those strict approvals come from 3, 7, and 8 distinct problems, respectively.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{BF16 teacher agreement across six ratio bins. Counts give hits over eligible positions and the number of contributing problems in parentheses. Rates and pointwise 95\% intervals are percentages. The first row uses the conservative all-hit boundary intervals.}
+\label{tab:reliability-bins}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Llama-3.1-8B} & \multicolumn{2}{c}{Qwen3-14B}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Ratio \(r\) & Hits (probs.) & Rate [interval] & Hits (probs.) & Rate [interval] & Hits (probs.) & Rate [interval]\\
+\midrule
+\([0,0.5)\)      & 4/4 (3)      & 100.0 [0.0, 100.0]  & 7/7 (7)     & 100.0 [6.4, 100.0]  & 10/10 (8)   & 100.0 [9.9, 100.0]\\
+\([0.5,4)\)      & 19/22 (20)   & 86.4 [69.6, 100.0]  & 39/49 (31)  & 79.6 [67.9, 90.6]   & 28/37 (25)  & 75.7 [61.8, 88.9]\\
+\([4,12)\)       & 15/26 (20)   & 57.7 [40.0, 75.0]   & 38/56 (37)  & 67.9 [53.7, 80.8]   & 19/37 (29)  & 51.4 [35.5, 66.7]\\
+\([12,24)\)      & 15/24 (20)   & 62.5 [42.9, 81.8]   & 14/30 (24)  & 46.7 [27.8, 65.5]   & 14/37 (27)  & 37.8 [24.3, 51.6]\\
+\([24,80)\)      & 14/48 (32)   & 29.2 [18.0, 41.4]   & 14/51 (33)  & 27.5 [15.6, 39.7]   & 9/51 (33)   & 17.6 [8.5, 26.9]\\
+\([80,\infty)\)  & 25/164 (47)  & 15.2 [10.1, 21.2]   & 16/90 (39)  & 17.8 [10.8, 25.3]   & 19/116 (47) & 16.4 [10.4, 22.8]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For bins with both hits and misses, intervals are the 2.5th and 97.5th percentiles of 20,000 bootstrap replicates. Each replicate draws 24 complete problems with replacement within each source and recomputes the ratio of pooled counts. The same draws enter both rates for each within-target contrast. Replicates with an empty selected set have undefined hit rates and are omitted for the relevant statistic. The intervals are pointwise and conditional on the fixed drafters, estimators, and anchor selection protocol.
+
+An all-hit bin gives a degenerate hit-rate bootstrap. We report a conservative lower bound under independent problem sampling within each source. Given \(K_d\) contributing problems from source \(d\), simultaneous upper bounds on the probability \(u_d\) of a contributing problem with any miss are \(U_d=1-(0.05/2)^{1/K_d}\), with \(U_d=1\) if \(K_d=0\). This uses the binomial probability of observing zero such problems and a union bound over the two sources. A problem with any miss contributes at most six misses and a problem with all hits contributes at least one hit. The position-weighted hit rate therefore has lower bound \(\min_d(1-U_d)/(1+5U_d)\). The strict-gate counts support only wide bounds on conditional agreement.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Tail cutoff contrasts. Selection coverage is the fraction with \(r\leq t\). The next two columns give hits over positions and agreement percentages on either side of \(t\). \(\Delta\) is the selected minus tail agreement in percentage points with its paired, pointwise 95\% problem-bootstrap interval.}
+\label{tab:reliability-cutoffs}
+\begin{tabular}{@{}lrrrlll@{}}
+\toprule
+Target & Cutoff \(t\) & Depths & Coverage (\%) & \(r\leq t\) & \(r>t\) & \(\Delta\) [interval]\\
+\midrule
+Qwen3-8B     & 24  & 1--6 & 26.4 & 53/76 (69.7\%)  & 39/212 (18.4\%) & 51.3 [37.6, 63.6]\\
+Llama-3.1-8B & 24  & 1--6 & 50.2 & 98/142 (69.0\%) & 30/141 (21.3\%) & 47.7 [37.9, 57.0]\\
+Llama-3.1-8B & 160 & 1--6 & 76.3 & 122/216 (56.5\%) & 6/67 (9.0\%)   & 47.5 [37.4, 57.3]\\
+Qwen3-14B    & 24  & 1--6 & 42.0 & 71/121 (58.7\%)  & 28/167 (16.8\%) & 41.9 [30.1, 53.7]\\
+\midrule
+Qwen3-8B     & 24  & 5--6 & 20.8 & 13/20 (65.0\%) & 13/76 (17.1\%) & 47.9 [22.6, 70.0]\\
+Llama-3.1-8B & 24  & 5--6 & 37.2 & 23/35 (65.7\%) & 10/59 (16.9\%) & 48.8 [31.0, 66.0]\\
+Llama-3.1-8B & 160 & 5--6 & 70.2 & 31/66 (47.0\%) & 2/28 (7.1\%)   & 39.8 [24.0, 54.2]\\
+Qwen3-14B    & 24  & 5--6 & 27.1 & 17/26 (65.4\%) & 14/70 (20.0\%) & 45.4 [23.0, 66.8]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The AUROC for ranking hits ahead of misses by \(-r\), assigning half credit to ties, is 0.788 [0.720, 0.849] for Qwen3-8B, 0.806 [0.755, 0.852] for Llama, and 0.757 [0.685, 0.822] for Qwen3-14B. The bin rates decline across the displayed bins for Llama and Qwen3-14B, with several adjacent contrasts spanning zero. Qwen3-8B has one local increase, from 15/26 to 15/24 (4.8 percentage points, 95\% interval \([-18.1,29.5]\)). The results describe how the ratio ranks agreement on this archive.
+
+The deployed scheduling cutoffs are 24 for both Qwen models and 160 for Llama. There are zero eligible observations exactly at either cutoff. In Table~\ref{tab:reliability-cutoffs}, the tail contrasts persist when we restrict the replay to depths five and six, after the first four depths of leading-path protection. Live tree activity also depends on candidate path scores, prefix alignment, and the physical query cap. These archive analyses give evidence about ranking on aligned paths. Runtime verification still checks every committed token using the target.

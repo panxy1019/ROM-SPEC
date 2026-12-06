@@ -1,0 +1,98 @@
+\section{Serving results and numerical scope}
+Tables~\ref{tab:serving-rates} and~\ref{tab:serving-counters} report
+the development outcomes and their denominators.
+\input{serving_tables.tex}
+
+DFlash leads the measured comparison at each offered load. At 4.74
+and 6.52 requests/s, its median goodputs are 344.7 and
+431.2 tokens/s. Native SGLang gives 310.8 and 360.2 tokens/s.
+The 16-query ROM gives 297.7 and 170.7 tokens/s. The first-token
+tail explains much of the high-load goodput gap. Its P95 at
+6.52 requests/s is 2.730\,s for ROM-16 and 0.485\,s for DFlash.
+The wide ROM arm pays for still more target queries and has lower
+throughput and goodput. At the high rate, the committed output
+per active sequence pass is 2.757 for DFlash and 1.743 for ROM-16.
+The single narrower candidate uses eight physical queries and
+preserves the same proposer and verifier. It raises high-load SLO
+goodput to 336.5 tokens/s and reduces P95 TTFT to 1.070 s. Its
+realized \(u\) is 1.661, consistent with the shorter retained tree.
+Its middle-rate goodput is 312.8 tokens/s. DFlash leads both points.
+These are end-to-end service measurements on one development target
+and three arrival seeds.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_openloop_goodput.pdf}
+\caption{SLO-qualified token goodput and first-token tail latency at fixed
+offered rates. Points are medians and bars are interquartile ranges
+across three common traces. The dotted line marks the first-token
+SLO used in the joint request-level predicate.}
+\label{fig:serving-goodput}
+\end{figure}
+
+\paragraph{Checkpoint size and useful work.}
+The ROM checkpoint occupies 115.02\,MiB, and the runtime FP32 module
+plus its prepared shortlist holds 119.08\,MiB. Public DFlash and
+EAGLE-3 tensor payloads occupy about 2,000.10\,MiB and 762.42\,MiB,
+respectively. Serialized checkpoint size, runtime parameters,
+target KV capacity, and allocator peaks are separate quantities.
+A shortlist-only ROM package would remove the unused full projected
+matrix, yielding a 44.32\,MiB tensor footprint under the same
+retention assumptions. The full-head module was resident in the
+timed runs. At the tested loads, the smaller learned drafter
+checkpoint coexists with a throughput and tail-latency gap.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_openloop_pareto.pdf}
+\caption{Throughput against first-token and per-token latency. Each
+line connects the three matched arrival points. The dashed guides
+mark the respective thresholds used for per-request goodput.}
+\label{fig:serving-pareto}
+\end{figure}
+
+\paragraph{Target graph and stage costs.}
+The six-request ROM-16 target graph replays all 33 observed decode
+iterations, with verified cache lineage. It executes 2,112 physical
+query rows for 1,680 allocated slots. The remaining 432 rows are
+graph-bucket padding. In the synchronized diagnostics at one active
+request, the target stage is 27.06\,ms in eager mode and 26.51\,ms
+on the graph. The total loop medians are 33.80\,ms and 33.16\,ms,
+respectively. At five to six active requests the target medians
+are 32.11\,ms and 32.43\,ms. Proposing the tree takes about
+5.1--5.8\,ms across the observed occupancy bands. Each stage uses
+a device synchronization, and the diagnostic compares active-width
+bands in two short traces. The load matrix remains the common eager
+protocol. The engine reports 83,367 target KV tokens for DFlash and
+94,946 for the other arms under the tested configuration.
+
+\paragraph{Pipeline and numerical audits.}
+The compact verifier's independent lifecycle run links 35 actual
+decode iterations to allocator allocations and the first release of
+each rejected query set. It includes 33 iterations with test requests.
+The six interleaved test requests all retire and release their tracked
+KV allocation. The independent ROM-8 replay also links 36 valid decode
+iterations to real allocator events, of which 34 include test requests. Every kept query in the test trace matches the
+request's emitted prefix and recorded ancestry.
+
+Native SGLang itself produces 366 exact matches in 576 same-seed
+request comparisons across different arrival rates. A deterministic
+sample of 45 earliest divergences covers the five original paths
+including that native sensitivity control. Across the sample,
+both observed candidates are the FP32 reference's top two at
+every prefix. The BF16 recomputation puts 42 entries within two ULP.
+The three other entries share one prompt, prefix and candidate
+pair and have a four-ULP BF16 gap and a 0.261 FP32 gap. The original
+SGLang pairwise logits remain uncaptured. Some native comparison pairs
+share prompts. The task scores use the independent archived predictions.
+
+\paragraph{Historical task quality.}
+On archived, fingerprint-verified predictions, GSM8K scores are
+\(1199/1319\) for native and \(1206/1319\) for ROM-Spec v0.
+Paired gains and losses number 21 and 14. HumanEval~\cite{humaneval} scores are
+\(140/164\) in both arms, with one exclusive success per arm.
+The conservative \(95\%\) one-sided difference lower bounds use Clopper--Pearson limits~\cite{clopper} and are
+\(-0.79\) percentage points for GSM8K and \(-3.33\) for HumanEval.
+The latter remains below the stated two-point noninferiority margin.
+These paired labels are from the prior frozen static decoder, while
+the continuous-batching study used the fixed-cap SGLang adapter.

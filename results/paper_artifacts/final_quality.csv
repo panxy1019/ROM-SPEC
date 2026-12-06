@@ -1,0 +1,5 @@
+policy,model,dataset,n,batch,target_passed,rom_passed,quality_delta_percentage_points,gained,lost,aggregate_score_parity,non_degradation,exact_sequences,source,delta_low_pp,delta_high_pp
+Fixed 28-query cap,Qwen3-8B,gsm8k,1319,16,1199,1210,0.8339651250947687,23,12,False,True,588,results/refined-quality/qwen8b/scores.json,-0.654841736463801,2.3121323610581572
+Fixed 28-query cap,Qwen3-8B,humaneval,164,16,140,140,0.0,0,0,True,True,138,results/refined-quality/qwen8b/scores.json,-2.6365862349843425,2.6365862349843425
+Dynamic cap and CUDA graph,Qwen3-8B,gsm8k,1319,16,1199,1206,0.530705079605762,21,14,False,True,585,results/refined-quality/qwen8b-dynamic-graph/scores.json,-0.9668433389941555,2.0216099698992616
+Dynamic cap and CUDA graph,Qwen3-8B,humaneval,164,16,140,140,0.0,1,1,True,True,140,results/refined-quality/qwen8b-dynamic-graph/scores.json,-3.819917550140073,3.819917550140073

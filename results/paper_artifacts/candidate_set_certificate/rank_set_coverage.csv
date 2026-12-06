@@ -1,0 +1,10 @@
+split,cap,positions,certified,disagree_with_recorded_bf16
+fit,1,764,8,0
+fit,2,764,12,0
+fit,4,764,16,0
+calibration,1,287,5,0
+calibration,2,287,7,0
+calibration,4,287,7,0
+heldout,1,288,2,0
+heldout,2,288,2,0
+heldout,4,288,4,0

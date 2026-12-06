@@ -1,0 +1,81 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{External acceptance and greedy agreement on the fixed-horizon cohort. The denominator \(BV\) uses the original \(B\) row slots for each verification call \(V\), including finished rows. \(a\) counts accepted draft edges, \(u\) counts post-prefill commits, and \(\tau=1+a\). Exact counts complete sequences equal to the same-block HF graph. Speed intervals are paired bootstrap percentiles over whole groups within each task, conditional on the measured request order.}
+\label{tab:upgrade-external-acceptance}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr l rrr rr@{}}
+\toprule
+Target & \(B\) & Method & \(a\) & \(\tau\) & \(u\) & Exact & Speed [95\% interval] \\
+\midrule
+Qwen3-8B & 1 & Token Recycling & 1.174 & 2.174 & 2.174 & 37/64 & \(1.95\ [1.90,1.98]\) \\
+ &  & Dense-4096 & 0.926 & 1.926 & 1.926 & 36/64 & \(1.66\ [1.59,1.69]\) \\
+ &  & ROM-Spec & 1.038 & 2.038 & 2.038 & 30/64 & \(1.81\ [1.74,1.91]\) \\
+\addlinespace[2pt]
+Qwen3-8B & 4 & Token Recycling & 0.570 & 1.570 & 1.479 & 42/64 & \(1.16\ [1.14,1.20]\) \\
+ &  & Dense-4096 & 0.826 & 1.826 & 1.723 & 37/64 & \(1.37\ [1.30,1.42]\) \\
+ &  & ROM-Spec & 0.902 & 1.902 & 1.782 & 36/64 & \(1.44\ [1.39,1.53]\) \\
+\addlinespace[2pt]
+Llama-3.1-8B & 1 & Token Recycling & 1.295 & 2.295 & 2.295 & 45/64 & \(2.14\ [2.03,2.19]\) \\
+ &  & ROM-Spec & 1.091 & 2.091 & 2.091 & 43/64 & \(1.91\ [1.80,2.01]\) \\
+\addlinespace[2pt]
+Llama-3.1-8B & 4 & Token Recycling & 0.608 & 1.608 & 1.500 & 41/64 & \(1.20\ [1.14,1.22]\) \\
+ &  & ROM-Spec & 0.952 & 1.952 & 1.813 & 40/64 & \(1.44\ [1.30,1.49]\) \\
+\addlinespace[2pt]
+Qwen3-14B & 1 & Token Recycling & 1.142 & 2.142 & 2.142 & 34/64 & \(2.00\ [1.94,2.06]\) \\
+ &  & ROM-Spec & 0.546 & 1.546 & 1.546 & 34/64 & \(1.43\ [1.37,1.50]\) \\
+\addlinespace[2pt]
+Qwen3-14B & 4 & Token Recycling & 0.549 & 1.549 & 1.449 & 34/64 & \(1.18\ [1.14,1.22]\) \\
+ &  & ROM-Spec & 0.480 & 1.480 & 1.368 & 33/64 & \(1.16\ [1.05,1.23]\) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Qwen3-8B drafter fit and storage. The timed ROM keeps its full FP32 projected head resident. Dense-4096 reuses a view of the target token embeddings. The local head counts an 8,192-token weight and bias slice. Prep, replay and fit times are outside inference.}
+\label{tab:upgrade-external-storage}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Recycling & Dense-4096 & ROM-Spec \\
+\midrule
+Extra persistent MiB & 1.74 & 65.14 & 115.11 \\
+Local head MiB & -- & 64.02 & 4.03 \\
+Replay s & 0 & 267.1 & -- \\
+Fit prep s & 0 & 8.9 & -- \\
+Optimizer s & 0 & 35.1 & -- \\
+Calibration s & 0 & 0 & 32.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{External-drafter provenance.}
+Token Recycling uses Luo et al.'s online target-successor lookup and static imbalanced tree \citep{recycle}. The common 28-query version filters their tree to three alternatives per token, keeps a six-token primary draft path, and overwrites duplicate rows by last occurrence. The table starts empty for each batch-size sweep and persists across requests in the frozen order. The three targets share the same implementation. A name search in the project and shared model directories, plus the local cache, found no compatible EAGLE-2 or EAGLE-3 checkpoint within the inspected paths.
+Dense-4096 updates all 4,096 features with a 270,368-parameter residual MLP and scores the same 8,192 target token IDs as ROM-Spec. It completes one shuffled pass through all 533,765 eligible four-step windows before resampling, with 5,200 AdamW updates in total. Frozen BF16 target replay supplied 522,656 scaled-bank full states. Re-encoding matched 66,899,968/66,899,968 archived coordinates and 522,656/522,656 replayed greedy labels agreed. The original base-bank full states supply the remaining training rows. The fit uses the archived greedy labels for the shared cross-entropy objective. The benchmark uses a six-step score beam with 28 target queries and a shared full-target verifier. Historical ROM optimizer time is unavailable in these receipts.
+
+The Dense-4096 embedding view references 37.09 MiB of the shared target, for 102.23 MiB of logical drafter tensors. ROM-Spec retains 9,723,904 learned token-lookup coefficients in addition to its 263,296 closure parameters. The Recycling table resides in host memory. Dense and ROM-Spec keep their drafter tensors on the A40. The run receipts also record peak CUDA allocations with shared graph arenas present.
+
+For Qwen3-8B at \(B=1\), the median throughput--storage frontier includes HF graph, Token Recycling.
+
+For Qwen3-8B at \(B=4\), the median throughput--storage frontier includes HF graph, Token Recycling, Dense-4096, ROM-Spec.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{ROM certificate setup and calibration on one pinned AMD EPYC 7542 core. Conformal quantile selection is in milliseconds and other times are in seconds. The reference phase scores the full frozen target head on aligned archived states. Fit and quantile are medians of 24 warmed runs. Total sums those medians and the three one-shot preparation phases. Policy-tail tuning, drafter training and state acquisition belong to separate offline phases. The first process optimizer call took 13.29 seconds of wall time.}
+\label{tab:upgrade-calibration-breakdown}
+\scriptsize
+\begin{tabular}{@{}l rr rrrrrr@{}}
+\toprule
+Target & Fit tasks & Cal.\ tasks & Load & Trajectories & Reference & Fit & Quantile (ms) & Total \\
+\midrule
+Qwen3-8B & 128 & 48 & 0.257 & 0.121 & 32.161 & 0.012 & 0.175 & 32.551 \\
+Llama-3.1-8B & 128 & 48 & 0.255 & 0.128 & 27.493 & 0.013 & 0.174 & 27.889 \\
+Qwen3-14B & 128 & 48 & 0.253 & 0.118 & 40.231 & 0.017 & 0.175 & 40.619 \\
+\bottomrule
+\end{tabular}
+\end{table*}

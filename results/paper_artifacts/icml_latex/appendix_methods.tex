@@ -1,0 +1,620 @@
+\section{Reduced-state construction and fitting}
+\label{app:rom-details}
+
+\subsection{Trajectory records and split boundaries}
+
+For a consumed token \(u_t\), the collector records the final normalized
+target state \(h_t\), the next-token label
+\(y_t=\operatorname*{arg\,max}_v (Wh_t+b)_v\), and the identity of the
+trajectory. Each record begins at the last prompt token and continues
+through the response. The collector left-pads inputs, assigns positions
+by cumulative valid-token count, and extracts states from a frozen
+BF16 target forward pass over each completed trajectory. On a
+reference-answer trajectory, \(u_{t+1}\) is the token from the recorded
+response and \(y_t\) is the model's prediction at that prefix. This
+distinction also matters when aligning generated trajectories for
+calibration.
+
+The base bank uses 240 GSM8K training problems and 240 MBPP tasks
+from IDs 601--974, selected by a shuffle with seed 7921.
+Each source contributes
+192 fit, 24 calibration, and 24 held-out problems. Positions from one
+problem stay together. The collector mixes reference responses and
+greedy responses, using up to 96 new tokens for the latter. The Qwen3-8B
+fit partition has 31,845 hidden rows and 31,461 adjacent transitions.
+The basis, initial regression, and initial closure use this partition.
+The calibration experiment further restricts its inputs to eligible
+generated problems, as specified in Section~\ref{app:cert-proof}.
+
+The scaled fit adds 2,400 GSM8K training problems from a disjoint slice
+of the same shuffle and 2,400 Python standard-library excerpts. The
+latter pair preceding code with its continuation. This bank mixes
+reference continuations with frozen-model continuations and uses both
+raw and chat-formatted inputs. The four additional shards store
+FP16 encoded coordinates, consumed-token IDs, target greedy labels,
+and trajectory IDs. The basis, latent scales, and frozen head come
+from the original fit. The archived larger fit contains 554,501 rows
+and 533,765 legal four-step starts. Overlapping windows count as
+training exposure, with problems remaining the unit of calibration
+and held-out analysis.
+
+\subsection{POD and the composed readout}
+
+Let \(d\) be the hidden width, \(r\) the retained rank, and \(N\) the
+number of fit rows. The production final-layer fit subtracts the
+feature mean \(\mu=N^{-1}\sum_t h_t\) and divides by a shared fit RMS.
+In column notation, set
+\[
+ S=\sigma I_d,\qquad
+ \sigma=\max\!\left(10^{-6},
+    \sqrt{\frac{1}{Nd}\sum_t\|h_t-\mu\|_2^2}\right).
+\]
+A randomized SVD of the standardized fit matrix uses \(r+16\)
+trial directions and two power iterations, with seed 2039 for
+the state basis. Write \(U_r\) for the
+orthonormal matrix of retained directions and \(L\) for the diagonal
+matrix of their fit-coordinate RMS values, floored at \(10^{-4}\).
+The encoder \(P\) and reconstruction use
+\begin{equation}
+ P=L^{-1}U_r^\top S^{-1},\qquad
+ z_t=P(h_t-\mu),\qquad
+ \widetilde h_t=\mu+D z_t,\qquad D=S U_r L .
+ \label{eq:appendix-pod}
+\end{equation}
+The Qwen3-8B fit with \(d=4096\) and \(r=128\) retains 79.37\% of
+the standardized fit-state squared norm. The fit energy measures
+retained variance in the state bank.
+
+For a frozen affine vocabulary head \(h\mapsto Wh+b\), define
+\(\widetilde W=WD\) and \(\widetilde b=W\mu+b\). The equality
+\begin{equation}
+ \widetilde W z+\widetilde b=W(\mu+Dz)+b
+ \label{eq:appendix-readout}
+\end{equation}
+holds for every \(z\) in exact arithmetic. The proposal pass can
+therefore apply the frozen target head on the reconstructed state
+without materializing a \(d\)-vector. With the vocabulary rows
+held fixed, this reduces the per-row dot product width by \(d/r\),
+which is \(32\) for Qwen3-8B. The production shortlist uses the
+8,192 vocabulary IDs with the largest \(2n_{\mathrm{label}}(v)+
+n_{\mathrm{input}}(v)\), computed from the scaled fit bank, with
+stable token-ID ordering at ties. The proposer scores the corresponding
+rows of the composed FP32 head. The verifier uses all 151,936
+target vocabulary rows in the Qwen3-8B run.
+
+The projection oracle substitutes the encoding of the actual
+target hidden row for the propagated coordinates and applies the
+same specified readout. Full-head and shortlist versions isolate
+readout effects under their respective candidate domains. The oracle
+measures agreement with exact retained coordinates. Its decisions can
+differ from those made with a learned coordinate error, which can
+either restore or disrupt a particular ranking.
+
+\subsection{Ridge initialization and four-step closure}
+
+The input representation \(e(u)\in\mathbb R^{64}\) starts from a
+POD of the frozen token-embedding rows indexed by the consumed
+fit-transition tokens. The retained embedding coordinates are
+scaled by their fit RMS, and the resulting transform initializes a
+lookup for every vocabulary ID. With \(x=[z;e(u)]\), an affine ridge
+fit \(Ax+c\) predicts the next coordinate from adjacent rows in one
+fit trajectory. It uses a penalty of \(10^{-3}\) on the centered
+normal equations and recovers the intercept from the means.
+
+The production Markov update adds a width-512 SwiGLU closure to
+this affine fit:
+\begin{equation}
+ F(z,u)=Ax+c+
+ W_o\bigl[
+ \operatorname{SiLU}(W_g x+b_g)\odot(W_v x+b_v)
+ \bigr]+b_o .
+ \label{eq:appendix-transition}
+\end{equation}
+The output map of the residual starts at zero. Training initializes
+each four-step window at the exact encoded anchor \(z^\star_t\).
+It consumes the recorded \(u_{t+j}\) and propagates its own continuous
+state \(\widehat z_{t+j}=F(\widehat z_{t+j-1},u_{t+j})\) for
+\(j=1,\dots,4\). The vocabulary target at step \(j\) is \(y_{t+j}\),
+the target prediction after consuming that input. If
+\(\widehat\ell_{t+j}\) is the composed shortlist readout, the
+minibatch objective is
+\begin{equation}
+ \sum_{j=1}^{4} \frac{1}{\sqrt j}
+ \left[
+   \overline{\mathrm{CE}}_{\mathcal V_s}
+      \bigl(\widehat\ell_{t+j},y_{t+j}\bigr)
+   +0.15\,
+      \overline{\bigl(\widehat z_{t+j}-z^\star_{t+j}\bigr)^2}
+ \right] .
+ \label{eq:appendix-objective}
+\end{equation}
+The cross-entropy averages over examples with labels in the shortlist
+\(\mathcal V_s\), with value zero if none are present. The squared
+error averages over the whole minibatch and all retained channels.
+A legal window stays within one trajectory.
+
+The initial closure fit uses 1,100 AdamW updates at learning rate
+\(0.0015\), batches of 128 windows, and 4,096 shortlist rows, with
+the input lookup held fixed. The scaled stage uses 5,200 updates
+and samples 224 windows with replacement per update. It trains
+the closure with AdamW at \(0.0008\) and the lookup with SparseAdam
+at \(0.012\), multiplying both rates by \(0.35\) after 70\% of the
+run and clipping the closure gradient norm to two. Both stages
+keep the affine ridge term, basis, and composed head fixed. For
+Qwen3-8B the closure has 263,296 trainable weights and biases, and
+the learned lookup has \(151{,}936\times64\) entries. The affine
+ridge fit, basis, and materialized readout have separate storage
+costs.
+
+\section{Rollout error and certificate}
+\label{app:cert-proof}
+
+\subsection{Projection and dynamical error}
+
+Consider an aligned prefix and the exact retained coordinate
+\(z_j^\star=P(h_j^\star-\mu)\). Define the projection residual
+\(\rho_j=\|h_j^\star-\mu-Dz_j^\star\|_2\) and coordinate error
+\(a_j=\|z_j^\star-\widehat z_j\|_2\). With both heads interpreted in
+real arithmetic, Equation~\eqref{eq:appendix-readout} gives the
+full-vocabulary bound
+\begin{equation}
+ \|\ell_j^\star-\widehat\ell_j\|_\infty
+ \le
+ \Bigl(\max_{v\in\mathcal V}\|W_v\|_2\Bigr)
+ \bigl(\rho_j+\|D\|_2 a_j\bigr).
+ \label{eq:appendix-full-bound}
+\end{equation}
+Here \(W_v\) is a row of \(W\), and \(\widehat\ell_j\) in this
+bound is the composed head extended to the full vocabulary.
+The inequality follows by adding and subtracting
+\(\mu+Dz_j^\star\) and applying Cauchy--Schwarz rowwise.
+
+Suppose the true retained coordinates along that prefix obey
+\(z_{j+1}^\star=F(z_j^\star,u_{j+1})+\eta_j\).
+If the two trajectories consume the same \(u_{j+1}\) and \(F\)
+has a state Lipschitz constant \(\lambda_j\) on the relevant
+segment, then
+\[
+ a_{j+1}\le\lambda_j a_j+\|\eta_j\|_2,\qquad
+ a_m\le a_0\prod_{j=0}^{m-1}\lambda_j+
+             \sum_{j=0}^{m-1}\|\eta_j\|_2
+               \prod_{k=j+1}^{m-1}\lambda_k .
+\]
+The bound follows by subtracting the two updates and applying the
+one-step inequality recursively, with an empty product equal to one.
+Exact encoding at the anchor initializes \(a_0=0\). For an affine
+ridge update, the state coefficient block has induced \(2\)-norm
+\(\lambda_j=\|A_z\|_2\). A uniform deterministic certificate based on
+this argument would require bounds on \(\rho_j\), \(\eta_j\), and the
+nonlinear state Lipschitz constants on the prefixes it covers.
+
+\subsection{Deterministic margin implications}
+
+For full-vocabulary proposal logits, let \(w\) be their winner and
+let \(\widehat\gamma\) be its smallest lead over another token.
+If \(\varepsilon\) is any valid infinity-norm bound on the logit
+error at this prefix, then for every \(v\ne w\),
+\[
+ \ell_w^\star-\ell_v^\star
+ \ge \widehat\ell_w-\widehat\ell_v-2\varepsilon
+ \ge \widehat\gamma-2\varepsilon .
+\]
+Thus \(\widehat\gamma>2\varepsilon\) gives the unique target winner.
+The bound must apply to every potential competitor at that prefix.
+
+The production directional score starts with a \emph{shortlist}
+winner \(w\) and its shortlist top-two gap \(\widehat\gamma\).
+Using the full FP32 reference head on the archived target state,
+compute
+\begin{equation}
+ \delta=\ell^\star_w-\max_{v\in\mathcal V\setminus\{w\}}\ell^\star_v,
+ \qquad
+ E=\tfrac12(\widehat\gamma-\delta)_+ .
+ \label{eq:appendix-erosion}
+\end{equation}
+The maximum includes every omitted ID. By the definition of the
+positive part, \(\delta\ge\widehat\gamma-2E\). On an event where
+\(E\le\widehat\varepsilon\), the test
+\(\widehat\gamma>2\widehat\varepsilon\) implies \(\delta>0\).
+Equality can leave a tie. The directional score measures how
+much of the proposed lead is lost. A uniform absolute-logit bound
+also controls the directional score when both margins use the same
+full vocabulary.
+
+\subsection{Aligned calibration and finite-sample coverage}
+
+The tree calibrator samples one anchor from each eligible generated
+problem, preserving the disjoint fit, calibration, and held-out
+problem IDs. The anchor shuffle uses seed 1771 plus the split index. The anchor has seven contiguous archived
+rows, with a known target token that the next row actually consumes.
+At depth \(j=1,\dots,6\), the rollout advances on the recorded
+consumed token and evaluates the proposal at the resulting state.
+A depth is aligned if every consumed token since the anchor equals
+the predecessor row's recorded BF16 greedy label. The first
+violation ends eligibility for that trajectory. The fit supplies
+a finite estimate at a depth with at least eight finite aligned fit
+problems. The known anchor bypasses the test. The first scored
+node is the next-token prediction after consuming the anchor.
+
+This replay estimates errors on a teacher-aligned lane. Under the
+Markov update, recursively consuming its tokens produces the same
+latent states whether that lane is evaluated alone or alongside
+other branches in exact arithmetic. A lower-ranked candidate can
+carry the aligned continuation through a depth where the top-ranked
+candidate differs. The reference margin at each aligned row comes
+from the archived state and the frozen head evaluated in FP32.
+The reference ranking and agreement with the recorded BF16 teacher
+are measured separately.
+
+Let \(m\) be the leading shortlist logit and let
+\(d_j=\log(1+j)\) and \(g_j=\log(1+\widehat\gamma_j)\).
+The scale model uses the preverification features
+\[
+ \phi_j=\left(d_j,\ g_j,\ 
+ \log\!\left(1+\|\widehat z_j\|_2/\sqrt r\right),\
+ \operatorname{arsinh}(m/10),\ d_jg_j\right).
+\]
+The fit standardizes these features, using a standard-deviation
+floor of \(0.01\), and regresses \(\log\max(E,0.25)\) with ridge
+penalty \(0.05\). Clipping the fitted log scale to \([-12,12]\)
+before exponentiation gives \(s(\phi)>0\). The shortlist, drafter
+archive, support mask, and calibration recipe are fixed when
+computing the scores.
+
+For each calibration problem \(i\), let \(\mathcal J_i\) be its
+supported aligned depths and set
+\[
+ R_i=\max_{j\in\mathcal J_i}\frac{E_{ij}}{s(\phi_{ij})}.
+\]
+An empty eligible set contributes zero. An invalid normalized error
+at an otherwise eligible depth contributes \(+\infty\).
+Given \(n\) calibration problems, take the one-based order statistic
+\(q=R_{(k)}\) for \(k=\lceil(n+1)(1-\alpha)\rceil\), with
+\(q=+\infty\) if \(k>n\). The estimate is
+\(q\,s(\phi_j)\) at a supported depth and \(+\infty\) otherwise.
+The implementation rounds finite FP32 estimates upward by one
+representable value. Each target uses 128 fit, 48 calibration, and 48 held-out eligible
+problems. At \(\alpha=0.10\), the multiplier is the 45th order statistic.
+
+To see the coverage claim, condition on the fixed fit and assume
+exchangeability of the \(n\) calibration scores and the score of one
+new eligible problem under the same protocol. The new score has a
+uniform rank among the \(n+1\) scores with random tie breaking.
+A rank at most \(k\) implies that the new score is at most the
+\(k\)-th calibration score. The resulting bound is
+\begin{equation}
+ \Pr\!\left(
+ \bigcap_{j\in\mathcal J_{\mathrm{new}}}
+   \{E_{\mathrm{new},j}\le\widehat\varepsilon_{\mathrm{new},j}\}
+ \right)\ge 1-\alpha .
+ \label{eq:appendix-coverage}
+\end{equation}
+The maximum in \(R_i\) accounts for multiple depths even when
+errors within the problem are dependent. The event then covers any
+subset of these same eligible depths inspected by a policy.
+It is marginal across problems. Conditional risk among approvals,
+errors on branches with other consumed prefixes, and transport to
+deployment prompts require separate evidence. A native BF16
+guarantee would also need to control numerical differences between
+the archived reference and deployed target and between archived
+and deployed ROM scoring. Online tokens are always selected by
+the full target verifier. The empirical coverage checks are in
+Section~\ref{app:coverage}.
+
+\section{Tree planning and target verification}
+\label{app:tree-verifier}
+
+\subsection{Candidate generation and ranking}
+
+A pass starts from the most recent committed target hidden state
+and a pending target-selected token, the root of the new tree.
+The proposer encodes the hidden state and consumes the root. It
+then expands up to six speculative depths, keeping up to eight
+lanes for further expansion and considering up to eight children
+per live lane. At each lane, the highest-scoring shortlist ID
+is eligible. Alternatives must be within six logit units of the
+leader and are suppressed by a strict winner approval.
+Expansion also respects EOS and the remaining generation budget.
+
+A three-class softmax router is fit on the aligned fit problems.
+Its labels indicate that the recorded BF16 teacher winner is
+the first shortlist choice, the second choice, or any other
+vocabulary ID. It uses \(\phi_j\) and the two top shortlist
+log-probabilities computed with the shortlist log-sum-exp,
+clipped to \([-30,0]\). Feature scaling and \(L_2\)-regularized
+cross-entropy (\(0.02\) times the squared coefficient norm)
+use fit observations only. If the router produces probabilities
+\(p_1,p_2,p_{\mathrm{other}}\), the first two IDs receive
+\(p_1,p_2\). For any remaining shortlist ID \(v\), its planning
+weight is
+\[
+ p_{\mathrm{other}}\,
+ \frac{\exp(\widehat\ell_v)}
+ {\sum_{b\in\mathcal V_s\setminus\{\mathrm{first,second}\}}
+   \exp(\widehat\ell_b)} .
+\]
+This assignment distributes the third class within the shortlist
+for workload planning. Only allowed proposed edges in the fanout
+are eligible for retention. The planner keeps their original
+weights after filtering.
+
+A node's path score is the sum of its edge log weights.
+The root has weight one, and each extension multiplies by a
+factor at most one. Candidate scores can therefore be globally
+sorted without breaking prefix closure. Sorting by decreasing
+score with ancestor-first ordering for ties ensures that every
+nonroot node follows its parent. The implementation obtains
+that tie order by listing candidate slots chronologically and
+using a stable sort.
+
+For a fixed pool and a retained prefix-closed tree \(T\), if
+\(p(v)\) is the probability that the target path reaches \(v\)
+conditional on its known root, the expected count of matched
+speculative tokens is
+\[
+ \mathbb E[M(T)]=
+ \sum_{v\in T\setminus\{\mathrm{root}\}}p(v).
+\]
+Each included node on the target path contributes exactly one
+edge. With equal per-node cost, taking the \(C-1\) largest
+nonroot probabilities maximizes this sum over trees that fit
+a \(C\)-query cap including the root. Ancestor-first sorting
+makes the unconstrained top-\((C-1)\) set feasible. With fitted
+weights, this is an optimization of estimated match count
+conditional on the generated pool. The live target determines
+the matches, and physical verification time is measured
+separately.
+
+\subsection{Error-guided choice of query cap}
+
+A finite directional estimate can suppress alternative children
+through the strict inequality in Section~\ref{app:cert-proof}.
+The tail rule is a separate workload heuristic. For Qwen, a
+parent with \(\widehat\varepsilon>24\widehat\gamma\) can keep
+its currently proposed children available for verification while
+stopping their further expansion. The highest path-score lane
+at each of the first four steps is protected from this tail rule.
+The transferred Llama policy uses a cutoff of 160. These
+tail cutoffs can remove useful later descendants.
+
+For each row, let \(f\) be the number of live, expandable nodes
+where the tail rule fires after protection, divided by the number
+of finite estimates checked. Let \(n_C\) be the number of finite
+nonroot entries retained at cap \(C\), and \(p_i\) be the sorted
+path weights. The compact cap \(C=16\) is selected if a finite check
+exists, \(f\ge0.15\), and
+\begin{equation}
+ \frac{1+\sum_{i=1}^{n_{16}}p_i}{1+0.006\,n_{16}}
+ \ge
+ \frac{1+\sum_{i=1}^{n_{28}}p_i}{1+0.006\,n_{28}} .
+ \label{eq:appendix-width}
+\end{equation}
+The fallback cap is 28. Both possible plans use a prefix of the
+same sorted pool. The numerator estimates an emitted-token count
+with one target-supplied token, and the denominator is a fitted
+selection proxy for verification cost. A physical replay uses the
+smallest captured width that holds the largest retained tree in
+the batch, so its scheduled width can differ from a row's cap
+and includes padded query slots.
+
+\subsection{Verification invariant and cache commit}
+
+Let an active row have a committed target KV prefix and one
+pending token already selected by the target head at the
+prefix's last row. Prefill establishes this invariant by
+computing the prompt cache and emitting the first token.
+For each verification pass, the runtime performs the following
+steps.
+
+\begin{enumerate}
+ \item Stage the pending token at the tree root and assign a
+       query to each retained node. Give the root the next
+       logical position and increment the position with tree
+       depth. A query can read the valid committed prefix and
+       the staged root-to-query path, including itself.
+ \item Run the frozen target backbone on the packed queries
+       and apply its full vocabulary head. Starting at the
+       root, emit the target argmax from the current node.
+       If a child has that token ID, count one matched edge
+       and follow it when another output is needed. Otherwise,
+       use the selected token as a correction or a leaf bonus
+       and end the pass. EOS and the output limit also end
+       the traversal.
+ \item Gather the layerwise key and value slots of the nodes
+       whose logits produced emitted tokens. Copy these slots
+       into each row's committed span. Their number advances
+       that row's frontier. The state of the last consumed node
+       initializes the next ROM, and the newest emitted token
+       remains pending if the row continues.
+\end{enumerate}
+
+For the correctness argument, use hard-mask semantics, exact
+arithmetic, and the same position-dependent operations and tie
+rule as single-token greedy decoding. At a tree node the inputs
+are the same as in a singleton traversal of its own prefix.
+Induction over transformer layers gives identical states and
+KV vectors, since each attention query has the same visible
+keys and values with the same logical positions. The plan's
+physical packing order permutes this attention computation.
+The output head therefore gives the singleton logits at every
+node on the traversed prefix. Induction over selected edges shows
+that every emitted token is the singleton greedy choice. If its
+edge is absent, using the target's choice at the current node
+preserves that induction for the next pass. This argument applies
+to all proposal trees with the specified masks, including those
+pruned by either policy.
+
+Staging occurs at the shared maximum physical frontier. Each
+row's indicated frontier and its prompt mask hide padded prompt
+slots, unused staging cells, and discarded branches from later
+real queries. A gather precedes cache assignment so overlapping
+source and destination slots are safe. The stepping counter for
+the shared static cache returns to the updated maximum frontier
+after each pass. The tensorized ROM expansion uses fixed compiled shapes. The target
+graph implementation preallocates buffers at each captured width and
+reuses the same cache allocation across widths. The full target head
+runs after backbone replay. A
+finished row contributes padding to a wide pass and has no
+consumed nodes to commit. The layerwise argument applies to
+full-attention cache layers with the specified mask and logical
+positions. Independent batch rows also permit restricting a pass
+to live rows when their positions, masks and cache states are
+preserved. Query packing and kernel changes in BF16 can change
+the ranking of nearly tied logits, which motivates both token
+equality checks and the task-level comparison.
+
+\section{Controls, measurements, and reproduction}
+\label{app:repro-methods}
+
+\subsection{Matched-parameter representation control}
+
+The dense and POD controls share the original fit partition of
+384 problems and its 31,461 transitions with exact hidden rows.
+Both first standardize the state per feature using the fit mean
+and a fit RMS floor of \(10^{-4}\). The dense map acts on all
+4,096 standardized channels. The reduced map acts on their
+projection onto a fresh rank-128 basis, fit with 144 trial
+directions and three power iterations. Both use the same frozen
+first 128 token-embedding channels scaled by a shared training
+RMS and the same 8,192 IDs ranked by training greedy-label
+frequency. These preprocessing choices define the controlled
+comparison separately from the production drafter.
+
+At state width \(d'\), a map \(s\mapsto s+G([s;e(u)])\)
+uses a two-layer SiLU MLP \(G\) with hidden width \(w\). Its
+trainable count is \((2d'+129)w+d'\). The chosen widths are
+32 for the dense state and 702 for the reduced state, giving
+270,368 and 270,398 trainable parameters. Both use identical
+sampled transition and negative IDs for 350 AdamW updates with
+48 transitions per minibatch and learning rate \(0.001\).
+The loss combines next-token cross-entropy over the deduplicated
+minibatch labels and 256 sampled shortlist IDs with a
+\(0.15\)-weighted latent squared error normalized by target
+state mean square. Cross-entropy uses labels that occur in
+the shortlist. The fit clips the gradient norm to two.
+
+Online, both maps make four FP32 proposals from a
+target-selected anchor. A five-slot target pass checks the
+chain, committing its agreeing prefix. Rejected cache slots
+are masked in later passes. The control emits its first anchor
+in the first verification pass. In the production tree,
+prefill emits the initial anchor. The online
+cohort comprises 64 common official-task prompts at a
+32-token cap. Readout timing uses bias-inclusive linear
+applications in 24 alternating blocks of 100 calls on
+resident parameters and inputs, using CUDA events after
+warmup. It measures the shortlist readout component.
+The auxiliary calibration times the per-problem maximum
+erosion over four archived input steps and a scalar 95\%
+rank threshold, with 48 calibration problems. It uses
+one shared offline full-head reference for both arms.
+This comparison distinguishes timed post-fit calibration,
+POD preparation, and online decoding.
+
+\subsection{Verification work and paired measurement}
+
+The final timing matrices use one NVIDIA A40. The frozen targets
+run in BF16 with SDPA under PyTorch 2.11.0+cu126 and
+Transformers 5.14.1. The two shared-verifier controls use single-token
+queries, either eager or width-one replay. They use the
+same project generation loop as the ROM comparison.
+The public comparison runs greedy Transformers
+\texttt{generate()} for all target-only arms with the same
+prompts and 32-token output length. Its default eager
+arm uses the dynamic cache. The static eager and replay
+arms use 512-slot static caches. In the replay arm the
+adapter captures the singleton backbone and supplies the
+mask and position IDs from Transformers, with 31 replayed
+decode calls following prefill per 32-token sequence.
+The LM head, token selection and stopping use the
+Transformers loop in all three of these controls.
+
+Wall time includes prefill, proposal computation, target
+calls, and cache management, with GPU synchronization
+at the timing boundaries. Model loading, compilation,
+graph capture, and warmup are outside the timed pairs.
+The public matrix uses 16 raw prompts per target and rotates
+arm order within groups of size one or four. Reported
+matrix speedups are medians of paired wall-time ratios at
+the same output count. Prompt groups are the independent
+units for paired resampling, stratified by task. The
+allocation comparison uses paired geometric mean
+speedup and separately pools its count denominators.
+
+Let \(M\) count matched speculative edges, \(V\) count target
+passes after prefill, and \(U\) count the tokens those passes
+actually emit. For original batch size \(B\), report
+\(M/(BV)\), \(1+M/(BV)\), and \(U/(BV)\) as acceptance,
+nominal tokens per sequence-pass, and realized commitments,
+respectively. When every active pass emits exactly one
+target-only, correction, or bonus token, \(U-M\) is the count
+of active sequence-passes and \(M/(U-M)\) is the corresponding
+active-row acceptance. This identity is used for the fixed-length
+timing records that meet the premise. The verification workload
+also reports live tree nodes and physical query slots separately,
+including padding in the latter. Prefill's first emitted token
+enters end-to-end throughput.
+
+In the width-allocation experiment the certified fixed-cap
+arm retains both pruning rules with cap 28. The uncertified
+arms disable the two pruning rules while retaining the router.
+The anchor-hash control chooses a 16/28 cap from the first row's
+anchor token. The donor-replay control divides each source
+dataset into two disjoint 16-prompt folds and uses the other
+fold's measured dynamic width counts to construct a periodic
+schedule. The replay caps its candidate plan and pads its
+backbone to the scheduled width. The independently measured
+pass count, effective head work and accepted edges can vary
+under the same average scheduled width.
+
+\subsection{Task scoring and artifact entry points}
+
+The downstream comparison scores all test problems in GSM8K
+(1,319) and HumanEval (164). The arms share the Qwen3-8B target,
+tokenizer, nonthinking chat templates, greedy policy, and
+stopping criteria. It uses batch size 16 and at
+most 1,024 new tokens, with a 1,536-slot KV arena for
+the captured tree. The GSM8K scorer parses the last marked
+numeric answer line and compares exact rational values.
+HumanEval runs the extracted code against the pinned tests
+through a WASI runner and reports pass@1. The prediction
+records permit per-problem score differences and token-sequence
+equality to be recomputed from the same outputs.
+
+The saved policy identifies the Qwen scaled ROM and certificate
+by their SHA-256 digests. The records preserve the shortlist,
+tree geometry, and effective selection settings. The transfer
+comparisons pair Llama-3.1-8B-Instruct with its own scaled fit
+and Qwen3-14B with its own distilled fit. Each model uses an
+independently fitted certificate and the same 16/28 selector
+constants.
+
+The following modules in \texttt{benchmarks} reproduce the
+specified stages from the pinned model and datasets.
+
+\begin{itemize}
+\raggedright
+ \item \texttt{collect}, \texttt{\detokenize{fit_rom}}, and \texttt{distill}
+       produce the base bank, ridge archive, and distilled
+       closure. \texttt{\detokenize{scale_data}} and \texttt{\detokenize{scale_fit}}
+       generate the scaled bank and scaled closure.
+ \item \texttt{\detokenize{tree_calibration}} fits the multiplicative
+       certificate and router and reports held-out outcomes.
+       \texttt{\detokenize{check_tree_certificate}} and
+       \texttt{\detokenize{check_budgeted_tree}} exercise certificate
+       and verifier behavior.
+ \item \texttt{\detokenize{paired_rom}} provides the shared-verifier benchmark.
+       \texttt{\detokenize{final_public_hf}} runs the public generation
+       controls. \texttt{\detokenize{final_tree_matched}} constructs and
+       evaluates donor schedules.
+ \item \texttt{\detokenize{final_dense_control}} fits the matched-state
+       control arms. \texttt{\detokenize{final_dense_online}} measures
+       online acceptance and head latency.
+       \texttt{\detokenize{final_dense_calibrate}} reports the isolated
+       calibration cost.
+ \item \texttt{\detokenize{run_refined_quality}} uses the sealed timing
+       settings with the longer downstream KV capacity.
+       \texttt{downstream} scores the resulting predictions.
+       \texttt{\detokenize{final_accounting}} recomputes the acceptance
+       and target-token totals from the paired records.
+\end{itemize}

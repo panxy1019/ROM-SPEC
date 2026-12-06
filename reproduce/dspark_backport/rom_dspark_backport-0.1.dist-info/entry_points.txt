@@ -1,0 +1,2 @@
+[sglang.srt.plugins]
+rom_dspark_backport = dspark_backport:configure

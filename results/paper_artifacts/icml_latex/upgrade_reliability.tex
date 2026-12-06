@@ -1,0 +1,14 @@
+\paragraph{Held-out reliability of the error-to-margin ratio.}
+On 48 archived problems per target, lower \(r=\widehat{\varepsilon}/\widehat{\gamma}\) ranked BF16 teacher hits above misses with AUROCs of 0.788, 0.806, and 0.757 for Qwen3-8B, Llama-3.1-8B, and Qwen3-14B, respectively.
+In Figure~\ref{fig:calibration-reliability}, Qwen3-8B agreement rises by 4.8 percentage points from \([4,12)\) to \([12,24)\), with a pointwise 95\% interval of \([-18.1,29.5]\).
+At the cutoff of 24, agreement above the cutoff was 18.4\% for Qwen3-8B and 16.8\% for Qwen3-14B, compared with 69.7\% and 58.7\% at or below it.
+Llama's deployed cutoff of 160 yielded 9.0\% above it and 56.5\% at or below it.
+The strict gate selected just 4, 7, and 10 aligned positions, respectively.
+Appendix~\ref{app:ratio-reliability} reports the bin counts and interval construction.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_calibration_reliability.pdf}
+\caption{Held-out BF16 teacher agreement on aligned archive positions. Panel A shows agreement by ratio bin with pointwise 95\% problem-bootstrap intervals. Hollow symbols mark all-hit bins with few contributing problems. Table~\ref{tab:reliability-bins} gives their boundary intervals. Panel B accumulates positions in order of increasing ratio. Diamonds show the deployed scheduling cutoffs.}
+\label{fig:calibration-reliability}
+\end{figure*}

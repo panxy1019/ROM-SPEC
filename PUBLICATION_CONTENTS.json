@@ -1,0 +1,78 @@
+{
+  "assets": [
+    {
+      "name": "rom-spec-phase1-results.tar.gz",
+      "bytes": 23744446,
+      "sha256": "7de7a45aa597f78771155a5da7ddd7078c590d107cfbfc479c82cc8f91b98696",
+      "files": 1361
+    },
+    {
+      "name": "rom-spec-icml-next-results.tar.gz",
+      "bytes": 12295913,
+      "sha256": "2adbc7aad5d54b58f7af930767b63bde3f158bd5540c07b5418b29670aa20fbe",
+      "files": 998
+    },
+    {
+      "name": "rom-spec-phase2-results.tar.gz",
+      "bytes": 109864861,
+      "sha256": "c840af8fd9d877f744a576996c00cb057fe8438c295ee80fd94392bf87137673",
+      "files": 1853
+    },
+    {
+      "name": "rom-spec-v2-results.tar.gz",
+      "bytes": 39931092,
+      "sha256": "9d6ca4bd12a31bd2b1ef3acf9bcd372d32c845ef766e7d53326019d76d1e5ef0",
+      "files": 1037
+    },
+    {
+      "name": "rom-spec-v3-results.tar.gz",
+      "bytes": 76704816,
+      "sha256": "8e66be0d4f81696be75b8711c108a9c1785212f96467f230ebfa400f119f9b4d",
+      "files": 1729
+    },
+    {
+      "name": "rom-spec-v4-results.tar.gz",
+      "bytes": 238437677,
+      "sha256": "0a6834110bdfe953e88c67d4c2b6521b758cd56b3820ad0d8fe06873f64efc87",
+      "files": 4458
+    }
+  ],
+  "source_counts": {
+    "phase1": {
+      "files": 1361,
+      "uncompressed_bytes": 85924413
+    },
+    "icml_next": {
+      "files": 998,
+      "uncompressed_bytes": 64843840
+    },
+    "icml_phase2": {
+      "files": 1853,
+      "uncompressed_bytes": 462028437
+    },
+    "rom_spec_v2": {
+      "files": 1037,
+      "uncompressed_bytes": 217326083
+    },
+    "rom_spec_v3": {
+      "files": 1729,
+      "uncompressed_bytes": 492046083
+    },
+    "rom_spec_v4": {
+      "files": 4458,
+      "uncompressed_bytes": 1448443298
+    }
+  },
+  "source_files": 587,
+  "paper_files": 268,
+  "main_evidence_files": 34,
+  "transformations": {
+    "rebuilt ZIP from public members": 1,
+    "indexed corpus source IDs and prompt digests": 5
+  },
+  "omissions": {
+    "weights or tensor cache": 810,
+    "excluded archive member": 5,
+    "upstream corpus copy": 15
+  }
+}

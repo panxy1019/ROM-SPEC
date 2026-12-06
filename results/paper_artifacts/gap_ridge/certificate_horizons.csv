@@ -1,0 +1,25 @@
+model,horizon,exact_anchor,fit_matched_problems,calibration_matched_problems,heldout_matched_problems,heldout_error_observations,finite_estimates,unestimable,realized_linf_median,realized_linf_p90,predicted_epsilon_median,predicted_epsilon_p90,covered_finite,teacher_fp32_agreement,dynamic_top1_matched,projection_oracle_top1_matched,projection_oracle_top1_all,projection_oracle_all_n,position_gate_pass,reachable_gate_pass,reachable_gate_correct,reachable_gate_incorrect,status
+qwen,1,True,0,0,0,0,0,0,,,,,0,0,0,0,33,48,0,0,0,0,exact anchor
+qwen,2,False,128,48,48,48,48,0,13.307242393493652,22.06117820739746,507.90692138671875,14090.669921875,48,48,15,34,34,48,6,6,6,0,finite estimates available
+qwen,3,False,47,17,15,15,15,0,4.297140121459961,21.428125381469727,231.97023010253906,5630.0966796875,14,15,6,12,32,48,2,0,0,0,finite estimates available
+qwen,4,False,18,5,6,6,6,0,15.177053451538086,18.545413970947266,1134.92138671875,42240.7890625,6,6,2,5,36,48,0,0,0,0,finite estimates available
+qwen,5,False,3,2,2,2,0,2,8.680575370788574,15.625035285949707,,,0,2,1,2,26,48,0,0,0,0,unestimable
+qwen,6,False,1,0,1,1,0,1,19.714492797851562,19.714492797851562,,,0,1,0,1,33,48,0,0,0,0,unestimable
+qwen,7,False,0,0,0,0,0,0,,,,,0,0,0,0,36,48,0,0,0,0,no matched held-out rows
+qwen,8,False,0,0,0,0,0,0,,,,,0,0,0,0,30,48,0,0,0,0,no matched held-out rows
+llama,1,True,0,0,0,0,0,0,,,,,0,0,0,0,29,48,0,0,0,0,exact anchor
+llama,2,False,128,48,48,48,48,0,4.010194778442383,10.18655014038086,52.82194519042969,479.61785888671875,42,48,17,30,30,48,9,9,7,2,finite estimates available
+llama,3,False,44,11,17,17,17,0,4.562806129455566,9.959181785583496,62.681312561035156,262.22906494140625,17,17,6,11,30,48,3,3,3,0,finite estimates available
+llama,4,False,24,5,6,6,6,0,9.229883193969727,10.580341339111328,25.730484008789062,210.90487670898438,6,6,2,5,28,48,1,1,1,0,finite estimates available
+llama,5,False,13,4,2,2,2,0,5.311427116394043,6.380329608917236,284.6803894042969,333.8935852050781,2,2,0,2,28,48,0,0,0,0,finite estimates available
+llama,6,False,1,2,0,0,0,0,,,,,0,0,0,0,34,48,0,0,0,0,no matched held-out rows
+llama,7,False,0,0,0,0,0,0,,,,,0,0,0,0,32,48,0,0,0,0,no matched held-out rows
+llama,8,False,0,0,0,0,0,0,,,,,0,0,0,0,29,48,0,0,0,0,no matched held-out rows
+q14,1,True,0,0,0,0,0,0,,,,,0,0,0,0,31,48,0,0,0,0,exact anchor
+q14,2,False,128,48,48,48,48,0,15.20932388305664,25.395265579223633,2113.421630859375,49424.38671875,47,48,16,31,31,48,6,6,5,1,finite estimates available
+q14,3,False,45,16,16,16,16,0,11.24071216583252,24.76102638244629,840.68701171875,138696.609375,16,16,7,15,39,48,0,0,0,0,finite estimates available
+q14,4,False,12,10,7,7,7,0,18.351350784301758,20.723003387451172,2657.139892578125,41024.0234375,7,7,2,5,33,48,0,0,0,0,finite estimates available
+q14,5,False,3,0,2,2,0,2,18.479290008544922,20.529253005981445,,,0,2,0,1,26,48,0,0,0,0,unestimable
+q14,6,False,0,0,0,0,0,0,,,,,0,0,0,0,26,48,0,0,0,0,no matched held-out rows
+q14,7,False,0,0,0,0,0,0,,,,,0,0,0,0,31,48,0,0,0,0,no matched held-out rows
+q14,8,False,0,0,0,0,0,0,,,,,0,0,0,0,36,48,0,0,0,0,no matched held-out rows

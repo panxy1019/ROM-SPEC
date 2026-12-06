@@ -1,0 +1,84 @@
+--- src/verify.py
++++ src/verify.py
+@@ -208,7 +208,7 @@
+            eos_token_id=None, pad_token_id=None, profile=False, shortlist=None, adaptive=False,
+            sampling_uniforms=None, state_certificate=None,
+            tree_certificate=None, tree_prune_ratio=None, tree_protected_depth=0, tree_rank_routing=False,
+-           target_graph=None):
++           target_graph=None, draft_provider=None):
+     """Return generated IDs and counters from exact target verification.
+ 
+     The default returns B by budget IDs. EOS accepts an integer or iterable,
+@@ -237,6 +237,8 @@
+     row tokens, excluding padding and rows that reached EOS. Profiling
+     measures synchronized wall time, including the ROM head in draft time.
+     """
++    if draft_provider is not None and (rom is not None or sampling_uniforms is not None):
++        raise ValueError("External drafting uses the shared greedy verifier without a ROM")
+     if ids.ndim != 2 or (mask is not None and mask.shape != ids.shape):
+         raise ValueError("IDs and attention mask must have the same batch-by-prompt shape")
+     batch, prompt_width = ids.shape
+@@ -364,6 +366,9 @@
+     max_stage = 1 if rom is None else k + 1 + int(tree)
+     if beam_settings is not None:
+         max_stage = 1 + beam_settings.width * draft_width
++    if draft_provider is not None:
++        max_stage = draft_provider.query_budget
++        stats["external_proposed_nodes"] = 0
+     capacity = prompt_width + budget - 1 + max_stage
+     if target_graph is None:
+         cache = StaticCache(config=model.config, max_cache_len=capacity)
+@@ -396,7 +401,11 @@
+         last_final = final[rows, final_slots]
+         last_middle = middle[rows, final_slots] if requires_middle else None
+         if draws is None:
+-            first = model.lm_head(last_final).argmax(dim=-1).tolist()
++            logits = model.lm_head(last_final)
++            first = logits.argmax(dim=-1).tolist()
++            if draft_provider is not None and draft_provider.recycles:
++                draft_provider.observe_prefill(ids[rows, final_slots], logits)
++            del logits
+         else:
+             first = categorical_from_uniform(model.lm_head(last_final), draws[:, 0]).tolist()
+     local = None
+@@ -433,7 +442,19 @@
+             min(draft_width, max(0, left - 1)) for left in remaining
+         ] if rom is not None else [0] * batch
+         plans = [_Proposal([anchor], [-1]) if left else _Proposal([], []) for anchor, left in zip(anchors, remaining)]
+-        if max(proposal_widths):
++        if draft_provider is not None and max(remaining) > 1:
++            with _timer(stats, "draft", ids.device, profile):
++                work = draft_provider.propose(plans, last_final, remaining)
++                stats["draft_rounds"] += 1
++                stats["draft_calls"] += work.draft_calls
++                stats["head_calls"] += work.head_calls
++                stats["draft_scheduled_row_tokens"] += work.scheduled_draft or 0
++                stats["head_scheduled_row_tokens"] += work.scheduled_head or 0
++                stats["external_proposed_nodes"] += sum(max(len(plan.tokens) - 1, 0) for plan in plans)
++                for row, (drafts, heads) in enumerate(zip(work.draft_rows, work.head_rows)):
++                    stats["draft_active_row_tokens_per_row"][row] += drafts
++                    stats["head_active_row_tokens_per_row"][row] += heads
++        elif max(proposal_widths):
+             with _timer(stats, "draft", ids.device, profile):
+                 if history is not None:
+                     state = rom.initial_state(last_final, last_middle, ema=history)
+@@ -527,7 +548,9 @@
+                 stats[f"target_graph_width_{graph_width}_calls"] = stats.get(f"target_graph_width_{graph_width}_calls", 0) + 1
+             else:
+                 final, middle = target(tokens, positions, attention, start)
+-            if draws is None:
++            if draft_provider is not None and draft_provider.recycles:
++                predicted = draft_provider.observe(plans, model.lm_head(final))
++            elif draws is None:
+                 predicted = model.lm_head(final).argmax(dim=-1).tolist()
+             else:
+                 # A consumed input at position P + t - 1 predicts output t.
+@@ -553,7 +576,7 @@
+                 path = []
+             paths.append(path)
+ 
+-        if rom is not None:
++        if rom is not None or (draft_provider is not None and draft_provider.needs_state):
+             last_nodes = ids.new_tensor([path[-1] if path else 0 for path in paths], dtype=torch.long)
+             last_final = final[rows, last_nodes]
+             last_middle = middle[rows, last_nodes] if requires_middle else None

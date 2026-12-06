@@ -1,0 +1,73 @@
+\section{Continuous-batching protocol}
+\label{sec:serving-protocol}
+We run a pinned build of SGLang~v0.5.12~\cite{sglang} on one NVIDIA A40 with a
+Qwen3-8B~\cite{qwen3} BF16 target, Triton attention, and greedy decoding. Native
+decoding and the two public draft checkpoints use the same target,
+input tokenization, server, client, and arrival records. The external
+checkpoints are AngelSlim EAGLE-3~\cite{eagle3} for Qwen3-8B and the z-lab DFlash~\cite{dflash}
+checkpoint for the same target. The EAGLE-3 pilot uses one branch and
+three speculative steps. The DFlash block size is sixteen. The common
+development comparison uses eager target execution, a maximum of
+sixteen active requests, and disabled radix caching and overlap
+scheduling. All evaluated requests fit within full prefills. The
+subsequent CUDA Graph probe changes only the qualified ROM target path
+and is a separately instrumented diagnostic.
+
+\paragraph{Target-owned state.}
+At prefill completion, the adapter retains the final target hidden
+state and encodes it in the latent space. At decode, it checks that
+the cached latent state belongs to the request's last committed input
+prefix. The last emitted token is the anchor for the next target
+verification. The token-conditioned rollout constructs a prefix-closed
+tree with a fixed physical query cap for the entire scheduled batch.
+The proposer uses a common shortlist of 8,192 tokens, six rollout
+steps, and eight score lanes. Each tree query receives the correct
+position and can attend to its own ancestors and the cached prefix.
+Any unused physical slots are excluded from the greedy tree traversal.
+The upstream verifier uses full-vocabulary target logits to choose
+the accepted path. The upstream allocator retains its physical KV
+slots and releases the other slots. To seed the next iteration, we
+project the last committed target hidden row. An independent audit
+links the per-iteration cache positions and allocator events to the
+actual emitted continuations. Request arrivals and retirements occur
+between decode iterations in the running HTTP server.
+
+\paragraph{Paired arrival traces.}
+Each trace contains all 64 frozen development inputs. The two task
+domains are balanced over output limits of 32, 64, 96, and 128 tokens.
+Greedy continuations run to these fixed limits. A random permutation
+sets request order; independent exponential gaps are rescaled to
+match the prespecified rate exactly over the arrival span. The rates
+are approximately 2.96, 4.74, and 6.52 requests per second, derived
+from an independent native capacity pilot. Three arrival seeds are
+crossed with the three rates. Every engine variant replays the same
+arrival schedule, prompt IDs, and limits. Cold loading and the common
+warmup are outside the measured interval. The end-to-end interval
+starts at the planned first arrival and includes communication,
+queueing, and the final drain. Telemetry and stage synchronization
+are reserved for the separate functional probes.
+
+\paragraph{Endpoints.}
+For request \(i\), let \(N_i\) count emitted tokens and let
+\(s_i=1\) if its time to first token is at most one second and
+its average time per subsequent token is at most 80\,ms. In a
+trace of wall duration \(T\), the token throughput and goodput are
+\(\sum_i N_i/T\) and \(\sum_i s_iN_i/T\), respectively. Goodput in
+requests per second is \(\sum_i s_i/T\). First-token and per-token
+tail summaries are percentiles over the requests in each trace,
+then medians across the three traces at each rate. We retain the
+individual traces and report the interquartile range descriptively.
+The common endpoint includes all planned requests. A streamed
+chunk can emit multiple tokens, so chunk gaps measure client
+observations separately from mean time per token.
+
+For the speculative modes let \(V\) be the number of active
+sequence verification passes, \(M\) the engine's count of
+correct draft tokens in those passes, and \(U=\sum_i(N_i-1)\)
+the observed output after each request's prefill token. We report
+\(\bar a=M/V\), \(\tau=1+\bar a\), and \(u=U/V\). The total number of
+scheduled queries additionally depends on the physical cap and any
+padding. We audit exact sequences and the earliest divergence
+against rerun native serving on matching traces. Replaying the
+same native model under different arrival rates provides an
+independent numerical sensitivity check.

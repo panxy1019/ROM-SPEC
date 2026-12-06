@@ -1,0 +1,271 @@
+{
+  "finalists": [
+    "dspark_shortlist",
+    "eagle3_projected"
+  ],
+  "nominal_margin": 0.02,
+  "comparisons": {
+    "ifeval": {
+      "dspark_shortlist": {
+        "native": {
+          "examples": 384,
+          "candidate_passed": 263,
+          "control_passed": 263,
+          "gains": 7,
+          "losses": 7,
+          "delta": 0.0,
+          "familywise_one_sided_95_lower": -0.04208835481947897,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "dspark": {
+          "examples": 384,
+          "candidate_passed": 263,
+          "control_passed": 262,
+          "gains": 4,
+          "losses": 3,
+          "delta": 0.0026041666666666665,
+          "familywise_one_sided_95_lower": -0.02915779295209357,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "dflash": {
+          "examples": 384,
+          "candidate_passed": 263,
+          "control_passed": 256,
+          "gains": 12,
+          "losses": 5,
+          "delta": 0.018229166666666668,
+          "familywise_one_sided_95_lower": -0.027081004843176125,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "eagle3": {
+          "examples": 384,
+          "candidate_passed": 263,
+          "control_passed": 262,
+          "gains": 9,
+          "losses": 8,
+          "delta": 0.0026041666666666665,
+          "familywise_one_sided_95_lower": -0.043180232889338394,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "eagle3_official": {
+          "examples": 384,
+          "candidate_passed": 263,
+          "control_passed": 264,
+          "gains": 6,
+          "losses": 7,
+          "delta": -0.0026041666666666665,
+          "familywise_one_sided_95_lower": -0.04329646727084782,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        }
+      },
+      "eagle3_projected": {
+        "native": {
+          "examples": 384,
+          "candidate_passed": 259,
+          "control_passed": 263,
+          "gains": 6,
+          "losses": 10,
+          "delta": -0.010416666666666666,
+          "familywise_one_sided_95_lower": -0.054416559549416384,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "dspark": {
+          "examples": 384,
+          "candidate_passed": 259,
+          "control_passed": 262,
+          "gains": 7,
+          "losses": 10,
+          "delta": -0.0078125,
+          "familywise_one_sided_95_lower": -0.053208447098047534,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "dflash": {
+          "examples": 384,
+          "candidate_passed": 259,
+          "control_passed": 256,
+          "gains": 7,
+          "losses": 4,
+          "delta": 0.0078125,
+          "familywise_one_sided_95_lower": -0.03017574755892969,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "eagle3": {
+          "examples": 384,
+          "candidate_passed": 259,
+          "control_passed": 262,
+          "gains": 9,
+          "losses": 12,
+          "delta": -0.0078125,
+          "familywise_one_sided_95_lower": -0.057660490606792,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "eagle3_official": {
+          "examples": 384,
+          "candidate_passed": 259,
+          "control_passed": 264,
+          "gains": 6,
+          "losses": 11,
+          "delta": -0.013020833333333334,
+          "familywise_one_sided_95_lower": -0.05800678071064492,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        }
+      }
+    },
+    "gsm8k": {
+      "dspark_shortlist": {
+        "native": {
+          "examples": 1319,
+          "candidate_passed": 1211,
+          "control_passed": 1206,
+          "gains": 16,
+          "losses": 11,
+          "delta": 0.0037907505686125853,
+          "familywise_one_sided_95_lower": -0.01235400185313418,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": true
+        },
+        "dspark": {
+          "examples": 1319,
+          "candidate_passed": 1211,
+          "control_passed": 1213,
+          "gains": 0,
+          "losses": 2,
+          "delta": -0.001516300227445034,
+          "familywise_one_sided_95_lower": -0.007447401350658613,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": true
+        }
+      },
+      "eagle3_projected": {
+        "native": {
+          "examples": 1319,
+          "candidate_passed": 1210,
+          "control_passed": 1206,
+          "gains": 25,
+          "losses": 21,
+          "delta": 0.003032600454890068,
+          "familywise_one_sided_95_lower": -0.017615640773467153,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": true
+        },
+        "dspark": {
+          "examples": 1319,
+          "candidate_passed": 1210,
+          "control_passed": 1213,
+          "gains": 15,
+          "losses": 18,
+          "delta": -0.002274450341167551,
+          "familywise_one_sided_95_lower": -0.0199597663295734,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": true
+        }
+      }
+    },
+    "humaneval": {
+      "dspark_shortlist": {
+        "native": {
+          "examples": 164,
+          "candidate_passed": 140,
+          "control_passed": 140,
+          "gains": 2,
+          "losses": 2,
+          "delta": 0.0,
+          "familywise_one_sided_95_lower": -0.058159528579950076,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "dspark": {
+          "examples": 164,
+          "candidate_passed": 140,
+          "control_passed": 140,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "familywise_one_sided_95_lower": -0.03456131877787978,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        }
+      },
+      "eagle3_projected": {
+        "native": {
+          "examples": 164,
+          "candidate_passed": 141,
+          "control_passed": 140,
+          "gains": 2,
+          "losses": 1,
+          "delta": 0.006097560975609756,
+          "familywise_one_sided_95_lower": -0.04703021703834042,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        },
+        "dspark": {
+          "examples": 164,
+          "candidate_passed": 141,
+          "control_passed": 140,
+          "gains": 2,
+          "losses": 1,
+          "delta": 0.006097560975609756,
+          "familywise_one_sided_95_lower": -0.04703021703834042,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        }
+      }
+    }
+  },
+  "reference_ifeval": [
+    "native",
+    "dspark",
+    "dflash",
+    "eagle3",
+    "eagle3_official"
+  ],
+  "reference_public": [
+    "native",
+    "dspark"
+  ],
+  "public_dspark_vs_native": {
+    "gsm8k": {
+      "dspark": {
+        "native": {
+          "examples": 1319,
+          "candidate_passed": 1213,
+          "control_passed": 1206,
+          "gains": 17,
+          "losses": 10,
+          "delta": 0.00530705079605762,
+          "familywise_one_sided_95_lower": -0.007968606477143458,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": true
+        }
+      }
+    },
+    "humaneval": {
+      "dspark": {
+        "native": {
+          "examples": 164,
+          "candidate_passed": 140,
+          "control_passed": 140,
+          "gains": 2,
+          "losses": 2,
+          "delta": 0.0,
+          "familywise_one_sided_95_lower": -0.04758894354476756,
+          "nominal_margin": 0.02,
+          "meets_bounded_endpoint": false
+        }
+      }
+    }
+  },
+  "ifeval_sha256": "3aaf2997f4f6c8758e52b4bc145c43f265b9e460a23835349be28dc64b3fc66f",
+  "ifeval_controls_sha256": "0a7c9a2f885cf67822049d8962c60c45193b2c4734a0cf7ae689f4b73caf97a3",
+  "public_sha256": "9df9b012202267acdaaadf523f83c04481f0ad605837807ffa3a44211397f923"
+}

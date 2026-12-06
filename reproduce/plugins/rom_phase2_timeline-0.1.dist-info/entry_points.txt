@@ -1,0 +1,2 @@
+[sglang.srt.plugins]
+rom_phase2_timeline = phase2.timeline:register

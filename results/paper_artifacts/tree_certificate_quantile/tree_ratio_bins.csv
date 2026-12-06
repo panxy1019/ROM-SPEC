@@ -1,0 +1,9 @@
+model,ratio_bin,ratio_min,ratio_max,positions,problems,accepted_by_recorded_teacher,agreement_rate,cluster_bootstrap_ci95_low,cluster_bootstrap_ci95_high,position_gate_pass,reachable_gate_pass,reachable_gate_correct,reachable_gate_incorrect
+qwen,"[0, 0.5)",0,0.5,3,2,3,1.0,1.0,1.0,3,2,2,0
+qwen,"[0.5, 1)",0.5,1,5,5,5,1.0,1.0,1.0,0,0,0,0
+qwen,"[1, 2)",1,2,5,5,4,0.8,0.3333333432674408,1.0,0,0,0,0
+qwen,"[2, 4)",2,4,12,11,10,0.8333333333333334,0.5833333134651184,1.0,0,0,0,0
+qwen,"[4, 8)",4,8,15,12,11,0.7333333333333333,0.5333333611488342,0.9333333373069763,0,0,0,0
+qwen,8+,8,inf,248,48,59,0.23790322580645162,0.18216173350811005,0.2961574196815491,0,0,0,0
+qwen,Tie,,,0,0,0,,,,0,0,0,0
+qwen,Unestimable,,,0,0,0,,,,0,0,0,0

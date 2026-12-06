@@ -1,0 +1,3 @@
+model,dataset,n,batch,target_passed,rom_passed,quality_delta_percentage_points,gained,lost,aggregate_score_parity,non_degradation,exact_sequences,source
+Qwen3-8B,gsm8k,1319,16,1199,1203,0.3032600454890068,24,20,False,True,591,results/predeclared/quality-qwen8b/scores.json
+Qwen3-8B,humaneval,164,16,140,141,0.6097560975609756,1,0,False,True,138,results/predeclared/quality-qwen8b/scores.json

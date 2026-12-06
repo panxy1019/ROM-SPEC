@@ -1,0 +1,251 @@
+{
+  "measured_device_cap_bytes": 34359738368,
+  "context_tokens": 8192,
+  "verifier_width": 8,
+  "gpu": "NVIDIA A40",
+  "official_sha256": "507bc7a4d55c2bea0ad0128f4bae847eecac577eea8d0eb26e417dd7a262dd12",
+  "results": {
+    "r2048_full_d20": {
+      "cells": [
+        {
+          "ingress_batch": 1,
+          "candidate": {
+            "paired_groups": 16,
+            "sequences": 16,
+            "median_throughput": {
+              "paired_groups": 16,
+              "median": 25.367905724677378,
+              "iqr": [
+                23.746778992830226,
+                26.78150211887145
+              ],
+              "ci95": [
+                23.748855571190308,
+                26.92515305974392
+              ]
+            },
+            "hours_per_million_output": {
+              "paired_groups": 16,
+              "median": 10.952580289287855,
+              "iqr": [
+                10.37301313570222,
+                11.697493130971754
+              ],
+              "ci95": [
+                10.318095729518163,
+                11.69647004442393
+              ]
+            },
+            "A": 0.9766536964980544,
+            "tau": 1.9766536964980546,
+            "u": 1.9766536964980546,
+            "peak_measured_bytes": 33747566592,
+            "allocated_target_cache_tokens": 89406,
+            "max_sampled_active_decode_requests": 1,
+            "decode_log_samples": 25,
+            "groups_with_decode_samples": 16
+          },
+          "official": {
+            "paired_groups": 16,
+            "sequences": 16,
+            "median_throughput": {
+              "paired_groups": 16,
+              "median": 44.52149206171387,
+              "iqr": [
+                42.448154489562256,
+                45.28802884615476
+              ],
+              "ci95": [
+                42.63940371452197,
+                45.288680542938536
+              ]
+            },
+            "hours_per_million_output": {
+              "paired_groups": 16,
+              "median": 6.239202994038351,
+              "iqr": [
+                6.133581836264865,
+                6.544332777088533
+              ],
+              "ci95": [
+                6.133495800087177,
+                6.514579322861714
+              ]
+            },
+            "A": 4.291666666666667,
+            "tau": 5.291666666666667,
+            "u": 5.291666666666667,
+            "peak_measured_bytes": 33642708992,
+            "allocated_target_cache_tokens": 74309,
+            "max_sampled_active_decode_requests": 1,
+            "decode_log_samples": 6,
+            "groups_with_decode_samples": 6
+          },
+          "exact_output_sequences": 15,
+          "paired_throughput_ratio": {
+            "paired_groups": 16,
+            "median": 0.5909578674696895,
+            "iqr": [
+              0.5375757977923933,
+              0.6400543487838644
+            ],
+            "ci95": [
+              0.5362097338413351,
+              0.6246448386262174
+            ]
+          }
+        },
+        {
+          "ingress_batch": 4,
+          "candidate": {
+            "paired_groups": 4,
+            "sequences": 16,
+            "median_throughput": {
+              "paired_groups": 4,
+              "median": 42.970129439311634,
+              "iqr": [
+                42.580002857494115,
+                43.53554949549515
+              ],
+              "ci95": [
+                42.35556938929337,
+                44.28586338679387
+              ]
+            },
+            "hours_per_million_output": {
+              "paired_groups": 4,
+              "median": 6.46478704058811,
+              "iqr": [
+                6.381106334427185,
+                6.523728056385557
+              ],
+              "ci95": [
+                6.27238031585067,
+                6.558235003871637
+              ]
+            },
+            "A": 0.9670861568247822,
+            "tau": 1.9670861568247822,
+            "u": 1.9670861568247822,
+            "peak_measured_bytes": 33950990336,
+            "allocated_target_cache_tokens": 89406,
+            "max_sampled_active_decode_requests": 4,
+            "decode_log_samples": 7,
+            "groups_with_decode_samples": 4
+          },
+          "official": {
+            "paired_groups": 4,
+            "sequences": 16,
+            "median_throughput": {
+              "paired_groups": 4,
+              "median": 60.0560888683778,
+              "iqr": [
+                57.13113203172293,
+                61.64315703907202
+              ],
+              "ci95": [
+                52.84456476922541,
+                61.916058303687635
+              ]
+            },
+            "hours_per_million_output": {
+              "paired_groups": 4,
+              "median": 4.628178047722839,
+              "iqr": [
+                4.506251797364611,
+                4.871732006298165
+              ],
+              "ci95": [
+                4.486360814755447,
+                5.256506113558619
+              ]
+            },
+            "A": 4.1313131313131315,
+            "tau": 5.1313131313131315,
+            "u": 5.1313131313131315,
+            "peak_measured_bytes": 33844035584,
+            "allocated_target_cache_tokens": 74309,
+            "max_sampled_active_decode_requests": 4,
+            "decode_log_samples": 1,
+            "groups_with_decode_samples": 1
+          },
+          "exact_output_sequences": 14,
+          "paired_throughput_ratio": {
+            "paired_groups": 4,
+            "median": 0.7239399862604776,
+            "iqr": [
+              0.7106337095282911,
+              0.751073584982902
+            ],
+            "ci95": [
+              0.6840805204612118,
+              0.8191087400206951
+            ]
+          }
+        },
+        {
+          "ingress_batch": 16,
+          "candidate": {
+            "paired_groups": 1,
+            "sequences": 16,
+            "median_throughput": {
+              "paired_groups": 1,
+              "median": 49.90354981614088,
+              "iqr": null,
+              "ci95": null
+            },
+            "hours_per_million_output": {
+              "paired_groups": 1,
+              "median": 5.5662929551342835,
+              "iqr": null,
+              "ci95": null
+            },
+            "A": 0.9709020368574199,
+            "tau": 1.97090203685742,
+            "u": 1.97090203685742,
+            "peak_measured_bytes": 33950990336,
+            "allocated_target_cache_tokens": 89406,
+            "max_sampled_active_decode_requests": 10,
+            "decode_log_samples": 4,
+            "groups_with_decode_samples": 1
+          },
+          "official": {
+            "paired_groups": 1,
+            "sequences": 16,
+            "median_throughput": {
+              "paired_groups": 1,
+              "median": 62.039670262428665,
+              "iqr": null,
+              "ci95": null
+            },
+            "hours_per_million_output": {
+              "paired_groups": 1,
+              "median": 4.477421891553806,
+              "iqr": null,
+              "ci95": null
+            },
+            "A": 4.418666666666667,
+            "tau": 5.418666666666667,
+            "u": 5.418666666666667,
+            "peak_measured_bytes": 33844035584,
+            "allocated_target_cache_tokens": 74309,
+            "max_sampled_active_decode_requests": 7,
+            "decode_log_samples": 1,
+            "groups_with_decode_samples": 1
+          },
+          "exact_output_sequences": 15,
+          "paired_throughput_ratio": {
+            "paired_groups": 1,
+            "median": 0.8043812870869264,
+            "iqr": null,
+            "ci95": null
+          }
+        }
+      ],
+      "raw_run": "P5-R4-density-full-d20-dspark-001",
+      "receipt_sha256": "88013311c27feaf72a8799d3dcc610d5e3dca901f9b0f798ef992d3972abd8ad"
+    }
+  },
+  "server_log_utc_offset": "+0800",
+  "scope": "Identical physical memory ceiling, requested batch sizes and source-derived contexts. Static reserve is chosen per deployment. Each scheduler sample is assigned to an exact measured request group whose response window contains its whole logged second. Allocated cache tokens measure device reservation. The decode counts measure sampled simultaneous requests."
+}

@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+/.venv
+/artifacts
+/models
+/data
+/assets/
+/results/
+/manifests/*-runtime.json
+/runtime/tmp/
+
+# Phase III generated caches and append-only run journal
+/checkpoints/
+/external/
+/EXPERIMENT_LOG.md
+
+# Local model checkpoints
+*.bin
+*.ckpt
+*.gguf
+*.h5
+*.npz
+*.onnx
+*.pkl
+*.pt
+*.pth
+*.safetensors

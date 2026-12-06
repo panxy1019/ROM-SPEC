@@ -1,0 +1,2 @@
+[sglang.srt.plugins]
+rom_phase3_profile = phase3.serving_profile:register

@@ -1,0 +1,2777 @@
+{
+  "candidate": "d50_operator",
+  "independent_bootstrap_unit": "atomic request group at fixed B/horizon",
+  "receipts": {
+    "d50_operator": {
+      "path": "results/raw/P5-R6-eagle-dev-d50-operator-q6-001",
+      "args": {
+        "mode": "rom8",
+        "source": "P2-R2-rom6-cumulative-n1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "55267",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--disable-overlap-schedule",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--speculative-algorithm",
+          "ROMNEXT",
+          "--chunked-prefill-size",
+          "-1",
+          "--page-size",
+          "1",
+          "--speculative-num-draft-tokens",
+          "6",
+          "--enable-return-hidden-states"
+        ],
+        "source_protocol_sha256": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+        "source_result_sha256": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+          "load_results.json": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+          "variant_protocol.json": "570cb940b13edb702c013f20a44849b4d3d42a7ed5c5a76963aff89e12fc995e",
+          "variant_qualification.json": "13c804844ae020092410ceb6e9ffaf7cfa1fd8fd54e6854af6b45246207eff95"
+        },
+        "family": "rom",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "phase5_eagle_student": {
+          "architecture": {
+            "family": "eagle",
+            "rank": 2048,
+            "layers": 1,
+            "heads": 16,
+            "kv_heads": 4,
+            "context_dim": 1280,
+            "steps": 7,
+            "markov_rank": 256,
+            "ffn": 0,
+            "eagle_shifted": true
+          },
+          "checkpoint_sha256": "ba723e38c983c1a178d01eb4c61e81b7905c12754de817a521995082a904e9c5",
+          "basis_sha256": "a08897c61520bfe834a4986dc92d342c489f54a6ccb9f82318afa4eee8c787fc",
+          "history": 512,
+          "tree": [
+            4,
+            2,
+            6
+          ]
+        },
+        "phase5_target_graph": {
+          "physical_width": 6,
+          "layers": [
+            1,
+            9,
+            17,
+            25,
+            33
+          ]
+        },
+        "context_limit": 2048,
+        "cap": 6,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "nvml_cap_gib": null,
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 39.53641077503562,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 5,
+      "result_digest": "7f7a47865e5ee021d5593498ad483e02b1b3f99a96b3f4ba27d2af67d8ace7ae"
+    },
+    "d20_operator": {
+      "path": "results/raw/P5-R6-eagle-dev-d20-operator-q6-001",
+      "args": {
+        "mode": "rom8",
+        "source": "P2-R2-rom6-cumulative-n1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "53549",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--disable-overlap-schedule",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--speculative-algorithm",
+          "ROMNEXT",
+          "--chunked-prefill-size",
+          "-1",
+          "--page-size",
+          "1",
+          "--speculative-num-draft-tokens",
+          "6",
+          "--enable-return-hidden-states"
+        ],
+        "source_protocol_sha256": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+        "source_result_sha256": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+          "load_results.json": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+          "variant_protocol.json": "570cb940b13edb702c013f20a44849b4d3d42a7ed5c5a76963aff89e12fc995e",
+          "variant_qualification.json": "13c804844ae020092410ceb6e9ffaf7cfa1fd8fd54e6854af6b45246207eff95"
+        },
+        "family": "rom",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "phase5_eagle_student": {
+          "architecture": {
+            "family": "eagle",
+            "rank": 2048,
+            "layers": 1,
+            "heads": 16,
+            "kv_heads": 4,
+            "context_dim": 1280,
+            "steps": 7,
+            "markov_rank": 256,
+            "ffn": 0,
+            "eagle_shifted": true
+          },
+          "checkpoint_sha256": "0feb4ad172c5c76cd3938ae6e67c31bd51e6491c55078a42ea74cc5e9141736b",
+          "basis_sha256": "a08897c61520bfe834a4986dc92d342c489f54a6ccb9f82318afa4eee8c787fc",
+          "history": 512,
+          "tree": [
+            4,
+            2,
+            6
+          ]
+        },
+        "phase5_target_graph": {
+          "physical_width": 6,
+          "layers": [
+            1,
+            9,
+            17,
+            25,
+            33
+          ]
+        },
+        "context_limit": 2048,
+        "cap": 6,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "nvml_cap_gib": null,
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 38.53817719593644,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 5,
+      "result_digest": "928f96dff11e30028f4ba7819f7a0b7443b24452385cf721f1d3c8d4e31c6a6a"
+    },
+    "d50_learned": {
+      "path": "results/raw/P5-R6-eagle-dev-d50-learned-q6-001",
+      "args": {
+        "mode": "rom8",
+        "source": "P2-R2-rom6-cumulative-n1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "36575",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--disable-overlap-schedule",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--speculative-algorithm",
+          "ROMNEXT",
+          "--chunked-prefill-size",
+          "-1",
+          "--page-size",
+          "1",
+          "--speculative-num-draft-tokens",
+          "6",
+          "--enable-return-hidden-states"
+        ],
+        "source_protocol_sha256": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+        "source_result_sha256": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+          "load_results.json": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+          "variant_protocol.json": "570cb940b13edb702c013f20a44849b4d3d42a7ed5c5a76963aff89e12fc995e",
+          "variant_qualification.json": "13c804844ae020092410ceb6e9ffaf7cfa1fd8fd54e6854af6b45246207eff95"
+        },
+        "family": "rom",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "phase5_eagle_student": {
+          "architecture": {
+            "family": "eagle",
+            "rank": 2048,
+            "layers": 1,
+            "heads": 16,
+            "kv_heads": 4,
+            "context_dim": 1280,
+            "steps": 7,
+            "markov_rank": 256,
+            "ffn": 0,
+            "eagle_shifted": true
+          },
+          "checkpoint_sha256": "163a7685fba8b9d2b866968bc81fdf15ce01309fcbed2cf1bdbc8ae827c3b7b0",
+          "basis_sha256": "a08897c61520bfe834a4986dc92d342c489f54a6ccb9f82318afa4eee8c787fc",
+          "history": 512,
+          "tree": [
+            4,
+            2,
+            6
+          ]
+        },
+        "phase5_target_graph": {
+          "physical_width": 6,
+          "layers": [
+            1,
+            9,
+            17,
+            25,
+            33
+          ]
+        },
+        "context_limit": 2048,
+        "cap": 6,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "nvml_cap_gib": null,
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 35.528939083218575,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 5,
+      "result_digest": "8c95f15b503f5009a95c42ee642e7e15d9806de080ca6061e019fe7be720f77b"
+    },
+    "d20_learned": {
+      "path": "results/raw/P5-R6-eagle-dev-d20-learned-q6-001",
+      "args": {
+        "mode": "rom8",
+        "source": "P2-R2-rom6-cumulative-n1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "46101",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--disable-overlap-schedule",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--speculative-algorithm",
+          "ROMNEXT",
+          "--chunked-prefill-size",
+          "-1",
+          "--page-size",
+          "1",
+          "--speculative-num-draft-tokens",
+          "6",
+          "--enable-return-hidden-states"
+        ],
+        "source_protocol_sha256": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+        "source_result_sha256": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+          "load_results.json": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+          "variant_protocol.json": "570cb940b13edb702c013f20a44849b4d3d42a7ed5c5a76963aff89e12fc995e",
+          "variant_qualification.json": "13c804844ae020092410ceb6e9ffaf7cfa1fd8fd54e6854af6b45246207eff95"
+        },
+        "family": "rom",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "phase5_eagle_student": {
+          "architecture": {
+            "family": "eagle",
+            "rank": 2048,
+            "layers": 1,
+            "heads": 16,
+            "kv_heads": 4,
+            "context_dim": 1280,
+            "steps": 7,
+            "markov_rank": 256,
+            "ffn": 0,
+            "eagle_shifted": true
+          },
+          "checkpoint_sha256": "155b57d6e0a8124cc57581e1cded38f588f7067365e304c64795d5ca74a058d2",
+          "basis_sha256": "a08897c61520bfe834a4986dc92d342c489f54a6ccb9f82318afa4eee8c787fc",
+          "history": 512,
+          "tree": [
+            4,
+            2,
+            6
+          ]
+        },
+        "phase5_target_graph": {
+          "physical_width": 6,
+          "layers": [
+            1,
+            9,
+            17,
+            25,
+            33
+          ]
+        },
+        "context_limit": 2048,
+        "cap": 6,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "nvml_cap_gib": null,
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 38.03388413786888,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 5,
+      "result_digest": "72374a162311e3a9496bd14770ae12391155492db778db21ccd02288095a5205"
+    },
+    "initial": {
+      "path": "results/raw/P5-R4-full-d20-dev-eagle-graph-426-001",
+      "args": {
+        "mode": "rom8",
+        "source": "P2-R2-rom6-cumulative-n1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "47371",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--disable-overlap-schedule",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--speculative-algorithm",
+          "ROMNEXT",
+          "--chunked-prefill-size",
+          "-1",
+          "--page-size",
+          "1",
+          "--speculative-num-draft-tokens",
+          "6",
+          "--enable-return-hidden-states"
+        ],
+        "source_protocol_sha256": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+        "source_result_sha256": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "d77fd04da62f1c1ee840ab33f8cdd78101713df21eb2330cc4e1690194e3ce45",
+          "load_results.json": "8d74db7931f7c3a8aa8af6a8aa9fd9a011b8e409c3daeb4fe21e33386e7ad12d",
+          "variant_protocol.json": "570cb940b13edb702c013f20a44849b4d3d42a7ed5c5a76963aff89e12fc995e",
+          "variant_qualification.json": "13c804844ae020092410ceb6e9ffaf7cfa1fd8fd54e6854af6b45246207eff95"
+        },
+        "family": "rom",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "phase5_eagle_student": {
+          "architecture": {
+            "family": "eagle",
+            "rank": 2048,
+            "layers": 1,
+            "heads": 16,
+            "kv_heads": 4,
+            "context_dim": 1280,
+            "steps": 7,
+            "markov_rank": 256,
+            "ffn": 0,
+            "eagle_shifted": true
+          },
+          "checkpoint_sha256": "c27475a4e2d91c6c55819d130b55acfe59251589960b0e99a3a4157773f1ddd5",
+          "basis_sha256": "a08897c61520bfe834a4986dc92d342c489f54a6ccb9f82318afa4eee8c787fc",
+          "history": 512,
+          "tree": [
+            4,
+            2,
+            6
+          ]
+        },
+        "phase5_target_graph": {
+          "physical_width": 6,
+          "layers": [
+            1,
+            9,
+            17,
+            25,
+            33
+          ]
+        },
+        "context_limit": 2048,
+        "cap": 6,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "nvml_cap_gib": null,
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 38.53425341099501,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 5,
+      "result_digest": "75e01e38cef5c1e38b784732c0c8b0497e646a02fc3607fac3c5ae32c03c5406"
+    },
+    "matched_official_eagle": {
+      "path": "results/raw/P5-R2-eagle-official-426-002",
+      "args": {
+        "mode": "eagle3",
+        "source": "P2-R2-graph-eagle3-v2-s1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "41509",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--speculative-algorithm",
+          "EAGLE3",
+          "--speculative-draft-model-path",
+          "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-eagle-official-package-001/model",
+          "--speculative-num-steps",
+          "4",
+          "--speculative-eagle-topk",
+          "2",
+          "--speculative-num-draft-tokens",
+          "6",
+          "--speculative-draft-attention-backend",
+          "triton",
+          "--cuda-graph-max-bs",
+          "16",
+          "--cuda-graph-bs",
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "source_protocol_sha256": "4ebfaab5c856440b41b491d88055e2271a50b04a84378b3466978d4c93cb351e",
+        "source_result_sha256": "162621629c5fc5f230109b576122fcafb4e334c99c7adee99c600192c75b294c",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "4ebfaab5c856440b41b491d88055e2271a50b04a84378b3466978d4c93cb351e",
+          "load_results.json": "162621629c5fc5f230109b576122fcafb4e334c99c7adee99c600192c75b294c",
+          "variant_protocol.json": "bc5a305720bdf1e2a46a039f47342bf70e573d2605f1312a16def6652a203107",
+          "variant_qualification.json": "c71f70b27cb7471e82dbc69e5b31f125f853785ee06eda43a0d608dbad19e6e3"
+        },
+        "family": "eagle3",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "phase5_eagle_official": {
+          "weights_sha256": "3f74680b5dffaa2f954a06e43c92139305f5ccaa71934707ca5a87c172625615",
+          "revision": "f6485ba8d21e11942958617dbe7e71b467f38f38",
+          "tree": [
+            4,
+            2,
+            6
+          ],
+          "shared_embed_and_head": [
+            "embed_tokens.weight",
+            "lm_head.weight"
+          ]
+        },
+        "context_limit": 2048,
+        "cap": 6,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "nvml_cap_gib": null,
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 75.06142983958125,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 0,
+      "result_digest": "f7c3e128b3545f9b859e6468c4bb79c1cd0b91120fbab3906edd6e6c9bf2c390"
+    },
+    "official_eagle_chain": {
+      "path": "results/raw/P5-R2-eagle-official-314-002",
+      "args": {
+        "mode": "eagle3",
+        "source": "P2-R2-graph-eagle3-v2-s1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "41913",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--speculative-algorithm",
+          "EAGLE3",
+          "--speculative-draft-model-path",
+          "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-eagle-official-package-001/model",
+          "--speculative-num-steps",
+          "3",
+          "--speculative-eagle-topk",
+          "1",
+          "--speculative-num-draft-tokens",
+          "4",
+          "--speculative-draft-attention-backend",
+          "triton",
+          "--cuda-graph-max-bs",
+          "16",
+          "--cuda-graph-bs",
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "source_protocol_sha256": "4ebfaab5c856440b41b491d88055e2271a50b04a84378b3466978d4c93cb351e",
+        "source_result_sha256": "162621629c5fc5f230109b576122fcafb4e334c99c7adee99c600192c75b294c",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "4ebfaab5c856440b41b491d88055e2271a50b04a84378b3466978d4c93cb351e",
+          "load_results.json": "162621629c5fc5f230109b576122fcafb4e334c99c7adee99c600192c75b294c",
+          "variant_protocol.json": "bc5a305720bdf1e2a46a039f47342bf70e573d2605f1312a16def6652a203107",
+          "variant_qualification.json": "c71f70b27cb7471e82dbc69e5b31f125f853785ee06eda43a0d608dbad19e6e3"
+        },
+        "family": "eagle3",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "phase5_eagle_official": {
+          "weights_sha256": "3f74680b5dffaa2f954a06e43c92139305f5ccaa71934707ca5a87c172625615",
+          "revision": "f6485ba8d21e11942958617dbe7e71b467f38f38",
+          "tree": [
+            3,
+            1,
+            4
+          ],
+          "shared_embed_and_head": [
+            "embed_tokens.weight",
+            "lm_head.weight"
+          ]
+        },
+        "context_limit": 2048,
+        "cap": 4,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "nvml_cap_gib": null,
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 83.56465211510658,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 0,
+      "result_digest": "f621016c4d3861e7846ea43483c1ccf443a2103fe4b2d5690b8fa39f0384477b"
+    },
+    "projected_eagle": {
+      "path": "results/raw/P5-R2-eagle-official-projected-002",
+      "args": {
+        "mode": "eagle3",
+        "source": "P2-R2-graph-eagle3-v2-s1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "38359",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--speculative-algorithm",
+          "EAGLE3",
+          "--speculative-draft-model-path",
+          "/data/panxy/rom-spec/research/rom_spec_v4/results/raw/P5-R2-eagle-official-package-001/model",
+          "--speculative-num-steps",
+          "3",
+          "--speculative-eagle-topk",
+          "1",
+          "--speculative-num-draft-tokens",
+          "4",
+          "--speculative-draft-attention-backend",
+          "triton",
+          "--cuda-graph-max-bs",
+          "16",
+          "--cuda-graph-bs",
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "source_protocol_sha256": "4ebfaab5c856440b41b491d88055e2271a50b04a84378b3466978d4c93cb351e",
+        "source_result_sha256": "162621629c5fc5f230109b576122fcafb4e334c99c7adee99c600192c75b294c",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "4ebfaab5c856440b41b491d88055e2271a50b04a84378b3466978d4c93cb351e",
+          "load_results.json": "162621629c5fc5f230109b576122fcafb4e334c99c7adee99c600192c75b294c",
+          "variant_protocol.json": "bc5a305720bdf1e2a46a039f47342bf70e573d2605f1312a16def6652a203107",
+          "variant_qualification.json": "c71f70b27cb7471e82dbc69e5b31f125f853785ee06eda43a0d608dbad19e6e3"
+        },
+        "family": "eagle3",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "phase5_eagle_official": {
+          "weights_sha256": "3f74680b5dffaa2f954a06e43c92139305f5ccaa71934707ca5a87c172625615",
+          "revision": "f6485ba8d21e11942958617dbe7e71b467f38f38",
+          "tree": [
+            3,
+            1,
+            4
+          ],
+          "shared_embed_and_head": [
+            "embed_tokens.weight",
+            "lm_head.weight"
+          ],
+          "projected_head": {
+            "rank": 2048,
+            "basis_sha256": "02136455389514b8ce1f0d7fbe580e97846951dee08f8bc3663c08dff03544fa"
+          }
+        },
+        "context_limit": 2048,
+        "cap": 4,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "nvml_cap_gib": null,
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 69.5537519454956,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 0,
+      "result_digest": "866cf6dd05074f84cb71682b9cac3b8403b7a33049e5d09f40459d18887ac14e"
+    },
+    "dspark": {
+      "path": "results/raw/P5-R2-dspark-live-original-001",
+      "args": {
+        "mode": "dflash",
+        "source": "P2-R2-dflash-q8-n1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "58291",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--disable-overlap-schedule",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--speculative-algorithm",
+          "DSPARK",
+          "--speculative-draft-model-path",
+          "/data/panxy/rom-spec/research/rom_spec_v2/checkpoints/dspark_qwen3_8b_block7",
+          "--speculative-num-draft-tokens",
+          "8",
+          "--speculative-draft-attention-backend",
+          "triton",
+          "--cuda-graph-max-bs",
+          "16",
+          "--cuda-graph-bs",
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "source_protocol_sha256": "eefbda715b21cfec079e0d30a9f2dba3ae4affbf7bcb1dc3b0f41ac30db1b9c4",
+        "source_result_sha256": "00d76b1342b0d292ad996acd5bba6606aa4144f0d90607a7f8bd2fee45b830b9",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "eefbda715b21cfec079e0d30a9f2dba3ae4affbf7bcb1dc3b0f41ac30db1b9c4",
+          "load_results.json": "00d76b1342b0d292ad996acd5bba6606aa4144f0d90607a7f8bd2fee45b830b9",
+          "variant_protocol.json": "7d1170b774a112a927d8bb12d33f011e1846e40d1926d3e2367217291fcdaf8e",
+          "variant_qualification.json": "89afc8203dcf39a167397a5a89b94ac2a0f06d03c81c287cf7adcee3cd9f956b"
+        },
+        "dspark_revision": "03326e5043815da1f81b109078b2889737c26017",
+        "dspark_weight_sha256": "5c922d1f96c8d18dbdf005c40ea99878d9133d70eaa3be4bd1077ee5f2afc1e5",
+        "verifier_topology": "official block-7 Markov + known anchor, static verifier",
+        "family": "dspark",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "context_limit": 2048,
+        "cap": 8,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 54.048568803817034,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 0,
+      "result_digest": "4932d9a06443fae0ba1b037671d7e940eef9e19b03487570a71867ce7b1f6216"
+    },
+    "native": {
+      "path": "results/raw/P5-R1-geometry-native-001",
+      "args": {
+        "mode": "native",
+        "source": "P2-R2-graph-native-s1-001",
+        "argv": [
+          "bash",
+          "-c",
+          "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+          "local_sglang",
+          "--model-path",
+          "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "46777",
+          "--dtype",
+          "bfloat16",
+          "--context-length",
+          "2048",
+          "--mem-fraction-static",
+          "0.60",
+          "--max-running-requests",
+          "16",
+          "--attention-backend",
+          "triton",
+          "--sampling-backend",
+          "pytorch",
+          "--disable-piecewise-cuda-graph",
+          "--disable-radix-cache",
+          "--skip-server-warmup",
+          "--decode-log-interval",
+          "40",
+          "--log-level-http",
+          "warning",
+          "--cuda-graph-max-bs",
+          "16",
+          "--cuda-graph-bs",
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "source_protocol_sha256": "9f796a715f928406681bac81ec5b4869fa3971506960fa5837731f3076901679",
+        "source_result_sha256": "74a9c418affb55becbacac0dd965a25c949e27da0c9223cc4b292c12ae8eeded",
+        "graph": true,
+        "frozen_selection_sha256": "f2081aa93da830b93ca9aef83e577a81cffd1428d14eba4e0ea483144fe3c37b",
+        "source_fingerprints": {
+          "load_protocol.json": "9f796a715f928406681bac81ec5b4869fa3971506960fa5837731f3076901679",
+          "load_results.json": "74a9c418affb55becbacac0dd965a25c949e27da0c9223cc4b292c12ae8eeded",
+          "variant_protocol.json": "32fc67ea8dcadd417c88bbde239ca4043613f64b01092db3915d4d8100b436a4",
+          "variant_qualification.json": "4d7c9ec892b1c7faf05fc5cca861bf0374a1c96a39e10e269ed330608a57bca4"
+        },
+        "family": "native",
+        "source_overlay": "/data/panxy/rom-spec/research/rom_spec_v2/external/sglang-v0.5.12-dspark",
+        "checkpoint_sha256": null,
+        "zero_correction": false,
+        "context_limit": 2048,
+        "cap": null,
+        "widths": [
+          1,
+          4,
+          16
+        ],
+        "horizons": [
+          128
+        ],
+        "prompt_count": 16,
+        "prompt_start": 0,
+        "repetitions": 1,
+        "inputs_sha256": "502937a4c55396850d1a3d54f91de24661538c67509dfd3ef08a2011ec3b8fe4",
+        "workload_role": "development",
+        "unique_prompt_ids": [
+          "initial/gsm8k/train/5592",
+          "initial/gsm8k/train/240",
+          "initial/mbpp/637",
+          "initial/mbpp/665",
+          "initial/dolly/14107",
+          "initial/dolly/11562",
+          "initial/dolly/13045",
+          "initial/dolly/9555",
+          "offset256/gsm8k/train/5316",
+          "offset256/gsm8k/train/3279",
+          "offset256/mbpp/840",
+          "offset256/mbpp/712",
+          "offset256/dolly/10211",
+          "offset256/dolly/5932",
+          "offset256/dolly/4133",
+          "offset256/dolly/14868"
+        ],
+        "scope": "Exact fixed token budget with EOS ignored. Each atomic group includes prefill through drain.",
+        "ready_seconds": 60.55617541074753,
+        "warmup_widths": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "target_graph": true,
+      "proposal_graph_shapes": 0,
+      "result_digest": "318c6462b567cfeaf05faca28195f0482a59b5485630903c924bb8c586139fcd"
+    }
+  },
+  "cells": [
+    {
+      "batch": 1,
+      "output_tokens_each": 128,
+      "arms": {
+        "d50_operator": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 69.79341984839903,
+            "iqr": [
+              62.04215815670274,
+              81.35629869110822
+            ],
+            "ci95": [
+              62.13210754793118,
+              80.55633974769323
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 14.328034842037596,
+            "iqr": [
+              12.295108725083992,
+              16.11817438242724
+            ],
+            "ci95": [
+              12.4136722588446,
+              16.094738122774288
+            ]
+          },
+          "peak_nvml_bytes": 33743372288,
+          "accepted_per_active_slot": 1.2552719200887903,
+          "nominal_tau": 2.2552719200887905,
+          "realized_u": 2.25527192008879,
+          "exact_sequences_vs_native": 4,
+          "sequences": 16,
+          "total_verify_slots": 901,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 167,
+          "output_fraction_after_first_eos": 0.08154296875,
+          "total_measured_wall_seconds": 29.32534619793296,
+          "wall_ms_per_verifier_pass": 32.54755404876022,
+          "nominal_physical_query_rows": 5406,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "d20_operator": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 67.83755518647285,
+            "iqr": [
+              61.218740793251705,
+              82.68840790420931
+            ],
+            "ci95": [
+              61.905756650814105,
+              82.30493449170794
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 14.762860606424512,
+            "iqr": [
+              12.09436676435871,
+              16.34530061710393
+            ],
+            "ci95": [
+              12.14993980829604,
+              16.200382757233456
+            ]
+          },
+          "peak_nvml_bytes": 33741275136,
+          "accepted_per_active_slot": 1.2428256070640176,
+          "nominal_tau": 2.2428256070640176,
+          "realized_u": 2.2428256070640176,
+          "exact_sequences_vs_native": 8,
+          "sequences": 16,
+          "total_verify_slots": 906,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 29.471650049090385,
+          "wall_ms_per_verifier_pass": 32.52941506522117,
+          "nominal_physical_query_rows": 5436,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "d50_learned": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 59.61252735618056,
+            "iqr": [
+              52.19309444202917,
+              72.53255464474645
+            ],
+            "ci95": [
+              53.14872476343869,
+              72.27903702158152
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 16.777053227997385,
+            "iqr": [
+              13.787414514808917,
+              19.17964521999238
+            ],
+            "ci95": [
+              13.835270103299992,
+              18.81512688123621
+            ]
+          },
+          "peak_nvml_bytes": 33743372288,
+          "accepted_per_active_slot": 0.9115710253998118,
+          "nominal_tau": 1.911571025399812,
+          "realized_u": 1.911571025399812,
+          "exact_sequences_vs_native": 5,
+          "sequences": 16,
+          "total_verify_slots": 1063,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 34.41849122941494,
+          "wall_ms_per_verifier_pass": 32.37863709258226,
+          "nominal_physical_query_rows": 6378,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "d20_learned": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 55.43037853508269,
+            "iqr": [
+              51.64653557800347,
+              68.11986768634264
+            ],
+            "ci95": [
+              51.81228714795071,
+              66.41415597355338
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 18.06155900703743,
+            "iqr": [
+              14.706348163599614,
+              19.362985127372667
+            ],
+            "ci95": [
+              15.057030919706449,
+              19.30044117034413
+            ]
+          },
+          "peak_nvml_bytes": 33743372288,
+          "accepted_per_active_slot": 0.8110516934046346,
+          "nominal_tau": 1.8110516934046346,
+          "realized_u": 1.8110516934046346,
+          "exact_sequences_vs_native": 9,
+          "sequences": 16,
+          "total_verify_slots": 1122,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 36.278634779155254,
+          "wall_ms_per_verifier_pass": 32.3338990901562,
+          "nominal_physical_query_rows": 6732,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "initial": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 68.05825958564893,
+            "iqr": [
+              60.72496007099848,
+              81.09734603135435
+            ],
+            "ci95": [
+              61.27687454552846,
+              80.72362137418202
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 14.702579312142916,
+            "iqr": [
+              12.331638230534736,
+              16.499742872838397
+            ],
+            "ci95": [
+              12.387947703246027,
+              16.431904703495093
+            ]
+          },
+          "peak_nvml_bytes": 33741275136,
+          "accepted_per_active_slot": 1.1896551724137931,
+          "nominal_tau": 2.189655172413793,
+          "realized_u": 2.189655172413793,
+          "exact_sequences_vs_native": 9,
+          "sequences": 16,
+          "total_verify_slots": 928,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 30.114449199289083,
+          "wall_ms_per_verifier_pass": 32.450915085440826,
+          "nominal_physical_query_rows": 5568,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "matched_official_eagle": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 67.25353761135659,
+            "iqr": [
+              61.492502149983046,
+              72.63900404955656
+            ],
+            "ci95": [
+              61.75632110235887,
+              72.31067064093011
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 14.869706370518543,
+            "iqr": [
+              13.767544871370774,
+              16.263051023997832
+            ],
+            "ci95": [
+              13.829217612510547,
+              16.192674404010177
+            ]
+          },
+          "peak_nvml_bytes": 33615446016,
+          "accepted_per_active_slot": 1.7406417112299466,
+          "nominal_tau": 2.7406417112299466,
+          "realized_u": 2.716577540106952,
+          "exact_sequences_vs_native": 7,
+          "sequences": 16,
+          "total_verify_slots": 748,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 29.996480356901884,
+          "wall_ms_per_verifier_pass": 40.10224646644637,
+          "nominal_physical_query_rows": 4488,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "official_eagle_chain": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 64.08551213710103,
+            "iqr": [
+              62.38351107465355,
+              71.39499677417861
+            ],
+            "ci95": [
+              61.90174460620696,
+              70.11625064534327
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 15.604163010721095,
+            "iqr": [
+              14.019609552633483,
+              16.032944273320027
+            ],
+            "ci95": [
+              14.262028998928145,
+              16.158858124981634
+            ]
+          },
+          "peak_nvml_bytes": 33604960256,
+          "accepted_per_active_slot": 1.3559907834101383,
+          "nominal_tau": 2.3559907834101383,
+          "realized_u": 2.3410138248847927,
+          "exact_sequences_vs_native": 4,
+          "sequences": 16,
+          "total_verify_slots": 868,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 168,
+          "output_fraction_after_first_eos": 0.08203125,
+          "total_measured_wall_seconds": 30.716905690729618,
+          "wall_ms_per_verifier_pass": 35.38814019669311,
+          "nominal_physical_query_rows": 3472,
+          "physical_width": 4,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "projected_eagle": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 65.98278149152785,
+            "iqr": [
+              63.183364959775204,
+              72.19390384774405
+            ],
+            "ci95": [
+              63.194371477982436,
+              71.92055355704017
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 15.15556611411739,
+            "iqr": [
+              13.852176351065282,
+              15.82695210527163
+            ],
+            "ci95": [
+              13.904231134802103,
+              15.824194095330313
+            ]
+          },
+          "peak_nvml_bytes": 35418996736,
+          "accepted_per_active_slot": 1.1748400852878464,
+          "nominal_tau": 2.1748400852878467,
+          "realized_u": 2.166311300639659,
+          "exact_sequences_vs_native": 5,
+          "sequences": 16,
+          "total_verify_slots": 938,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 30.606007266789675,
+          "wall_ms_per_verifier_pass": 32.62900561491436,
+          "nominal_physical_query_rows": 3752,
+          "physical_width": 4,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "dspark": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 87.60734990512638,
+            "iqr": [
+              76.35956354494252,
+              106.74745780521773
+            ],
+            "ci95": [
+              76.70704842346784,
+              105.2464949204365
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 11.415961955208331,
+            "iqr": [
+              9.373312066600192,
+              13.09675766970031
+            ],
+            "ci95": [
+              9.501504071522504,
+              13.036611635470763
+            ]
+          },
+          "peak_nvml_bytes": 34781462528,
+          "accepted_per_active_slot": 2.220285261489699,
+          "nominal_tau": 3.220285261489699,
+          "realized_u": 3.220285261489699,
+          "exact_sequences_vs_native": 6,
+          "sequences": 16,
+          "total_verify_slots": 631,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 168,
+          "output_fraction_after_first_eos": 0.08203125,
+          "total_measured_wall_seconds": 22.56376750394702,
+          "wall_ms_per_verifier_pass": 35.75874406330748,
+          "nominal_physical_query_rows": 5048,
+          "physical_width": 8,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "native": {
+          "throughput": {
+            "paired_groups": 16,
+            "median": 39.83532044418812,
+            "iqr": [
+              39.81901036308207,
+              40.415726251881566
+            ],
+            "ci95": [
+              39.820208267533204,
+              40.413980406014545
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 16,
+            "median": 25.103350402787328,
+            "iqr": [
+              24.74284389609238,
+              25.113632749707904
+            ],
+            "ci95": [
+              24.74391262512654,
+              25.112877192441374
+            ]
+          },
+          "peak_nvml_bytes": 31914655744,
+          "accepted_per_active_slot": null,
+          "nominal_tau": null,
+          "realized_u": null,
+          "exact_sequences_vs_native": 16,
+          "sequences": 16,
+          "total_verify_slots": 0,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 51.18615573272109,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 0,
+          "physical_width": null,
+          "reference_correct": null,
+          "reference_cases": null
+        }
+      },
+      "paired_speedup": {
+        "d20_operator": {
+          "paired_groups": 16,
+          "median": 1.006482857003724,
+          "iqr": [
+            0.9653231772216856,
+            1.0560344330107265
+          ],
+          "ci95": [
+            0.9668150246028466,
+            1.0544918243270744
+          ]
+        },
+        "d50_learned": {
+          "paired_groups": 16,
+          "median": 1.1523827435049183,
+          "iqr": [
+            1.1119305526897956,
+            1.2232858309967667
+          ],
+          "ci95": [
+            1.114518718942537,
+            1.2159619235281325
+          ]
+        },
+        "d20_learned": {
+          "paired_groups": 16,
+          "median": 1.2094563542368895,
+          "iqr": [
+            1.176858521543328,
+            1.2864539476824473
+          ],
+          "ci95": [
+            1.1800792135364322,
+            1.2839602230074585
+          ]
+        },
+        "initial": {
+          "paired_groups": 16,
+          "median": 1.0415025329783352,
+          "iqr": [
+            0.9940647918625334,
+            1.0704313553579965
+          ],
+          "ci95": [
+            0.9988252611832558,
+            1.063513373173965
+          ]
+        },
+        "matched_official_eagle": {
+          "paired_groups": 16,
+          "median": 1.0333094392026585,
+          "iqr": [
+            0.9008197618358389,
+            1.1682234126659967
+          ],
+          "ci95": [
+            0.901319570033563,
+            1.1546429702930476
+          ]
+        },
+        "official_eagle_chain": {
+          "paired_groups": 16,
+          "median": 1.0689433582247552,
+          "iqr": [
+            0.9865916661439879,
+            1.1353055893867852
+          ],
+          "ci95": [
+            0.9787936369578927,
+            1.1265080794893163
+          ]
+        },
+        "projected_eagle": {
+          "paired_groups": 16,
+          "median": 1.0790602231957864,
+          "iqr": [
+            0.9699224822945247,
+            1.1606798028115386
+          ],
+          "ci95": [
+            0.961872319139695,
+            1.1486968660012913
+          ]
+        },
+        "dspark": {
+          "paired_groups": 16,
+          "median": 0.7881474751306657,
+          "iqr": [
+            0.6741178962471328,
+            0.9411380104818176
+          ],
+          "ci95": [
+            0.685922352966748,
+            0.9387358068880906
+          ]
+        },
+        "native": {
+          "paired_groups": 16,
+          "median": 1.7382317022736236,
+          "iqr": [
+            1.5590974657430046,
+            2.0121812470827143
+          ],
+          "ci95": [
+            1.5601231205909252,
+            1.9929346605202336
+          ]
+        }
+      },
+      "strongest_control_by_median": "dspark",
+      "strongest_selection_adjusted_ci95": [
+        0.681402100691053,
+        0.9387358068880906
+      ]
+    },
+    {
+      "batch": 4,
+      "output_tokens_each": 128,
+      "arms": {
+        "d50_operator": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 210.84914378274016,
+            "iqr": [
+              193.533777847344,
+              231.64693301407817
+            ],
+            "ci95": [
+              181.70396626011933,
+              253.9240144891284
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 4.761880209116498,
+            "iqr": [
+              4.329457102357992,
+              5.173774010472698
+            ],
+            "ci95": [
+              3.938186004234012,
+              5.50345719238976
+            ]
+          },
+          "peak_nvml_bytes": 33865007104,
+          "accepted_per_active_slot": 1.2780269058295963,
+          "nominal_tau": 2.2780269058295963,
+          "realized_u": 2.2780269058295963,
+          "exact_sequences_vs_native": 4,
+          "sequences": 16,
+          "total_verify_slots": 892,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 9.710286650806665,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 5352,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "d20_operator": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 200.8233035041572,
+            "iqr": [
+              193.43697909756335,
+              221.92721431595834
+            ],
+            "ci95": [
+              189.83717150924966,
+              266.679781119894
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 4.984231611160794,
+            "iqr": [
+              4.560472667435533,
+              5.170246708075865
+            ],
+            "ci95": [
+              3.7498155870707706,
+              5.267672248010058
+            ]
+          },
+          "peak_nvml_bytes": 33862909952,
+          "accepted_per_active_slot": 1.2207650273224044,
+          "nominal_tau": 2.2207650273224044,
+          "realized_u": 2.2207650273224044,
+          "exact_sequences_vs_native": 6,
+          "sequences": 16,
+          "total_verify_slots": 915,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 168,
+          "output_fraction_after_first_eos": 0.08203125,
+          "total_measured_wall_seconds": 9.720806941390038,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 5490,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "d50_learned": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 180.9172224584978,
+            "iqr": [
+              159.85204503108992,
+              202.8731014402129
+            ],
+            "ci95": [
+              152.67860050161013,
+              212.7186506326142
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 5.586913204751909,
+            "iqr": [
+              4.932941035804106,
+              6.26011667009152
+            ],
+            "ci95": [
+              4.701045239926316,
+              6.5497063551447345
+            ]
+          },
+          "peak_nvml_bytes": 33865007104,
+          "accepted_per_active_slot": 0.965183752417795,
+          "nominal_tau": 1.9651837524177949,
+          "realized_u": 1.9651837524177949,
+          "exact_sequences_vs_native": 4,
+          "sequences": 16,
+          "total_verify_slots": 1034,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 11.481383938342333,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 6204,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "d20_learned": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 169.1597552513946,
+            "iqr": [
+              153.81471421773486,
+              187.509942066326
+            ],
+            "ci95": [
+              135.02561592881653,
+              215.31447769905927
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 5.9286609503033105,
+            "iqr": [
+              5.36886044574203,
+              6.536723896715557
+            ],
+            "ci95": [
+              4.644369531888515,
+              7.406002136121971
+            ]
+          },
+          "peak_nvml_bytes": 33865007104,
+          "accepted_per_active_slot": 0.8439201451905626,
+          "nominal_tau": 1.8439201451905625,
+          "realized_u": 1.8439201451905627,
+          "exact_sequences_vs_native": 7,
+          "sequences": 16,
+          "total_verify_slots": 1102,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 12.240739107131958,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 6612,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "initial": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 191.81775398366392,
+            "iqr": [
+              183.96059446475243,
+              213.756286297478
+            ],
+            "ci95": [
+              180.37785660004238,
+              259.5831425468959
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 5.219579532422358,
+            "iqr": [
+              4.741788119645207,
+              5.436643185021239
+            ],
+            "ci95": [
+              3.8523302791872998,
+              5.543917744944338
+            ]
+          },
+          "peak_nvml_bytes": 33862909952,
+          "accepted_per_active_slot": 1.1732620320855616,
+          "nominal_tau": 2.1732620320855616,
+          "realized_u": 2.1732620320855616,
+          "exact_sequences_vs_native": 5,
+          "sequences": 16,
+          "total_verify_slots": 935,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 167,
+          "output_fraction_after_first_eos": 0.08154296875,
+          "total_measured_wall_seconds": 10.155728429555893,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 5610,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "matched_official_eagle": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 165.58558410424473,
+            "iqr": [
+              161.28809479840868,
+              184.352911683069
+            ],
+            "ci95": [
+              157.69207197461503,
+              231.3584493258273
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 6.041288874257589,
+            "iqr": [
+              5.5267471998377005,
+              6.201128659085953
+            ],
+            "ci95": [
+              4.322297296312172,
+              6.341472893836908
+            ]
+          },
+          "peak_nvml_bytes": 33615446016,
+          "accepted_per_active_slot": 1.4079718640093786,
+          "nominal_tau": 2.4079718640093786,
+          "realized_u": 2.3821805392731537,
+          "exact_sequences_vs_native": 2,
+          "sequences": 16,
+          "total_verify_slots": 853,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 11.6461301445961,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 5118,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "official_eagle_chain": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 206.63723081883023,
+            "iqr": [
+              205.83089871752247,
+              215.39538564321816
+            ],
+            "ci95": [
+              205.0850905206135,
+              239.9966620093677
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 4.839434215682559,
+            "iqr": [
+              4.661460319766775,
+              4.858378373683081
+            ],
+            "ci95": [
+              4.166724618698936,
+              4.876024861005135
+            ]
+          },
+          "peak_nvml_bytes": 33604960256,
+          "accepted_per_active_slot": 1.3265073947667805,
+          "nominal_tau": 2.3265073947667805,
+          "realized_u": 2.3117178612059157,
+          "exact_sequences_vs_native": 8,
+          "sequences": 16,
+          "total_verify_slots": 879,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 9.585468370467424,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 3516,
+          "physical_width": 4,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "projected_eagle": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 216.70189642866347,
+            "iqr": [
+              209.84796818421023,
+              230.76861991773387
+            ],
+            "ci95": [
+              207.70758838461185,
+              254.54738545118377
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 4.618342485628091,
+            "iqr": [
+              4.347743202743004,
+              4.765521081935731
+            ],
+            "ci95": [
+              3.928541627828963,
+              4.8144605971174315
+            ]
+          },
+          "peak_nvml_bytes": 35418996736,
+          "accepted_per_active_slot": 1.1778487752928648,
+          "nominal_tau": 2.1778487752928646,
+          "realized_u": 2.164004259850905,
+          "exact_sequences_vs_native": 5,
+          "sequences": 16,
+          "total_verify_slots": 939,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 9.205599844455719,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 3756,
+          "physical_width": 4,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "dspark": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 271.9090984682443,
+            "iqr": [
+              262.9871909351899,
+              280.7575600779042
+            ],
+            "ci95": [
+              260.7261004242369,
+              282.79831281867393
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 3.681021473312285,
+            "iqr": [
+              3.5618543151940685,
+              3.8025607991585275
+            ],
+            "ci95": [
+              3.5360889887670055,
+              3.8354426287696692
+            ]
+          },
+          "peak_nvml_bytes": 34781462528,
+          "accepted_per_active_slot": 2.3094462540716614,
+          "nominal_tau": 3.3094462540716614,
+          "realized_u": 3.3094462540716614,
+          "exact_sequences_vs_native": 7,
+          "sequences": 16,
+          "total_verify_slots": 614,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 7.543590176850557,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 4912,
+          "physical_width": 8,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "native": {
+          "throughput": {
+            "paired_groups": 4,
+            "median": 154.87120003810554,
+            "iqr": [
+              154.2539153542549,
+              156.9676004921389
+            ],
+            "ci95": [
+              153.82352792446167,
+              161.83533523248028
+            ]
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 4,
+            "median": 6.457038882217603,
+            "iqr": [
+              6.3727429405844305,
+              6.482834471171373
+            ],
+            "ci95": [
+              6.179120267916005,
+              6.50095608580159
+            ]
+          },
+          "peak_nvml_bytes": 31914655744,
+          "accepted_per_active_slot": null,
+          "nominal_tau": null,
+          "realized_u": null,
+          "exact_sequences_vs_native": 16,
+          "sequences": 16,
+          "total_verify_slots": 0,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 168,
+          "output_fraction_after_first_eos": 0.08203125,
+          "total_measured_wall_seconds": 13.104206908494234,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 0,
+          "physical_width": null,
+          "reference_correct": null,
+          "reference_cases": null
+        }
+      },
+      "paired_speedup": {
+        "d20_operator": {
+          "paired_groups": 4,
+          "median": 0.9858744485114717,
+          "iqr": [
+            0.9559097621820694,
+            1.0317298869056588
+          ],
+          "ci95": [
+            0.952168227462918,
+            1.0831436778191643
+          ]
+        },
+        "d50_learned": {
+          "paired_groups": 4,
+          "median": 1.1585552095415754,
+          "iqr": [
+            1.1225386454543707,
+            1.2186353793993872
+          ],
+          "ci95": [
+            1.119948163419324,
+            1.2934166787462549
+          ]
+        },
+        "d20_learned": {
+          "paired_groups": 4,
+          "median": 1.2186391243236785,
+          "iqr": [
+            1.1682622731692442,
+            1.3090998297821286
+          ],
+          "ci95": [
+            1.1350982237525997,
+            1.46251544211082
+          ]
+        },
+        "initial": {
+          "paired_groups": 4,
+          "median": 1.0380793691168608,
+          "iqr": [
+            0.9805714615476623,
+            1.103519398174141
+          ],
+          "ci95": [
+            0.9781991696292639,
+            1.129688054556784
+          ]
+        },
+        "matched_official_eagle": {
+          "paired_groups": 4,
+          "median": 1.1852823270235984,
+          "iqr": [
+            1.1130857487836854,
+            1.2715303093593595
+          ],
+          "ci95": [
+            1.0975350812950926,
+            1.3292351891354979
+          ]
+        },
+        "official_eagle_chain": {
+          "paired_groups": 4,
+          "median": 1.0055645914232478,
+          "iqr": [
+            0.9352527572580704,
+            1.066850666000848
+          ],
+          "ci95": [
+            0.8817178078449452,
+            1.0933083366512424
+          ]
+        },
+        "projected_eagle": {
+          "paired_groups": 4,
+          "median": 0.9677053107299501,
+          "iqr": [
+            0.9220963166502609,
+            0.9997102127846391
+          ],
+          "ci95": [
+            0.8748065858992997,
+            1.0061876674605992
+          ]
+        },
+        "dspark": {
+          "paired_groups": 4,
+          "median": 0.7494327579008231,
+          "iqr": [
+            0.6979510967261948,
+            0.841121409978133
+          ],
+          "ci95": [
+            0.6969151380105874,
+            0.9627783414017855
+          ]
+        },
+        "native": {
+          "paired_groups": 4,
+          "median": 1.3644341200364072,
+          "iqr": [
+            1.2476266445176702,
+            1.4854960782141697
+          ],
+          "ci95": [
+            1.1768591462685456,
+            1.5690270244403706
+          ]
+        }
+      },
+      "strongest_control_by_median": "dspark",
+      "strongest_selection_adjusted_ci95": [
+        0.6969151380105874,
+        0.952168227462918
+      ]
+    },
+    {
+      "batch": 16,
+      "output_tokens_each": 128,
+      "arms": {
+        "d50_operator": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 517.1864268852621,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 1.9335387551109307,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 34408169472,
+          "accepted_per_active_slot": 1.2403528114663727,
+          "nominal_tau": 2.240352811466373,
+          "realized_u": 2.2403528114663724,
+          "exact_sequences_vs_native": 5,
+          "sequences": 16,
+          "total_verify_slots": 907,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 3.959887370467186,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 5442,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "d20_operator": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 515.7358774505711,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 1.9389769913686903,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 34406072320,
+          "accepted_per_active_slot": 1.208695652173913,
+          "nominal_tau": 2.2086956521739127,
+          "realized_u": 2.208695652173913,
+          "exact_sequences_vs_native": 6,
+          "sequences": 16,
+          "total_verify_slots": 920,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 3.971024878323078,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 5520,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "d50_learned": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 435.5443272347658,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 2.29597755605937,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 34408169472,
+          "accepted_per_active_slot": 0.9500959692898272,
+          "nominal_tau": 1.9500959692898272,
+          "realized_u": 1.9500959692898272,
+          "exact_sequences_vs_native": 7,
+          "sequences": 16,
+          "total_verify_slots": 1042,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 4.702162034809589,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 6252,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "d20_learned": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 402.36849110150905,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 2.4852840670064325,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 34408169472,
+          "accepted_per_active_slot": 0.8339350180505415,
+          "nominal_tau": 1.8339350180505414,
+          "realized_u": 1.8339350180505416,
+          "exact_sequences_vs_native": 8,
+          "sequences": 16,
+          "total_verify_slots": 1108,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 5.089861769229174,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 6648,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "initial": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 512.3892985777941,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 1.9516410720825659,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 34406072320,
+          "accepted_per_active_slot": 1.1825993555316863,
+          "nominal_tau": 2.1825993555316865,
+          "realized_u": 2.1825993555316865,
+          "exact_sequences_vs_native": 3,
+          "sequences": 16,
+          "total_verify_slots": 931,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 3.9969609156250954,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 5586,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "matched_official_eagle": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 498.27758873173417,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 2.0069134607183514,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 33615446016,
+          "accepted_per_active_slot": 1.1952789699570816,
+          "nominal_tau": 2.195278969957082,
+          "realized_u": 2.180257510729614,
+          "exact_sequences_vs_native": 6,
+          "sequences": 16,
+          "total_verify_slots": 932,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 4.110158767551184,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 5592,
+          "physical_width": 6,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "official_eagle_chain": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 608.4151486507719,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 1.643614565182361,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 33604960256,
+          "accepted_per_active_slot": 1.3559907834101383,
+          "nominal_tau": 2.3559907834101383,
+          "realized_u": 2.3410138248847927,
+          "exact_sequences_vs_native": 7,
+          "sequences": 16,
+          "total_verify_slots": 868,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 3.366122629493475,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 3472,
+          "physical_width": 4,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "projected_eagle": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 616.915332372775,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 1.6209679797611898,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 35418996736,
+          "accepted_per_active_slot": 1.1641949152542372,
+          "nominal_tau": 2.164194915254237,
+          "realized_u": 2.152542372881356,
+          "exact_sequences_vs_native": 7,
+          "sequences": 16,
+          "total_verify_slots": 944,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 3.3197424225509167,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 3776,
+          "physical_width": 4,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "dspark": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 726.2793287472307,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 1.3768807129963534,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 34781462528,
+          "accepted_per_active_slot": 2.3148450244698204,
+          "nominal_tau": 3.3148450244698204,
+          "realized_u": 3.3148450244698204,
+          "exact_sequences_vs_native": 6,
+          "sequences": 16,
+          "total_verify_slots": 613,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 2.8198517002165318,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 4904,
+          "physical_width": 8,
+          "reference_correct": null,
+          "reference_cases": null
+        },
+        "native": {
+          "throughput": {
+            "paired_groups": 1,
+            "median": 536.6240141209562,
+            "iqr": null,
+            "ci95": null
+          },
+          "gpu_seconds_per_k_generated": {
+            "paired_groups": 1,
+            "median": 1.8635021424415752,
+            "iqr": null,
+            "ci95": null
+          },
+          "peak_nvml_bytes": 31914655744,
+          "accepted_per_active_slot": null,
+          "nominal_tau": null,
+          "realized_u": null,
+          "exact_sequences_vs_native": 16,
+          "sequences": 16,
+          "total_verify_slots": 0,
+          "total_generated": 2048,
+          "output_tokens_after_first_eos": 166,
+          "output_fraction_after_first_eos": 0.0810546875,
+          "total_measured_wall_seconds": 3.8164523877203465,
+          "wall_ms_per_verifier_pass": null,
+          "nominal_physical_query_rows": 0,
+          "physical_width": null,
+          "reference_correct": null,
+          "reference_cases": null
+        }
+      },
+      "paired_speedup": {
+        "d20_operator": {
+          "paired_groups": 1,
+          "median": 1.0028125819787086,
+          "iqr": null,
+          "ci95": null
+        },
+        "d50_learned": {
+          "paired_groups": 1,
+          "median": 1.187448428427102,
+          "iqr": null,
+          "ci95": null
+        },
+        "d20_learned": {
+          "paired_groups": 1,
+          "median": 1.2853551864099293,
+          "iqr": null,
+          "ci95": null
+        },
+        "initial": {
+          "paired_groups": 1,
+          "median": 1.0093622726329046,
+          "iqr": null,
+          "ci95": null
+        },
+        "matched_official_eagle": {
+          "paired_groups": 1,
+          "median": 1.0379484018168599,
+          "iqr": null,
+          "ci95": null
+        },
+        "official_eagle_chain": {
+          "paired_groups": 1,
+          "median": 0.850055144143239,
+          "iqr": null,
+          "ci95": null
+        },
+        "projected_eagle": {
+          "paired_groups": 1,
+          "median": 0.8383426375481117,
+          "iqr": null,
+          "ci95": null
+        },
+        "dspark": {
+          "paired_groups": 1,
+          "median": 0.7121040162018162,
+          "iqr": null,
+          "ci95": null
+        },
+        "native": {
+          "paired_groups": 1,
+          "median": 0.9637780145423891,
+          "iqr": null,
+          "ci95": null
+        }
+      },
+      "strongest_control_by_median": "dspark",
+      "strongest_selection_adjusted_ci95": null
+    }
+  ],
+  "published_eos_ids": [
+    151643,
+    151645
+  ]
+}

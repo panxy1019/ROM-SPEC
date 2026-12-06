@@ -1,0 +1,2 @@
+[sglang.srt.plugins]
+rom_p5_stage_profile = phase5.stage_profile:register

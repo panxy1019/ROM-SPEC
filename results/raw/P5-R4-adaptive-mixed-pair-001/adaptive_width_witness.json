@@ -1,0 +1,137 @@
+{
+  "traces": [
+    {
+      "trace": "420119-0",
+      "requested_rate": 1.4809444371466527,
+      "adaptive_shape_slot_passes": {
+        "426": 358,
+        "112": 5991
+      },
+      "adaptive_physical_rows": 14130,
+      "fixed_physical_rows": 30180,
+      "adaptive_slots": 6349,
+      "fixed_slots": 5030
+    },
+    {
+      "trace": "420119-1",
+      "requested_rate": 4.739022198869288,
+      "adaptive_shape_slot_passes": {
+        "426": 168,
+        "112": 6205
+      },
+      "adaptive_physical_rows": 13418,
+      "fixed_physical_rows": 30216,
+      "adaptive_slots": 6373,
+      "fixed_slots": 5036
+    },
+    {
+      "trace": "420119-2",
+      "requested_rate": 7.700911073162594,
+      "adaptive_shape_slot_passes": {
+        "426": 299,
+        "112": 6074
+      },
+      "adaptive_physical_rows": 13942,
+      "fixed_physical_rows": 30462,
+      "adaptive_slots": 6373,
+      "fixed_slots": 5077
+    },
+    {
+      "trace": "420167-0",
+      "requested_rate": 1.4809444371466527,
+      "adaptive_shape_slot_passes": {
+        "426": 916,
+        "112": 5318
+      },
+      "adaptive_physical_rows": 16132,
+      "fixed_physical_rows": 30222,
+      "adaptive_slots": 6234,
+      "fixed_slots": 5037
+    },
+    {
+      "trace": "420167-1",
+      "requested_rate": 4.739022198869288,
+      "adaptive_shape_slot_passes": {
+        "426": 280,
+        "112": 6085
+      },
+      "adaptive_physical_rows": 13850,
+      "fixed_physical_rows": 30510,
+      "adaptive_slots": 6365,
+      "fixed_slots": 5085
+    },
+    {
+      "trace": "420167-2",
+      "requested_rate": 7.700911073162594,
+      "adaptive_shape_slot_passes": {
+        "426": 112,
+        "112": 6355
+      },
+      "adaptive_physical_rows": 13382,
+      "fixed_physical_rows": 30066,
+      "adaptive_slots": 6467,
+      "fixed_slots": 5011
+    },
+    {
+      "trace": "420221-0",
+      "requested_rate": 1.4809444371466527,
+      "adaptive_shape_slot_passes": {
+        "426": 433,
+        "112": 5494
+      },
+      "adaptive_physical_rows": 13586,
+      "fixed_physical_rows": 28620,
+      "adaptive_slots": 5927,
+      "fixed_slots": 4770
+    },
+    {
+      "trace": "420221-1",
+      "requested_rate": 4.739022198869288,
+      "adaptive_shape_slot_passes": {
+        "426": 427,
+        "112": 5485
+      },
+      "adaptive_physical_rows": 13532,
+      "fixed_physical_rows": 28332,
+      "adaptive_slots": 5912,
+      "fixed_slots": 4722
+    },
+    {
+      "trace": "420221-2",
+      "requested_rate": 7.700911073162594,
+      "adaptive_shape_slot_passes": {
+        "426": 197,
+        "112": 5862
+      },
+      "adaptive_physical_rows": 12906,
+      "fixed_physical_rows": 28560,
+      "adaptive_slots": 6059,
+      "fixed_slots": 4760
+    }
+  ],
+  "policy_sha256": "83b9a90823f9583da3763fe97a293341954e0799a8fe2e00771b51dcc43f717b",
+  "ledger_sha256": "e7fd9c4744fac0ba7f6df9b1fb3ed1eb7b108f9f4ceaddbc5f9da75340b9d92c",
+  "paired_report_sha256": "b34d3bbb3b4e272336f9729cd50b1fbb31731d5ab46003ec989f9a3a6717cbf7",
+  "fixed_geometry": {
+    "checkpoint_sha256": "477bdf0397a9ca61e2ac5d71cd050d3ec8d36b5957950bbafe78b5f97ddc06a3",
+    "basis_sha256": "67968986b9150d41418b85c9d6ed16eb7703faae73555f37e5f1e02ec19999de",
+    "arm": "C2",
+    "architecture": {
+      "kind": "transformer",
+      "rank": 512,
+      "width": 384,
+      "query_heads": 6,
+      "kv_heads": 2,
+      "layers": 2,
+      "ffn": 1536,
+      "history": 192
+    },
+    "depth": 4,
+    "lanes": 2,
+    "physical_width": 6,
+    "draft_graph": true,
+    "dtype": "bfloat16",
+    "lifecycle_audit": false
+  },
+  "scope": "Same-checkpoint adaptive versus fixed C2. Physical verifier rows are the observed count across active sequence slots, indexed by arrival block."
+}

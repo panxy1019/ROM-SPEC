@@ -1,0 +1,625 @@
+{
+  "phase_i_commit": "4bde9676baa7f64548d46870fba9e2fac056d5b5",
+  "phase_ii_plan_sha256": "20b52a5756857c5d44c7e84d98575da6870f4aa69f9347064825e8ac46e2f2ac",
+  "hardware": "0, NVIDIA A40, 49140 MiB, 550.54.15, 8.6",
+  "glibc": "glibc 2.31",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6",
+  "engine_commit": "127b9e3283f7c2a43234b852ff5c9f1796d53624",
+  "engine_rope_receipt": {
+    "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E1-sglang-rope-build-002/jit_receipt.json",
+    "bytes": 674,
+    "sha256": "d418679c27f932386e61853878e72bbde1b42b3642efb5900c4a1cc8d80e36b4"
+  },
+  "target_files": [
+    {
+      "file": "LICENSE",
+      "bytes": 11343,
+      "published_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "rehashed_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "revision": "26028140be3ee69b82b1d1450179ab71bb1121b9"
+    },
+    {
+      "file": "README.md",
+      "bytes": 16660,
+      "published_sha256": "0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6",
+      "rehashed_sha256": "0f36caaff9c2516411a7738db384606263ba653c1e63e61d72f511606164d5a6",
+      "revision": "7a760cb9412aceb31030659c473628312c656aae"
+    },
+    {
+      "file": "config.json",
+      "bytes": 728,
+      "published_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "rehashed_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "revision": "8188480f040c5f1606a1bb3556abf14b31975155"
+    },
+    {
+      "file": "generation_config.json",
+      "bytes": 239,
+      "published_sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "rehashed_sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "revision": "8188480f040c5f1606a1bb3556abf14b31975155"
+    },
+    {
+      "file": "merges.txt",
+      "bytes": 1671853,
+      "published_sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "rehashed_sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "revision": "8188480f040c5f1606a1bb3556abf14b31975155"
+    },
+    {
+      "file": "model-00001-of-00005.safetensors",
+      "bytes": 3996250744,
+      "published_sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+      "rehashed_sha256": null,
+      "revision": "7c9709d23bd2136dac1d6ea1fe30f4107d681cd6"
+    },
+    {
+      "file": "model-00002-of-00005.safetensors",
+      "bytes": 3993160032,
+      "published_sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+      "rehashed_sha256": null,
+      "revision": "7c9709d23bd2136dac1d6ea1fe30f4107d681cd6"
+    },
+    {
+      "file": "model-00003-of-00005.safetensors",
+      "bytes": 3959604768,
+      "published_sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+      "rehashed_sha256": null,
+      "revision": "7c9709d23bd2136dac1d6ea1fe30f4107d681cd6"
+    },
+    {
+      "file": "model-00004-of-00005.safetensors",
+      "bytes": 3187841392,
+      "published_sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+      "rehashed_sha256": null,
+      "revision": "7c9709d23bd2136dac1d6ea1fe30f4107d681cd6"
+    },
+    {
+      "file": "model-00005-of-00005.safetensors",
+      "bytes": 1244659840,
+      "published_sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+      "rehashed_sha256": null,
+      "revision": "7c9709d23bd2136dac1d6ea1fe30f4107d681cd6"
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "bytes": 32878,
+      "published_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+      "rehashed_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+      "revision": "8188480f040c5f1606a1bb3556abf14b31975155"
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 11422654,
+      "published_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "rehashed_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "revision": "8188480f040c5f1606a1bb3556abf14b31975155"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 9732,
+      "published_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "rehashed_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "revision": "9a8d25579640d91ddc45ce1b991ef2df939d441f"
+    },
+    {
+      "file": "vocab.json",
+      "bytes": 2776833,
+      "published_sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "rehashed_sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "revision": "8188480f040c5f1606a1bb3556abf14b31975155"
+    }
+  ],
+  "target_source": "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+  "draft_checkpoints": {
+    "rom": {
+      "path": "/data/panxy/rom-spec/artifacts/qwen-scaled.pt",
+      "bytes": 120607545,
+      "sha256": "51318d0ec0284750cc333cc48af744c55fdbe961b6205c80704b10d34384d269"
+    },
+    "eagle3": {
+      "source": "AngelSlim/Qwen3-8B_eagle3",
+      "config": {
+        "path": "/data/panxy/rom-spec/research/icml_next/assets/upstream/eagle3-safetensors/config.json",
+        "bytes": 763,
+        "sha256": "360aa6861f74205c9b07dede8325b4638464d077c895f438e4ee20f0b2512dd7"
+      },
+      "loaded_weights": {
+        "path": "/data/panxy/rom-spec/research/icml_next/assets/upstream/eagle3-safetensors/model.safetensors",
+        "bytes": 799457128,
+        "sha256": "ce8ddd399fd4ccff4f9322d708d1bd88836d99664a967c3b03aec63334a029f5"
+      },
+      "release_receipt": "048b9c4ada5fc26a7fe35086446f6013bb91ab9336c49ea38e519cffed43fe74"
+    },
+    "dflash": {
+      "source": "z-lab/Qwen3-8B-DFlash-b16",
+      "config": {
+        "path": "/data/panxy/rom-spec/research/icml_next/assets/upstream/dflash/config.json",
+        "bytes": 1099,
+        "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+      },
+      "loaded_weights": {
+        "path": "/data/panxy/rom-spec/research/icml_next/assets/upstream/dflash/model.safetensors",
+        "bytes": 2097259104,
+        "sha256": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080"
+      },
+      "release_receipt": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080"
+    }
+  },
+  "serving_inputs": {
+    "trace": {
+      "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E2-Q8-native-capacity-eager-001/paired_traces.json",
+      "bytes": 548360,
+      "sha256": "a3e2ab4e0765e6aca5f7029c463b3c0fe211b1b7973ed2a79ef2b0e2c23c752f"
+    },
+    "inputs": {
+      "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E1-Q8-serving-inputs-001/workload.json",
+      "bytes": 45601,
+      "sha256": "a17ccf86cd18a487af789633565d8b4abcf5ebffb2bcc70d6ca454a638c30b3d"
+    },
+    "development": {
+      "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E3-Q8-development-split-001/development_cohort.json",
+      "bytes": 30512,
+      "sha256": "31b2b5baa1f5de5a5a96581fe1f170a87b1827458f3c090e34bcd05e23d210b6"
+    }
+  },
+  "historical_modes": {
+    "native": {
+      "run": "E2-Q8-native-openloop-eager-001",
+      "receipt": {
+        "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E2-Q8-native-openloop-eager-001/load_results.json",
+        "bytes": 4777643,
+        "sha256": "b6e760151e1728e253eb692eecaa4a70061b04567aa67cb2eec275f5cbdd3c88"
+      },
+      "argv": [
+        "bash",
+        "-c",
+        "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+        "local_sglang",
+        "--model-path",
+        "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "42359",
+        "--dtype",
+        "bfloat16",
+        "--context-length",
+        "1024",
+        "--mem-fraction-static",
+        "0.60",
+        "--max-running-requests",
+        "16",
+        "--attention-backend",
+        "triton",
+        "--sampling-backend",
+        "pytorch",
+        "--disable-piecewise-cuda-graph",
+        "--disable-radix-cache",
+        "--disable-overlap-schedule",
+        "--skip-server-warmup",
+        "--decode-log-interval",
+        "40",
+        "--log-level-http",
+        "warning",
+        "--disable-cuda-graph"
+      ],
+      "role": "historical_common_eager",
+      "observed_kv": 94946
+    },
+    "eagle3": {
+      "run": "E2-Q8-eagle3-openloop-eager-001",
+      "receipt": {
+        "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E2-Q8-eagle3-openloop-eager-001/load_results.json",
+        "bytes": 3637951,
+        "sha256": "ea21a3835c2457f74db21c674b496e20d676f0e30dd6425200301d94bcac6ad7"
+      },
+      "argv": [
+        "bash",
+        "-c",
+        "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+        "local_sglang",
+        "--model-path",
+        "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "39203",
+        "--dtype",
+        "bfloat16",
+        "--context-length",
+        "1024",
+        "--mem-fraction-static",
+        "0.60",
+        "--max-running-requests",
+        "16",
+        "--attention-backend",
+        "triton",
+        "--sampling-backend",
+        "pytorch",
+        "--disable-piecewise-cuda-graph",
+        "--disable-radix-cache",
+        "--disable-overlap-schedule",
+        "--skip-server-warmup",
+        "--decode-log-interval",
+        "40",
+        "--log-level-http",
+        "warning",
+        "--speculative-algorithm",
+        "EAGLE3",
+        "--speculative-draft-model-path",
+        "/data/panxy/rom-spec/research/icml_next/assets/upstream/eagle3-safetensors",
+        "--speculative-num-steps",
+        "3",
+        "--speculative-eagle-topk",
+        "1",
+        "--speculative-num-draft-tokens",
+        "4",
+        "--speculative-draft-attention-backend",
+        "triton",
+        "--disable-cuda-graph"
+      ],
+      "role": "historical_common_eager",
+      "observed_kv": 94946
+    },
+    "dflash": {
+      "run": "E2-Q8-dflash-openloop-eager-001",
+      "receipt": {
+        "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E2-Q8-dflash-openloop-eager-001/load_results.json",
+        "bytes": 2659137,
+        "sha256": "44a4491e76b3e9525d11c79d264fdadb86983c6da0031efd8a004a66b3589c80"
+      },
+      "argv": [
+        "bash",
+        "-c",
+        "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+        "local_sglang",
+        "--model-path",
+        "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "56857",
+        "--dtype",
+        "bfloat16",
+        "--context-length",
+        "1024",
+        "--mem-fraction-static",
+        "0.60",
+        "--max-running-requests",
+        "16",
+        "--attention-backend",
+        "triton",
+        "--sampling-backend",
+        "pytorch",
+        "--disable-piecewise-cuda-graph",
+        "--disable-radix-cache",
+        "--disable-overlap-schedule",
+        "--skip-server-warmup",
+        "--decode-log-interval",
+        "40",
+        "--log-level-http",
+        "warning",
+        "--speculative-algorithm",
+        "DFLASH",
+        "--speculative-draft-model-path",
+        "/data/panxy/rom-spec/research/icml_next/assets/upstream/dflash",
+        "--speculative-num-draft-tokens",
+        "16",
+        "--speculative-draft-attention-backend",
+        "triton",
+        "--disable-cuda-graph"
+      ],
+      "role": "historical_common_eager",
+      "observed_kv": 83367
+    },
+    "rom16": {
+      "run": "E2-Q8-rom16-openloop-eager-001",
+      "receipt": {
+        "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E2-Q8-rom16-openloop-eager-001/load_results.json",
+        "bytes": 3590428,
+        "sha256": "bfb886c57803808950656b450ca0d8266b652bc233efd5b1eb1bb75d9048fe97"
+      },
+      "argv": [
+        "bash",
+        "-c",
+        "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+        "local_sglang",
+        "--model-path",
+        "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "50797",
+        "--dtype",
+        "bfloat16",
+        "--context-length",
+        "1024",
+        "--mem-fraction-static",
+        "0.60",
+        "--max-running-requests",
+        "16",
+        "--attention-backend",
+        "triton",
+        "--sampling-backend",
+        "pytorch",
+        "--disable-piecewise-cuda-graph",
+        "--disable-radix-cache",
+        "--disable-overlap-schedule",
+        "--skip-server-warmup",
+        "--decode-log-interval",
+        "40",
+        "--log-level-http",
+        "warning",
+        "--speculative-algorithm",
+        "ROMNEXT",
+        "--chunked-prefill-size",
+        "-1",
+        "--page-size",
+        "1",
+        "--speculative-num-draft-tokens",
+        "16",
+        "--disable-cuda-graph"
+      ],
+      "role": "historical_common_eager",
+      "observed_kv": 94946
+    },
+    "rom28": {
+      "run": "E2-Q8-rom28-openloop-eager-001",
+      "receipt": {
+        "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E2-Q8-rom28-openloop-eager-001/load_results.json",
+        "bytes": 3576928,
+        "sha256": "af62aaac4bb74a4ff16224fb6bde1eaa5069b10a01b458823714fa50ec50f8bd"
+      },
+      "argv": [
+        "bash",
+        "-c",
+        "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+        "local_sglang",
+        "--model-path",
+        "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "38965",
+        "--dtype",
+        "bfloat16",
+        "--context-length",
+        "1024",
+        "--mem-fraction-static",
+        "0.60",
+        "--max-running-requests",
+        "16",
+        "--attention-backend",
+        "triton",
+        "--sampling-backend",
+        "pytorch",
+        "--disable-piecewise-cuda-graph",
+        "--disable-radix-cache",
+        "--disable-overlap-schedule",
+        "--skip-server-warmup",
+        "--decode-log-interval",
+        "40",
+        "--log-level-http",
+        "warning",
+        "--speculative-algorithm",
+        "ROMNEXT",
+        "--chunked-prefill-size",
+        "-1",
+        "--page-size",
+        "1",
+        "--speculative-num-draft-tokens",
+        "28",
+        "--disable-cuda-graph"
+      ],
+      "role": "historical_common_eager",
+      "observed_kv": 94946
+    },
+    "rom8": {
+      "run": "E2-Q8-rom8-openloop-eager-001",
+      "receipt": {
+        "path": "/data/panxy/rom-spec/research/icml_next/results/raw/E2-Q8-rom8-openloop-eager-001/load_results.json",
+        "bytes": 3693341,
+        "sha256": "2a446ad7e96dcaccecd517b1838f7d5c1e8e8e59d377eadbf04343a3377c3d97"
+      },
+      "argv": [
+        "bash",
+        "-c",
+        "source reproduce/sglang-env.sh; exec \"$python\" -m sglang.launch_server \"$@\"",
+        "local_sglang",
+        "--model-path",
+        "/data/panxy/deim-anderson-20261202/models/Qwen3-8B",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "49491",
+        "--dtype",
+        "bfloat16",
+        "--context-length",
+        "1024",
+        "--mem-fraction-static",
+        "0.60",
+        "--max-running-requests",
+        "16",
+        "--attention-backend",
+        "triton",
+        "--sampling-backend",
+        "pytorch",
+        "--disable-piecewise-cuda-graph",
+        "--disable-radix-cache",
+        "--disable-overlap-schedule",
+        "--skip-server-warmup",
+        "--decode-log-interval",
+        "40",
+        "--log-level-http",
+        "warning",
+        "--speculative-algorithm",
+        "ROMNEXT",
+        "--chunked-prefill-size",
+        "-1",
+        "--page-size",
+        "1",
+        "--speculative-num-draft-tokens",
+        "8",
+        "--disable-cuda-graph"
+      ],
+      "role": "historical_common_eager",
+      "observed_kv": 94946
+    }
+  },
+  "workload": [
+    {
+      "id": "90281-0.50",
+      "requests": 64,
+      "rate": 2.9618888742933054,
+      "output_limits": [
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    {
+      "id": "90281-0.80",
+      "requests": 64,
+      "rate": 4.739022198869288,
+      "output_limits": [
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    {
+      "id": "90281-1.10",
+      "requests": 64,
+      "rate": 6.516155523445272,
+      "output_limits": [
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    {
+      "id": "90283-0.50",
+      "requests": 64,
+      "rate": 2.9618888742933054,
+      "output_limits": [
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    {
+      "id": "90283-0.80",
+      "requests": 64,
+      "rate": 4.739022198869288,
+      "output_limits": [
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    {
+      "id": "90283-1.10",
+      "requests": 64,
+      "rate": 6.516155523445272,
+      "output_limits": [
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    {
+      "id": "90287-0.50",
+      "requests": 64,
+      "rate": 2.9618888742933054,
+      "output_limits": [
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    {
+      "id": "90287-0.80",
+      "requests": 64,
+      "rate": 4.739022198869288,
+      "output_limits": [
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    {
+      "id": "90287-1.10",
+      "requests": 64,
+      "rate": 6.516155523445272,
+      "output_limits": [
+        32,
+        64,
+        96,
+        128
+      ]
+    }
+  ],
+  "fit_archive": {
+    "replay_plan": {
+      "path": "/data/panxy/rom-spec/results/icml-upgrade/external/replay_plan_receipt.json",
+      "bytes": 2618,
+      "sha256": "0360ac0a837038c19a495b6236fcc2e4de17434c5f9fb0df2547d6d133e55e59"
+    },
+    "exact_window_digest": "4ab5f8581ed7ec44ffbdb68254c74c132a6786b273ca18b28d6c1a31d984ba3e",
+    "legal_windows": 533765,
+    "replay_shards": [
+      {
+        "path": "/data/panxy/rom-spec/results/icml-upgrade/external/dense_full_state_0.json",
+        "bytes": 865,
+        "sha256": "a99a3368661b57b6b5d7f9ae8a1aaf45c6d868899e7cfd2779f9e25ee50a4a96"
+      },
+      {
+        "path": "/data/panxy/rom-spec/results/icml-upgrade/external/dense_full_state_1.json",
+        "bytes": 866,
+        "sha256": "4261fa2bb560b99f409d6aed5f8c3458770d9ddfced6076dbecf6cab7640a4a1"
+      },
+      {
+        "path": "/data/panxy/rom-spec/results/icml-upgrade/external/dense_full_state_2.json",
+        "bytes": 865,
+        "sha256": "ab3960e56893f365bf51a73c82553268a7fea41bcf0f017ec2d090fcc737c2e4"
+      },
+      {
+        "path": "/data/panxy/rom-spec/results/icml-upgrade/external/dense_full_state_3.json",
+        "bytes": 865,
+        "sha256": "ceecede7de74b3d6514f765d430767dfcf99e012079abd2043e50a75f1016715"
+      }
+    ]
+  },
+  "contract": {
+    "ttft_s": 1.0,
+    "tpot_s": 0.08,
+    "temperature": 0,
+    "ignore_eos": true,
+    "cap_running_requests": 16,
+    "decode_backend": "triton",
+    "target_dtype": "bfloat16",
+    "goodput": "SLO-qualified generated tokens per scheduled-start-to-drain second"
+  },
+  "frozen_pdf": {
+    "path": "/data/panxy/rom-spec/research/icml_next/results/derived/E7-Q8-icml-next-paper-001/rom_spec_icml_next.pdf",
+    "bytes": 313370,
+    "sha256": "e7c590add68429f1da9d0b75db4b143d5f8db8545bb11006e7a2908d619b5b7e"
+  },
+  "frozen_latex": {
+    "path": "/data/panxy/rom-spec/research/icml_next/results/derived/E7-Q8-icml-next-paper-001/rom_spec_icml_next_source.zip",
+    "bytes": 78156,
+    "sha256": "4446ec394f096232b40218305d11b8928aeb344a8054953a7b39a3c87a10faba"
+  },
+  "engine_scope": "Verified isolated Phase I build. Best-qualified Phase II configurations evaluated separately.",
+  "full_target_weights_scope": "Recorded upstream digests and current file sizes. Large target shards are read by the target loader."
+}

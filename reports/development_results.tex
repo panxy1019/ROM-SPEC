@@ -1,0 +1,143 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=0.85in,vmargin=0.72in]{geometry}
+\usepackage{amsmath,amsfonts,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{results/raw/E5-Q8-representation-report-002/}}
+\title{ROM-Spec Development Experiments\\Representation, Rollout, and Width Allocation}
+\author{Anonymous}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Composed readout and matched development design}
+Let \(h\in\mathbb{R}^d\) be a final-layer target state, let
+\(E,D\in\mathbb{R}^{d\times r}\) denote a linear encoder and decoder, and let
+\(\mu\) be the fitted state mean. The latent coordinates are
+\(z=E^\top(h-\mu)\), and their reconstructed state is
+\(\widetilde h=\mu+Dz\). For frozen target vocabulary weights \(W\)
+and bias \(b\), a shortlist \(S\) can be evaluated directly in the
+latent space by precomputing
+\[
+  \widetilde W_S = W_SD,\qquad
+  \widetilde b_S = b_S+W_S\mu,\qquad
+  \widehat\ell_S(z)=\widetilde W_Sz+\widetilde b_S .
+\]
+Coordinate rescaling is absorbed into these two linear maps. The shortlist
+has \(8{,}192\) entries for every method.
+
+The matched Qwen3-8B study holds \(r=128\) fixed. The fit archive contains
+\(554{,}501\) states and \(533{,}765\) eligible four-step windows.
+We compare standard POD, an output-weighted POD, and a learned linear
+encoder and decoder. The output metric is \(I+dG\), where \(G\) is the
+second moment of unit-normalized fit-set winner versus runner-up head
+directions. We compute POD after applying the square root of this metric
+and map the reconstructed coordinates back with its inverse square root.
+The learned projection combines shortlist cross-entropy, normalized state
+reconstruction error, and a biorthogonality penalty. All dynamics models
+use the same frozen input embedding, matched window order within each
+seed, and \(2{,}600\) parameter updates. The recurrent residual is a
+SwiGLU with \(263{,}296\) parameters in the standard matched fit.
+
+The development set has \(32\) GSM8K and \(32\) MBPP problems. Each
+problem contributes six evaluated positions from the start of generation
+and six positions after twelve generated tokens. All decisions use
+the same target path and compare with the FP32 readout from stored
+same-prefix BF16 hidden states. We compute intervals by stratified
+problem bootstrap, conditional on the three completed fit seeds.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Projected-state top-1 (\%)} &
+\multicolumn{2}{c}{Rollout matched prefix}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Representation & \(+0\) & \(+12\) & \(+0\) & \(+12\)\\
+\midrule
+POD                &29.95&42.45&1.161&0.807\\
+Output-metric POD  &38.02&50.78&0.807&0.688\\
+Learned linear     &67.45&76.22&0.750&0.839\\
+\bottomrule
+\end{tabular}
+\caption{Agreement under exact projected states and predicted rollout states.
+The prefix column counts consecutive correct predictions before the first
+wrong token, with observed target inputs at each step.}
+\end{table}
+
+\section{Single-step error and accumulated rollout error}
+Exact-state readout agreement increases when the projection is trained on
+target token decisions. The improvement does not transfer consistently to
+the rollout. At the initial anchor, the learned projection changes the mean
+matching prefix by \(-0.411\) tokens relative to standard POD
+(\(95\%\) paired interval \([-0.703,-0.156]\)). At the later anchor, the change
+is \(+0.031\) (\([-0.073,0.130]\)). To separate state prediction from cumulative
+drift, the one-step control resets the latent to the exact state immediately
+before each prediction. Under the learned projection, a substantial
+fraction of the oracle agreement has already been lost in this reset
+condition. The unreset rollout further reduces agreement at later depths.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_rollout_decomposition.pdf}
+\caption{Depth-wise decision agreement. The two rows use the same development
+problems at distinct generation anchors. All rollout conditions receive the
+observed target tokens. Ridge-only rollout isolates the effect of the
+learned residual.}
+\end{figure}
+
+A second control made the latest target-verified latent an explicit residual
+input at every rollout step. We reduced the expansion width to match the
+parameter budget, retained the affine term, and trained again on the same
+window sequence. The anchor input reduced the initial POD prefix by
+\(0.526\) tokens (\([-0.797,-0.276]\)). For the learned projection, the
+initial change was \(+0.047\) (\([-0.125,0.208]\)) and the later change was
+\(0.000\) (\([-0.109,0.120]\)). These candidates did not meet the
+two-anchor promotion criterion.
+
+\section{Matched physical width allocation}
+On the same development problems, we record the conditional commits of a
+28-query verifier at each step of an observed trajectory, then score an
+ancestor-closed 16-query subset with the same reference logits. Each
+prompt group receives a fixed quota of approximately one-third 28-query
+passes. Comparisons share physical capacity and the entire reference path.
+The observed-acceptance oracle assigns wide passes retrospectively in
+descending order of extra commits.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+\(B\) & Physical slots & Hash control & Best confidence & Error ratio & Oracle\\
+\midrule
+1 & 40{,}580 & 1.9236 & 1.9291 & 1.9266 & 1.9852\\
+4 & 45{,}376 & 1.7196 & 1.7254 & 1.7223 & 1.7729\\
+\bottomrule
+\end{tabular}
+\caption{Commits per physical row and target pass, under a common width
+quota. The best ordinary confidence signal is descriptive on this
+development set.}
+\end{table}
+
+Relative to the strongest ordinary confidence signal, the ratio changes
+commit efficiency by \(-0.0025\) at \(B=1\)
+(\([-0.0089,0.0039]\)) and \(-0.0031\) at \(B=4\)
+(\([-0.0077,0.0018]\)). The retrospective oracle exceeds those controls
+by \(2.91\%\) and \(2.76\%\), respectively. This bounds the improvement
+available to a width selector under the fixed candidate order,
+trajectory, and query quota. Changes to the verification kernel,
+candidate pool, or scheduled request population require independent
+measurement.
+
+The assumptions of the directional winner theorem concern aligned
+candidates. For a candidate with predicted margin
+\(\widehat\gamma\) and target margin \(\delta\), the directional erosion
+\(E=(\widehat\gamma-\delta)_+/2\) satisfies
+\(\delta\geq\widehat\gamma-2E\). Conditional on a genuine bound on \(E\),
+a strictly positive lower bound preserves the unique target winner.
+Split-conformal calibration of the maximum normalized erosion within
+each eligible problem gives marginal problem-level coverage under the
+stated exchangeability and alignment assumptions. The verifier commits
+tokens using the full target scores at every width.
+\end{document}

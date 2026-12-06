@@ -1,0 +1,447 @@
+\section{Paired timing matrices}
+\label{app:timing}
+
+Both matrices use one NVIDIA A40, BF16 target weights and computation, scaled dot-product attention (SDPA), and greedy decoding with 32 generated tokens per prompt. The recorded runtime uses PyTorch 2.11.0+cu126 and Transformers 5.14.1. ROM-Spec uses a captured backbone and a dynamic cap of 16 or 28 queries in both matrices. Each target uses its own frozen drafter and certificate. The transferred allocation rule keeps the 0.15 tail-fraction threshold and 0.006 incremental cost coefficient. The tail-ratio threshold is 24 for the Qwen models and 160 for Llama. A retained tree can use a narrower capture when its live width allows.
+
+For a timing group \(i\), let \(T_{\mathrm{ctrl},i}\) and \(T_{\mathrm{ROM},i}\) be the synchronized wall times from prefill through generation. The two arms deliver \(32B\) tokens, so \(T_{\mathrm{ctrl},i}/T_{\mathrm{ROM},i}\) is also the within-group throughput ratio. Tables~\ref{tab:app-public-hf} and \ref{tab:app-shared-verifier} report the median of these ratios, their interquartile range (IQR), and the percentile interval for the median. Each throughput column is the median of the arm's batch throughput, in generated tokens per second. Divide that column by \(B\) for tokens per second per sequence. Taking the ratio of the displayed throughput medians can give a different number from the paired median speedup.
+
+\subsection{Public Hugging Face generation}
+
+Each target uses eight GSM8K prompts and eight HumanEval prompts at zero-based offsets 48--55 within each task. At \(B=1\) these form 16 groups and at \(B=4\) they form four within-task groups. Each group runs the same four arms once after warm-up, in a balanced rotating order. All three target-only controls use the public \texttt{model.generate()} loop. Default eager generation uses a dynamic KV cache. Static eager and graph generation share a preallocated capacity of 512 positions. The graph adapter replays the same width-one backbone using the position IDs and attention mask supplied by generation. Transformers retains the output projection, greedy choice and loop control. ROM-Spec uses its own tree verifier. The timer includes prefill, generation and Python control. Model loading, compilation, capture and warm-up precede timing.
+
+The median intervals resample intact prompt groups within task (20,000 draws, seed 191151). The same ROM measurement supplies the denominator for the three matched ratios in a group. The graph control recorded 31 replays per group at each batch size. It agrees with static eager at all 512 output positions and on all 16 completions in each of the six target-by-batch settings. The final column of Table~\ref{tab:app-public-hf} directly compares each control with ROM-Spec.
+
+\begin{table}[!htbp]
+\caption{Public generation comparison. The target and ROM columns give median batch tokens/s. Speed is the paired median. Exact counts full 32-token completions equal to the specified control.}
+\label{tab:app-public-hf}
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrlrrrccr@{}}
+\toprule
+Target & \(B\) & Control, cache & Target & ROM & Speed & IQR & 95\% interval & Exact \\
+\midrule
+Qwen3-8B & 1 & Eager, default & 28.08 & 54.23 & 1.935 & $[1.723,\,2.418]$ & $[1.728,\,2.225]$ & 13/16 \\
+ &  & Eager, static & 25.44 & 54.23 & 2.138 & $[1.900,\,2.619]$ & $[1.908,\,2.495]$ & 15/16 \\
+ &  & Graph, static & 32.88 & 54.23 & 1.653 & $[1.473,\,2.029]$ & $[1.477,\,1.892]$ & 15/16 \\
+\addlinespace[3pt]
+ & 4 & Eager, default & 96.20 & 136.01 & 1.435 & $[1.353,\,1.478]$ & $[1.304,\,1.488]$ & 13/16 \\
+ &  & Eager, static & 94.74 & 136.01 & 1.449 & $[1.372,\,1.492]$ & $[1.323,\,1.506]$ & 13/16 \\
+ &  & Graph, static & 109.80 & 136.01 & 1.250 & $[1.201,\,1.271]$ & $[1.156,\,1.287]$ & 13/16 \\
+\addlinespace[3pt]
+Llama-3.1-8B & 1 & Eager, default & 35.50 & 65.85 & 1.851 & $[1.482,\,2.089]$ & $[1.508,\,2.098]$ & 15/16 \\
+ &  & Eager, static & 32.91 & 65.85 & 2.001 & $[1.590,\,2.255]$ & $[1.620,\,2.260]$ & 16/16 \\
+ &  & Graph, static & 35.47 & 65.85 & 1.861 & $[1.473,\,2.097]$ & $[1.501,\,2.090]$ & 16/16 \\
+\addlinespace[3pt]
+ & 4 & Eager, default & 123.66 & 141.40 & 1.167 & $[1.130,\,1.202]$ & $[1.108,\,1.223]$ & 16/16 \\
+ &  & Eager, static & 111.85 & 141.40 & 1.274 & $[1.247,\,1.315]$ & $[1.224,\,1.352]$ & 16/16 \\
+ &  & Graph, static & 119.49 & 141.40 & 1.194 & $[1.168,\,1.230]$ & $[1.146,\,1.262]$ & 16/16 \\
+\addlinespace[3pt]
+Qwen3-14B & 1 & Eager, default & 19.74 & 26.31 & 1.331 & $[1.158,\,1.617]$ & $[1.183,\,1.591]$ & 14/16 \\
+ &  & Eager, static & 18.68 & 26.31 & 1.411 & $[1.222,\,1.710]$ & $[1.248,\,1.680]$ & 12/16 \\
+ &  & Graph, static & 19.96 & 26.31 & 1.318 & $[1.145,\,1.606]$ & $[1.168,\,1.577]$ & 12/16 \\
+\addlinespace[3pt]
+ & 4 & Eager, default & 69.86 & 68.31 & 0.982 & $[0.941,\,1.048]$ & $[0.976,\,1.037]$ & 13/16 \\
+ &  & Eager, static & 64.66 & 68.31 & 1.056 & $[1.024,\,1.121]$ & $[1.055,\,1.121]$ & 13/16 \\
+ &  & Graph, static & 68.27 & 68.31 & 0.999 & $[0.968,\,1.061]$ & $[0.998,\,1.061]$ & 13/16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At \(B=4\), Qwen3-14B reaches 68.31 tokens/s with ROM-Spec, compared with 69.86 for default eager and 68.27 for static-cache graph replay. The paired intervals for both comparisons include unity. The static eager comparison shows a smaller reference throughput of 64.66 tokens/s on those same groups. This cache control makes the dependence on the chosen baseline explicit.
+
+\subsection{Shared greedy verifier}
+
+The second matrix runs target-only eager and width-one graph baselines through the same project verifier used by ROM-Spec. Eager sizes its static cache to the input and generation budget. Graph arms reserve 512 positions. Replay covers the target backbone and leaves the vocabulary projection and single-token choice outside capture. Each control runs separately against ROM-Spec, so there are two ROM timings per group. The timed interval starts after capture and a warm-up pair per control. Graph buffers and the model stay resident for both control runs.
+
+The task-balanced cohort starts at offset 8 in each source. The table gives the number of distinct prompts and groups. Arm order alternates within task. The graph pair precedes the eager pair at \(B=1\), and the eager pair precedes the graph pair at \(B=4\). The percentile intervals use 10,000 within-task group resamples with seed 271828. The audit logged 4,026 ROM replays across the two pairings and 3,348 width-one replays for the native graph control. The eager control made 3,348 verification calls with zero replays. Both pairings yielded identical ROM counters within each target and batch.
+
+\begin{table}[!htbp]
+\caption{Secondary controls in the shared verifier. Prompts/groups refers to one pairing. Throughput is in median batch tokens/s. The paired speed statistic has its own interquartile range and bootstrap interval.}
+\label{tab:app-shared-verifier}
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrlrrrcc@{}}
+\toprule
+Target & \(B\) & \shortstack[r]{Prompts\\ / groups} & Control & Target & ROM & Speed & IQR & 95\% interval \\
+\midrule
+Qwen3-8B & 1 & 8/8 & Eager & 24.89 & 56.75 & 2.312 & $[2.185,\,2.489]$ & $[2.169,\,2.490]$ \\
+ &  &  & Graph & 33.04 & 56.86 & 1.736 & $[1.661,\,1.866]$ & $[1.653,\,1.875]$ \\
+\addlinespace[3pt]
+ & 4 & 16/4 & Eager & 91.82 & 154.86 & 1.686 & $[1.615,\,1.730]$ & $[1.595,\,1.722]$ \\
+ &  &  & Graph & 107.76 & 154.66 & 1.435 & $[1.381,\,1.468]$ & $[1.357,\,1.471]$ \\
+\addlinespace[3pt]
+Llama-3.1-8B & 1 & 32/32 & Eager & 32.82 & 65.73 & 2.011 & $[1.659,\,2.428]$ & $[1.773,\,2.177]$ \\
+ &  &  & Graph & 35.68 & 65.96 & 1.874 & $[1.562,\,2.229]$ & $[1.669,\,2.040]$ \\
+\addlinespace[3pt]
+ & 4 & 64/16 & Eager & 118.42 & 146.20 & 1.262 & $[1.233,\,1.402]$ & $[1.248,\,1.379]$ \\
+ &  &  & Graph & 118.61 & 145.87 & 1.236 & $[1.219,\,1.420]$ & $[1.222,\,1.361]$ \\
+\addlinespace[3pt]
+Qwen3-14B & 1 & 32/32 & Eager & 19.09 & 26.95 & 1.406 & $[1.229,\,1.624]$ & $[1.271,\,1.479]$ \\
+ &  &  & Graph & 20.04 & 26.90 & 1.340 & $[1.174,\,1.533]$ & $[1.213,\,1.408]$ \\
+\addlinespace[3pt]
+ & 4 & 64/16 & Eager & 67.78 & 73.50 & 1.058 & $[1.019,\,1.101]$ & $[1.021,\,1.090]$ \\
+ &  &  & Graph & 67.71 & 73.42 & 1.067 & $[1.002,\,1.112]$ & $[1.003,\,1.092]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{ROM-Spec agreement with each single-token control in the shared verifier. The eager and graph comparisons have the same aggregate agreement counts. Full sequences must match at all 32 positions.}
+\label{tab:app-shared-parity}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Target & \(B\) & Identical sequences & Identical positions \\
+\midrule
+Qwen3-8B & 1 & 5/8 & $177/256$ \\
+ & 4 & 12/16 & $410/512$ \\
+Llama-3.1-8B & 1 & 27/32 & $937/1{,}024$ \\
+ & 4 & 56/64 & $1{,}921/2{,}048$ \\
+Qwen3-14B & 1 & 27/32 & $946/1{,}024$ \\
+ & 4 & 55/64 & $1{,}901/2{,}048$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The shared-verifier matrix preserves a modest Qwen3-14B advantage at \(B=4\) on its cohort. The two matrices vary generation interface, cache settings, and prompt composition together. Their paired estimates support conclusions within each protocol.
+
+\section{Verification accounting}
+\label{app:accounting}
+
+Write \(A\) for the active sequence-passes over the \(V\) post-prefill calls. In the fixed-output runs, every unfinished row contributes one target-supplied token after any matched speculative edges. That token comes from a correction, a bonus, or a target-only step. Thus \(U=M+A\) and the \(BV-A\) completed row-passes contribute no additional tokens. We pool the counts before normalizing. With \(a=M/(BV)\), \(a_{\mathrm{act}}=M/A\), \(\tau=1+a\) and \(\tau_{\mathrm{act}}=1+a_{\mathrm{act}}\), the realized progress per scheduled sequence-pass is
+\[
+  u=\frac{U}{BV}=\frac{A}{BV}\,\tau_{\mathrm{act}}.
+\]
+For a single sequence every scheduled row-pass is active, so \(u=\tau\). For a batch of four, nominal \(\tau\) can exceed \(u\) when some sequences finish earlier than others. The first token emitted at prefill is outside these counts.
+
+\begin{table}[!htbp]
+\caption{Counters for the archival 32-token timing cohorts. Public and shared identify the cohorts in Tables~\ref{tab:app-public-hf} and \ref{tab:app-shared-verifier}. Each shared row reports the common counters of its two ROM-Spec runs.}
+\label{tab:app-current-counts}
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+Loop & Target & \(B\) & \(M\) & \(V\) & \(A\) & \(U\) & \(a\) & \(\tau\) & \(u\) & \(a_{\rm act}\) & \(\tau_{\rm act}\) \\
+\midrule
+Public & Qwen3-8B & 1 & 246 & 250 & 250 & 496 & 0.984 & 1.984 & 1.984 & 0.984 & 1.984 \\
+Shared &  & 1 & 130 & 118 & 118 & 248 & 1.102 & 2.102 & 2.102 & 1.102 & 2.102 \\
+\addlinespace[3pt]
+Public & Qwen3-8B & 4 & 248 & 79 & 248 & 496 & 0.785 & 1.785 & 1.570 & 1.000 & 2.000 \\
+Shared &  & 4 & 270 & 65 & 226 & 496 & 1.038 & 2.038 & 1.908 & 1.195 & 2.195 \\
+\addlinespace[3pt]
+Public & Llama-3.1-8B & 1 & 252 & 244 & 244 & 496 & 1.033 & 2.033 & 2.033 & 1.033 & 2.033 \\
+Shared &  & 1 & 524 & 468 & 468 & 992 & 1.120 & 2.120 & 2.120 & 1.120 & 2.120 \\
+\addlinespace[3pt]
+Public & Llama-3.1-8B & 4 & 253 & 80 & 243 & 496 & 0.791 & 1.791 & 1.550 & 1.041 & 2.041 \\
+Shared &  & 4 & 1{,}050 & 293 & 934 & 1{,}984 & 0.896 & 1.896 & 1.693 & 1.124 & 2.124 \\
+\addlinespace[3pt]
+Public & Qwen3-14B & 1 & 155 & 341 & 341 & 496 & 0.455 & 1.455 & 1.455 & 0.455 & 1.455 \\
+Shared &  & 1 & 306 & 686 & 686 & 992 & 0.446 & 1.446 & 1.446 & 0.446 & 1.446 \\
+\addlinespace[3pt]
+Public & Qwen3-14B & 4 & 150 & 101 & 346 & 496 & 0.371 & 1.371 & 1.228 & 0.434 & 1.434 \\
+Shared &  & 4 & 652 & 383 & 1{,}332 & 1{,}984 & 0.426 & 1.426 & 1.295 & 0.489 & 1.489 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Historical 64-token acceptance audit. These counters use the original policies and their original cohorts. \(M/V\) counts matches across the entire batch per call.}
+\label{tab:app-historical-counts}
+\centering\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lrlrrrrrrrrrr@{}}
+\toprule
+Target & \(B\) & Policy & \(M\) & \(V\) & \(A\) & \(U\) & \(M/V\) & \(a\) & \(\tau\) & \(u\) & \(a_{\rm act}\) & \(\tau_{\rm act}\) \\
+\midrule
+Qwen3-8B & 1 & Dynamic 16/28 & 1{,}000 & 1{,}016 & 1{,}016 & 2{,}016 & 0.984 & 0.984 & 1.984 & 1.984 & 0.984 & 1.984 \\
+ & 4 & Fixed 28 & 1{,}028 & 284 & 988 & 2{,}016 & 3.620 & 0.905 & 1.905 & 1.775 & 1.040 & 2.040 \\
+\addlinespace[3pt]
+Llama-3.1-8B & 1 & On-policy drafter & 1{,}466 & 1{,}558 & 1{,}558 & 3{,}024 & 0.941 & 0.941 & 1.941 & 1.941 & 0.941 & 1.941 \\
+ & 4 & Fixed 12 & 4{,}046 & 1{,}192 & 4{,}018 & 8{,}064 & 3.394 & 0.849 & 1.849 & 1.691 & 1.007 & 2.007 \\
+\addlinespace[3pt]
+Qwen3-14B & 1 & Fixed wide & 738 & 1{,}278 & 1{,}278 & 2{,}016 & 0.577 & 0.577 & 1.577 & 1.577 & 0.577 & 1.577 \\
+ & 4 & Fixed compact & 720 & 366 & 1{,}296 & 2{,}016 & 1.967 & 0.492 & 1.492 & 1.377 & 0.556 & 1.556 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:app-historical-counts} gives the raw counts behind the historical batch-level claim. In the four-sequence fixed-28 Qwen3-8B run, \(M=1{,}028\) and \(V=284\) give 3.620 matches per call across four rows. There are \(1{,}136\) originally allocated row-passes and 988 active row-passes. These yield 0.905 matches per scheduled pass and 1.040 per active pass, with \(u=1.775\). The current public and shared-verifier runs use the dynamic policy and report their own exposures.
+
+The historical single-sequence Qwen3-8B cohort uses 16 unique prompts, two timed repeats and 64 generated tokens. The median speedups are \(2.307\times\) (IQR \([2.132,2.590]\)) with an eager native baseline and \(1.656\times\) (IQR \([1.535,1.889]\)) with captured backbones in both arms. Dynamic width schedules 20.346 queries per target call compared with 27.319 for fixed cap, a 25.5\% reduction on that cohort. In separate synchronized profiles, draft computation plus reduced-head time per rollout amounts to 2.60\% of one native eager decode step and 3.55\% of one graphed native decode step. Those component ratios use the time of a single native decode step as their denominator.
+
+\section{Full downstream quality}
+\label{app:quality}
+
+The quality runs evaluate every official GSM8K test question and HumanEval problem with Qwen3-8B. Both ROM policies, fixed cap 28 and graph-enabled dynamic cap 16/28, use the same sealed native outputs as their reference. The three arms share the target weights, tokenizer and instructions, with greedy nonthinking chat generation, \(B=16\), EOS termination, and a cap of 1,024 new tokens. The quality cache accommodates these longer completions. For GSM8K, the scorer compares the rational number on the last recognized \texttt{\#\#\#\#} line with the reference. For HumanEval, it extracts the first recognized fenced code block when present and uses the returned completion text otherwise. It runs the pinned official tests in an isolated executor and reports pass@1. Malformed or unparseable outputs and execution failures count as failures.
+
+\begin{table}[!htbp]
+\caption{Full-test quality by policy. Score changes are in percentage points. Intervals are conservative paired 95\% intervals. The companion panel reports all four cells of the paired outcome table.}
+\label{tab:app-quality-full}
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrc@{}}
+\toprule
+Task & ROM policy & Native passed & ROM passed & Change & 95\% interval \\
+\midrule
+GSM8K & Fixed 28 & 1{,}199/1{,}319 (90.90\%) & 1{,}210/1{,}319 (91.74\%) & $+0.83$ & $[-0.65,\,+2.31]$ \\
+ & Dynamic 16/28 & 1{,}199/1{,}319 (90.90\%) & 1{,}206/1{,}319 (91.43\%) & $+0.53$ & $[-0.97,\,+2.02]$ \\
+\addlinespace[3pt]
+HumanEval & Fixed 28 & 140/164 (85.37\%) & 140/164 (85.37\%) & $+0.00$ & $[-2.64,\,+2.64]$ \\
+ & Dynamic 16/28 & 140/164 (85.37\%) & 140/164 (85.37\%) & $+0.00$ & $[-3.82,\,+3.82]$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Task & ROM policy & Both pass & ROM gains & ROM losses & Both fail & Token-identical \\
+\midrule
+GSM8K & Fixed 28 & 1{,}187 & 23 & 12 & 97 & 588/1{,}319 \\
+ & Dynamic 16/28 & 1{,}185 & 21 & 14 & 99 & 585/1{,}319 \\
+\addlinespace[3pt]
+HumanEval & Fixed 28 & 140 & 0 & 0 & 24 & 138/164 \\
+ & Dynamic 16/28 & 139 & 1 & 1 & 23 & 140/164 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A gain is a native failure and ROM pass on the same problem, and a loss is the reverse. For \(n\) paired problems, the observed difference is \((G-L)/n\), where \(G\) and \(L\) count gains and losses. Under independent problem sampling each count has a binomial marginal. If \([l_G,u_G]\) and \([l_L,u_L]\) denote two-sided 97.5\% Clopper--Pearson intervals for the corresponding probabilities, a union bound gives at least 95\% simultaneous coverage. The resulting interval for the paired difference is \([l_G-u_L,u_G-l_L]\). This interval has positive width even when a finite test set shows zero discordances, as with fixed-28 on HumanEval.
+
+GSM8K median generation lengths are 253 tokens for native and 254 for each ROM policy. The token cap stops 3 native, 5 fixed-28 and 2 dynamic generations. Every HumanEval completion ends at EOS, with a median of 191 tokens in all arms. The dynamic policy's zero HumanEval score difference includes one gain and one loss. The score comparisons describe these finite problems, while the intervals quantify sampling uncertainty under the stated model. A population noninferiority claim would require a prospectively specified tolerance and test.
+
+\section{Certificate-guided tree allocation}
+\label{app:allocation}
+
+All arms use Qwen3-8B, the production rank-128 drafter and rank router, the same 8,192-token shortlist, and the captured target verifier. The cohort comprises 32 GSM8K and 32 HumanEval prompts at zero-based offsets 68--99 within each source. Each prompt yields 32 tokens at both batch sizes. The three-way timing block rotates six arm orders after warm-up. The two-way width-replay block alternates order and measures dynamic again.
+
+The fixed-28 arm uses the same strict winner suppression and high-ratio tail pruning as dynamic, with cap 28 throughout. The uncertified anchor-hash arm replaces both error-based operations with a budget assignment based on the hash of the leading anchor token. The hash selects a cap of 16 or 28 for the batch, with a nominal 38.5\% share of wide caps. It represents a simple budget assignment calibrated near the historical single-sequence operating point.
+
+For the matched-width experiment, each task's 32 prompts are divided into two disjoint folds of 16. A recipient fold receives a balanced periodic schedule built from the measured dynamic width histogram of the other fold at the same batch size. The donor-replay arm uses the learned rank router with both error-based operations disabled. It caps the candidates and pads the captured graph to the assigned width on every pass, including the last. A group takes the number of verification passes needed to complete generation. As a result, the experiment matches the scheduled backbone width per pass while retaining live queries, target-head work, pass count and wall time as outcomes.
+
+A row-pass counts one original sequence slot in a verification call. For width \(W_v\) on call \(v\), the physical query exposure is \(\sum_{v=1}^{V}B W_v\), including padded positions. A wide active row can raise \(W_v\) for the entire batch. The live-query counter counts candidates processed at the call without padding. Table~\ref{tab:app-allocation-work} uses pooled counts. Scheduled slots per generated token divide the physical query exposure by the total output count, including the first token from prefill. The throughput column divides those same output tokens by summed wall time.
+
+\begin{table}[!htbp]
+\caption{Query exposure, draft acceptance and throughput for the two allocation blocks. Columns headed Slots, Live, Accepted and Emitted are per original row-pass. The slots/token column uses the full generation budget.}
+\label{tab:app-allocation-work}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rllrrrrrrr@{}}
+\toprule
+\(B\) & Block & Policy & Slots & Live & Accepted & \(\tau\) & Emitted & Slots/token & Tokens/s \\
+\midrule
+1 & Three-way & Dynamic 16/28 & 20.184 & 19.889 & 1.168 & 2.168 & 2.168 & 9.02 & 60.06 \\
+ &  & Fixed 28 & 26.842 & 26.534 & 1.217 & 2.217 & 2.217 & 11.73 & 60.46 \\
+ &  & Anchor hash & 19.539 & 19.218 & 1.138 & 2.138 & 2.138 & 8.85 & 59.61 \\
+ & Width replay & Dynamic 16/28 & 20.184 & 19.889 & 1.168 & 2.168 & 2.168 & 9.02 & 60.07 \\
+ &  & Donor replay & 20.196 & 19.117 & 1.108 & 2.108 & 2.108 & 9.28 & 58.70 \\
+\addlinespace[3pt]
+4 & Three-way & Dynamic 16/28 & 24.726 & 16.616 & 0.995 & 1.995 & 1.837 & 13.04 & 150.25 \\
+ &  & Fixed 28 & 26.788 & 22.182 & 1.041 & 2.041 & 1.879 & 13.81 & 151.91 \\
+ &  & Anchor hash & 20.145 & 16.495 & 0.974 & 1.974 & 1.797 & 10.86 & 150.57 \\
+ & Width replay & Dynamic 16/28 & 24.726 & 16.616 & 0.995 & 1.995 & 1.837 & 13.04 & 149.93 \\
+ &  & Donor replay & 24.746 & 19.774 & 1.016 & 2.016 & 1.851 & 12.95 & 151.13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Paired allocation effects. The first two effect columns subtract the comparator from dynamic, per original row-pass. Speed is the geometric mean of comparator-to-dynamic wall-time ratios. Brackets give paired 95\% percentile intervals.}
+\label{tab:app-allocation-pairs}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rlccc@{}}
+\toprule
+\(B\) & Comparator & Change in slots & Change in accepted drafts & Speed \\
+\midrule
+1 & Fixed 28 & $-6.659 [-7.116,\,-6.197]$ & $-0.048 [-0.093,\,+0.007]$ & $0.9943 [0.9752,\,1.0194]$ \\
+ & Anchor hash & $+0.645 [+0.103,\,+1.185]$ & $+0.030 [+0.000,\,+0.067]$ & $1.0075 [0.9944,\,1.0234]$ \\
+ & Donor replay & $-0.012 [-0.536,\,+0.518]$ & $+0.060 [+0.009,\,+0.122]$ & $1.0263 [1.0039,\,1.0552]$ \\
+\addlinespace[3pt]
+4 & Fixed 28 & $-2.062 [-2.552,\,-1.603]$ & $-0.045 [-0.063,\,-0.027]$ & $0.9898 [0.9796,\,0.9997]$ \\
+ & Anchor hash & $+4.581 [+3.678,\,+5.467]$ & $+0.022 [-0.013,\,+0.061]$ & $0.9974 [0.9780,\,1.0207]$ \\
+ & Donor replay & $-0.020 [-0.819,\,+0.748]$ & $-0.020 [-0.046,\,+0.004]$ & $0.9911 [0.9777,\,1.0046]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each comparison includes 64 paired batches at \(B=1\) and 16 at \(B=4\). The percentile intervals resample matched batches within task (10,000 replicates), pooling counts and exposures for each arm per draw. Dynamic and donor replay differ in physical slots by 0.06\% at \(B=1\) and 0.08\% at \(B=4\). The single-sequence comparison attributes a small improvement in acceptance and speed to the full error-guided policy at similar scheduled width. At \(B=4\) the acceptance interval includes zero and the speed interval includes unity. Relative to fixed-28, dynamic saves width at both batch sizes, loses accepted edges in the point estimates, and is slightly slower at \(B=4\) on this cohort. A reduction in the physical width of one call can therefore be offset by a higher call count.
+
+\begin{table}[!htbp]
+\caption{Full-sequence token agreement in the allocation study. Each comparator is paired with dynamic in the relevant block. The last column compares dynamic across the two timing blocks.}
+\label{tab:app-allocation-agreement}
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(B\) & Fixed 28 & Anchor hash & Donor replay & Dynamic across blocks \\
+\midrule
+1 & 53/64 & 58/64 & 51/64 & 64/64 \\
+4 & 60/64 & 56/64 & 59/64 & 64/64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.91\textwidth]{figures/final_tree_ablation.pdf}
+\caption{Graph slot exposure, accepted drafts, throughput, and paired dynamic speedup for the Qwen3-8B allocation study. In the lower-right panel, bars show paired 95\% bootstrap intervals and the vertical line at one marks equal speed.}
+\label{fig:app-allocation}
+\end{figure}
+
+\section{State representation at matched trainable size}
+\label{app:representation}
+
+We fit both residual MLPs on the same 31,461 exact one-step transitions from 384 GSM8K-training and MBPP sequences. The reduced arm centers and standardizes the target hidden state before PCA and operates in 128 POD coordinates. The dense arm operates directly in all 4,096 standardized coordinates. Both arms receive the same frozen 128-channel token input and use the same fit-frequency shortlist of 8,192 IDs. The fit uses AdamW with the same minibatch and sampled-negative draws, and objective combining sampled cross-entropy with normalized state MSE. The primary fit uses 350 updates with 48 transitions and 256 sampled negatives per update.
+
+\begin{table}[!htbp]
+\caption{Fitted dimensions, trainable parameter counts, and storage for the frozen shortlist matrix. The bias and token embedding are shared.}
+\label{tab:app-representation-size}
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+State & State width & Hidden width & Trainable & Head coefficients & FP32 MiB & BF16 MiB \\
+\midrule
+POD & 128 & 702 & 270,398 & 1,048,576 & 4 & 2 \\
+Dense & 4096 & 32 & 270,368 & 33,554,432 & 128 & 64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For state dimension \(d\) and hidden width \(w\), the parameter count of this two-layer residual MLP is \((2d+129)w+d\). Matching the trainable budget to within 30 parameters (0.011\%) allocates a different hidden width to each representation. At a common hidden width of 702 the formula gives 5,845,438 dense parameters and 270,398 POD parameters, a factor of 21.62 by architecture. The measured fits use the widths in Table~\ref{tab:app-representation-size}. The shortlist matrix size differs by a factor of 32. The POD arm also stores a \(4{,}096\times128\) frozen basis occupying 2 MiB in FP32.
+
+\subsection{Online short-chain evaluation}
+
+Both fitted arms generate on the same 64 prompts as Ablation~A, with EOS enabled and a cap of 32 new tokens. The BF16 target supplies a greedy anchor. The FP32 drafter proposes four successive tokens, and a five-position packed forward checks the anchor and chain. The verifier commits the matching prefix, masks rejected KV positions and assigns subsequent logical positions. The first generated anchor is accounted for in the first verification round. This places all \(64\times32\) output tokens in \(U\) for every representation and batch size. Across the two fitted arms and the native reference at both sizes, all 384 completions reach the 32-token cap. Arm execution order alternates by group.
+
+\begin{table}[!htbp]
+\caption{Full short-chain counts. \(V\) is the number of verifier calls, \(A\) is active row-pass exposure, and \(BV\) is allocated exposure. Measured and nominal progress use the same definitions as Appendix~\ref{app:accounting}.}
+\label{tab:app-chain-counts}
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rlrrrrrrrrrr@{}}
+\toprule
+\(B\) & State & \(V\) & \(A\) & \(BV\) & \(M\) & \(U\) & \(a_{\rm act}\) & \(\tau_{\rm act}\) & \(a\) & \(\tau\) & \(u\) \\
+\midrule
+1 & POD & 1746 & 1746 & 1746 & 302 & 2048 & 0.1730 & 1.1730 & 0.1730 & 1.1730 & 1.1730 \\
+ & Dense & 1794 & 1794 & 1794 & 254 & 2048 & 0.1416 & 1.1416 & 0.1416 & 1.1416 & 1.1416 \\
+4 & POD & 467 & 1731 & 1868 & 317 & 2048 & 0.1831 & 1.1831 & 0.1697 & 1.1697 & 1.0964 \\
+ & Dense & 478 & 1788 & 1912 & 260 & 2048 & 0.1454 & 1.1454 & 0.1360 & 1.1360 & 1.0711 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{POD minus dense acceptance per active pass, with the observed rates by task. The 95\% bootstrap interval resamples paired prompts or intact paired groups within task (10,000 draws).}
+\label{tab:app-chain-effects}
+\centering\small
+\begin{tabular}{@{}rrcrr@{}}
+\toprule
+\(B\) & Difference & 95\% interval & GSM8K POD/dense & HumanEval POD/dense \\
+\midrule
+1 & $+0.0314$ & $[+0.0146,\,+0.0487]$ & 0.1278 / 0.0756 & 0.2220 / 0.2162 \\
+4 & $+0.0377$ & $[+0.0183,\,+0.0588]$ & 0.1278 / 0.0836 & 0.2442 / 0.2147 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Sequence agreement for the two fitted short-chain arms and native Hugging Face generation. Rates in the final column use the subset on which both fitted arms match native.}
+\label{tab:app-chain-agreement}
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(B\) & POD = HF & Dense = HF & POD = dense & Both = HF & \shortstack[r]{POD/dense drafts\\ per active pass} \\
+\midrule
+1 & 56/64 & 52/64 & 57/64 & 51/64 & 0.1895 / 0.1558 \\
+4 & 55/64 & 56/64 & 58/64 & 53/64 & 0.1902 / 0.1553 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Native Hugging Face generation itself produces identical completions across batch sizes on 51/64 prompts. The packed and single-token paths use different query shapes, cache layouts and masks, and the individual causes of the observed BF16 divergences remain unresolved. The both-equal subset in Table~\ref{tab:app-chain-agreement} is a descriptive check conditioned on observed agreement. The measured gain in draft acceptance applies to the short-chain design. The 533,765 production training windows include extra shards that store reduced states only. The matched experiment uses the smaller collection for which both fits have exact-state access.
+
+
+The main text presents the measured readout and acceptance in Figure~\ref{fig:main-dense}.
+
+\subsection{Readout and fitting costs}
+
+The readout microbenchmark times the actual bias-inclusive 8,192-row linear heads on the A40 with synthetic resident inputs. One CUDA-event block measures 100 applications. Each median uses 24 blocks per arm in alternating order after 100 warm-up calls. The online drafter uses FP32 readout, and the BF16 timings measure a separate evaluation of the same projection. The component timer covers the shortlist linear map. Draft dynamics, argmax, full-target projection and cache updates are accounted for in the generation protocol.
+
+\begin{table}[!htbp]
+\caption{Median bias-inclusive shortlist projection time on A40 and per-arm fitting and calibration costs on CPU. The calibration times assume the full-head reference has been computed.}
+\label{tab:app-component-cost}
+\centering\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+\(B\) & Precision & POD \((\mu\mathrm{s})\) & Dense \((\mu\mathrm{s})\) & Dense/POD \\
+\midrule
+1 & FP32 & 17.41 & 201.32 & 11.56 \\
+ & BF16 & 14.89 & 105.35 & 7.08 \\
+4 & FP32 & 14.53 & 233.22 & 16.06 \\
+ & BF16 & 14.95 & 108.52 & 7.26 \\
+\bottomrule
+\end{tabular}
+
+\vspace{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+State & Optimizer (s) & Calibration (ms) & Margin threshold & Held-out coverage \\
+\midrule
+POD & 1.028 & 4.395 & 36.689 & 47/48 \\
+Dense & 2.465 & 67.680 & 36.801 & 45/48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The six-thread CPU preparation stage takes 2.788 s and includes standardization, PCA, encoding, serialization and head materialization. The optimizer timer begins after that stage. As a separate cost, constructing the shared FP32 full-head reference for 96 archive problems and four states per problem takes 1.950 s, including loading and promoting the reference weights and finding their top two logits. For each arm, the median of 12 warmed, interleaved CPU trials measures teacher-forced rollout, shortlist scoring and the 47th order statistic across 48 calibration problems. Each problem contributes the maximum over four depths of half the positive erosion of the proposed winner's signed full-vocabulary margin. Held-out coverage uses 48 further archive problems. This auxiliary scalar calibration characterizes the matched-parameter experiment. Its reuse can amortize the shared reference cost, while a new fit incurs the preparation and optimizer costs.
+
+\begin{table}[!htbp]
+\caption{Archived first-anchor sensitivity at two optimization budgets. Counts are mean matched drafts for one four-step chain on the same 64 archive problems held out from fitting.}
+\label{tab:app-fit-sensitivity}
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Updates & Fit seed & POD drafts/anchor & Dense drafts/anchor \\
+\midrule
+350 & 90147 & 0.4844 & 0.0938 \\
+ & 90148 & 0.4688 & 0.0156 \\
+ & 90149 & 0.5000 & 0.4219 \\
+1400 & 90147 & 0.5625 & 0.3594 \\
+ & 90148 & 0.5156 & 0.2188 \\
+ & 90149 & 0.6250 & 0.2344 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The archived replay combines 48 calibration and 16 test problems. Its matched-draft counts agree across the two batch sizes because they describe the first anchor only. The common replay set and different seeds measure sensitivity to the fits. The short-chain online experiment instead uses complete 32-token continuations from a separate cohort.
+
+\section{Held-out certificate coverage}
+\label{app:coverage}
+
+Each deployed target-specific estimator uses 128 fit, 48 calibration and 48 held-out problems. The nominal 90\% guarantee is marginal over a new problem drawn exchangeably with the calibration problems, with simultaneous coverage across that problem's eligible teacher-aligned depths. The Qwen3-8B estimator uses the 45th of 48 problem-level scores, with scale multiplier \(q=36.484\). Table~\ref{tab:app-coverage} counts held-out approvals both at individual positions and along chains that require a strict approval at every preceding edge.
+
+\begin{table}[!htbp]
+\caption{Held-out coverage and approval counts for each target's own estimator. The disagreement count compares strict approvals with the archived BF16 teacher.}
+\label{tab:app-coverage}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Target & \shortstack[r]{Covered\\ problems} & \shortstack[r]{Covered\\ positions} & \shortstack[r]{Strict\\ approvals} & \shortstack[r]{BF16\\ disagreements} & \shortstack[r]{Reachable\\ approvals} \\
+\midrule
+Qwen3-8B & 47/48 & 287/288 & 4 & 0 & 2 \\
+Llama-3.1-8B & 45/48 & 280/283 & 7 & 0 & 1 \\
+Qwen3-14B & 37/48 & 276/288 & 10 & 0 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Qwen3-14B covers 77.1\% of held-out problems despite 276/288 covered positions. A few missed depths can be distributed across many different problems. Qwen3-8B's four strict approvals occur on three problems. Among the aligned Qwen3-8B positions with an error-to-margin ratio of at least eight, the predicted winner agrees with the BF16 teacher at 60/249 positions (24.1\%). These frequencies measure selectivity on archived aligned traces and motivate testing the ratio for allocating speculative work. Per-position observations share trajectories. An off-path runtime candidate lacks the aligned reference required by this calibration. The full BF16 target verifies every committed token in the online tree, including candidates that passed an error-margin check.
+
+\input{upgrade_reliability_appendix}
+
+\section{Scope of the uncertainty estimates}
+\label{app:uncertainty}
+
+Timing and online ablation intervals describe variation across paired groups on the measured cohorts. At \(B=4\), each intact group is one sampling unit, and the public comparison has four such units. Repeated seeds in the archived sensitivity experiment instead describe fit variation conditional on a common replay sample. The quality analysis pairs pass/fail outcomes by problem, and the certificate calibrates a problem-level bound across eligible depths.
+
+The timing matrices apply to short greedy workloads on one A40 with the specified runtime and cache settings. The full downstream evaluation changes the output horizon and reports task scores under its own protocol for Qwen3-8B.

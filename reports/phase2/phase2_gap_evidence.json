@@ -1,0 +1,1945 @@
+{
+  "inputs": {
+    "path": "results/raw/E1-Q8-serving-inputs-001/workload.json",
+    "sha256": "a17ccf86cd18a487af789633565d8b4abcf5ebffb2bcc70d6ca454a638c30b3d"
+  },
+  "panel": {
+    "path": "results/raw/E3-Q8-development-split-001/development_cohort.json",
+    "sha256": "31b2b5baa1f5de5a5a96581fe1f170a87b1827458f3c090e34bcd05e23d210b6"
+  },
+  "shared_trace": {
+    "path": "results/raw/E2-Q8-native-capacity-eager-001/paired_traces.json",
+    "sha256": "a3e2ab4e0765e6aca5f7029c463b3c0fe211b1b7973ed2a79ef2b0e2c23c752f"
+  },
+  "service": {
+    "high_load": 6.516155523445272,
+    "summary": {
+      "path": "results/raw/P2-R1-eager-reproduction-001/replay_decomposition.json",
+      "sha256": "739091aa7e96866413adb2ba308bf63f50aaf8a6dd0a26b584e3ac7246c3a38a"
+    },
+    "arms": {
+      "native": {
+        "arm": "native",
+        "rate": 6.516155523445272,
+        "trace_count": 3,
+        "raw_median": 385.1827187946062,
+        "goodput_median": 361.302177993289,
+        "goodput_previous": 360.2218066975023,
+        "paired_raw_change": 0.0003941154905480193,
+        "paired_ttft_only_token_share": 0.06875,
+        "paired_tpot_only_token_share": 0.0,
+        "median_ratio_to_dflash": 0.7954662188175754,
+        "median_raw_ratio_to_dflash": 0.8727515211013005,
+        "median_slo_share_ratio_to_dflash": 0.93125
+      },
+      "eagle3": {
+        "arm": "eagle3",
+        "rate": 6.516155523445272,
+        "trace_count": 3,
+        "raw_median": 419.9262724659857,
+        "goodput_median": 419.9262724659857,
+        "goodput_previous": 413.96819664932065,
+        "paired_raw_change": 0.012522993244816316,
+        "paired_ttft_only_token_share": 0.0,
+        "paired_tpot_only_token_share": 0.0,
+        "median_ratio_to_dflash": 0.9365108545940038,
+        "median_raw_ratio_to_dflash": 0.9365108545940038,
+        "median_slo_share_ratio_to_dflash": 1.0
+      },
+      "dflash": {
+        "arm": "dflash",
+        "rate": 6.516155523445272,
+        "trace_count": 3,
+        "raw_median": 429.94018065082776,
+        "goodput_median": 429.94018065082776,
+        "goodput_previous": 431.1833581465235,
+        "paired_raw_change": -0.002883175967272167,
+        "paired_ttft_only_token_share": 0.0,
+        "paired_tpot_only_token_share": 0.0,
+        "median_ratio_to_dflash": 1.0,
+        "median_raw_ratio_to_dflash": 1.0,
+        "median_slo_share_ratio_to_dflash": 1.0
+      },
+      "rom8": {
+        "arm": "rom8",
+        "rate": 6.516155523445272,
+        "trace_count": 3,
+        "raw_median": 381.4007127364094,
+        "goodput_median": 354.7595539702258,
+        "goodput_previous": 336.52443653222906,
+        "paired_raw_change": 0.008440339042902867,
+        "paired_ttft_only_token_share": 0.05,
+        "paired_tpot_only_token_share": 0.0,
+        "median_ratio_to_dflash": 0.8474812747978323,
+        "median_raw_ratio_to_dflash": 0.8891996140555259,
+        "median_slo_share_ratio_to_dflash": 0.9500000000000001
+      },
+      "rom16": {
+        "arm": "rom16",
+        "rate": 6.516155523445272,
+        "trace_count": 3,
+        "raw_median": 319.0421274387998,
+        "goodput_median": 167.5659718281916,
+        "goodput_previous": 170.72212347727424,
+        "paired_raw_change": -0.00044293268734407754,
+        "paired_ttft_only_token_share": 0.48125,
+        "paired_tpot_only_token_share": 0.0,
+        "median_ratio_to_dflash": 0.3828868715669287,
+        "median_raw_ratio_to_dflash": 0.7471879899155457,
+        "median_slo_share_ratio_to_dflash": 0.51875
+      },
+      "rom28": {
+        "arm": "rom28",
+        "rate": 6.516155523445272,
+        "trace_count": 3,
+        "raw_median": 238.9306546668376,
+        "goodput_median": 89.5989955000641,
+        "goodput_previous": 90.80104507048257,
+        "paired_raw_change": -0.008984529375848038,
+        "paired_ttft_only_token_share": 0.6125,
+        "paired_tpot_only_token_share": 0.0,
+        "median_ratio_to_dflash": 0.20839874831989982,
+        "median_raw_ratio_to_dflash": 0.5557299955197328,
+        "median_slo_share_ratio_to_dflash": 0.37500000000000006
+      }
+    },
+    "q8_vs_dflash": [
+      {
+        "trace": "90281-1.10",
+        "rate": 6.516155523445272,
+        "arm": "rom8",
+        "control": "dflash",
+        "raw_ratio": 0.8891996140555259,
+        "slo_share_ratio": 0.8125,
+        "slo_ratio": 0.7224746864201148,
+        "log_raw": -0.11743353092781057,
+        "log_slo_share": -0.2076393647782445
+      },
+      {
+        "trace": "90283-1.10",
+        "rate": 6.516155523445272,
+        "arm": "rom8",
+        "control": "dflash",
+        "raw_ratio": 0.8871018106729613,
+        "slo_share_ratio": 1.0,
+        "slo_ratio": 0.8871018106729613,
+        "log_raw": -0.1197955223428538,
+        "log_slo_share": 0.0
+      },
+      {
+        "trace": "90287-1.10",
+        "rate": 6.516155523445272,
+        "arm": "rom8",
+        "control": "dflash",
+        "raw_ratio": 0.8920855524187707,
+        "slo_share_ratio": 0.9500000000000001,
+        "slo_ratio": 0.8474812747978323,
+        "log_raw": -0.11419324021789752,
+        "log_slo_share": -0.05129329438755046
+      }
+    ],
+    "q8_geometric_ratios": {
+      "raw": 0.8894599799648731,
+      "slo_share": 0.9173090080017137,
+      "goodput": 0.8159096518788019
+    },
+    "q8_mean_log_gap_fraction": {
+      "raw": 0.5757670875943098,
+      "slo_share": 0.4242329124056902
+    }
+  },
+  "oracles": {
+    "8": {
+      "fixed": {
+        "status": "passed",
+        "code_commit": "2f870f34253b8f124d322f6591ac2ede0c7d3f1c",
+        "wall_seconds": 131,
+        "summary": {
+          "path": "results/raw/P2-R1-oracle-fixed-q8-001/fixed_summary.json",
+          "sha256": "269590ac7bf19503813d01079efecc1ffa7c3a3a151ec0faf21b09f5240a7cea"
+        },
+        "protocol": {
+          "path": "results/raw/P2-R1-oracle-fixed-q8-001/fixed_protocol.json",
+          "sha256": "cf467e2bc772cb777b597120ad3c06bde664f8f2dcfc4ff74237ed148402a5a9"
+        },
+        "cells": [
+          {
+            "width": 1,
+            "groups": 9,
+            "seed_count": 3,
+            "matched_rounds": 123,
+            "matched_request_rounds": 123,
+            "physical_queries": 984,
+            "live_queries": 911,
+            "committed_tokens": 207,
+            "real_p50": {
+              "worker_ms": 36.205438,
+              "worker_cpu_ms": 36.17583,
+              "prefix_ms": 0.03806,
+              "lookup_ms": 0.00203,
+              "draft_ms": 8.18942,
+              "geometry_ms": 0.350339
+            },
+            "replay_p50": {
+              "worker_ms": 28.698207,
+              "worker_cpu_ms": 28.66206,
+              "prefix_ms": 0.03841,
+              "lookup_ms": 0.00309,
+              "draft_ms": 0.00013,
+              "geometry_ms": 0.00013
+            },
+            "wall_time_ratio": 1.2275236648984862,
+            "wall_time_ratio_95pct_seed_bootstrap": [
+              1.1917749742625645,
+              1.2527112815134394
+            ]
+          },
+          {
+            "width": 4,
+            "groups": 9,
+            "seed_count": 3,
+            "matched_rounds": 96,
+            "matched_request_rounds": 384,
+            "physical_queries": 3072,
+            "live_queries": 2973,
+            "committed_tokens": 667,
+            "real_p50": {
+              "worker_ms": 39.212294,
+              "worker_cpu_ms": 39.170365000000004,
+              "prefix_ms": 0.091249,
+              "lookup_ms": 0.00232,
+              "draft_ms": 9.04444,
+              "geometry_ms": 0.798852
+            },
+            "replay_p50": {
+              "worker_ms": 31.4107235,
+              "worker_cpu_ms": 31.384295,
+              "prefix_ms": 0.10072400000000001,
+              "lookup_ms": 0.005255,
+              "draft_ms": 0.00019,
+              "geometry_ms": 0.00016
+            },
+            "wall_time_ratio": 1.2526411677311104,
+            "wall_time_ratio_95pct_seed_bootstrap": [
+              1.2435652778656388,
+              1.2574539454191929
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "group_id": "90281-1-0",
+            "width": 1,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 16,
+            "measured_width_rounds": 16
+          },
+          {
+            "group_id": "90281-1-1",
+            "width": 1,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 15,
+            "measured_width_rounds": 15
+          },
+          {
+            "group_id": "90281-1-2",
+            "width": 1,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 11,
+            "measured_width_rounds": 11
+          },
+          {
+            "group_id": "90281-4-0",
+            "width": 4,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 19,
+            "measured_width_rounds": 16
+          },
+          {
+            "group_id": "90281-4-1",
+            "width": 4,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 15,
+            "measured_width_rounds": 7
+          },
+          {
+            "group_id": "90281-4-2",
+            "width": 4,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 19,
+            "measured_width_rounds": 9
+          },
+          {
+            "group_id": "90283-1-0",
+            "width": 1,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 7,
+            "measured_width_rounds": 7
+          },
+          {
+            "group_id": "90283-1-1",
+            "width": 1,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 17,
+            "measured_width_rounds": 17
+          },
+          {
+            "group_id": "90283-1-2",
+            "width": 1,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 14,
+            "measured_width_rounds": 14
+          },
+          {
+            "group_id": "90283-4-0",
+            "width": 4,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 17,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90283-4-1",
+            "width": 4,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 17,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90283-4-2",
+            "width": 4,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 15,
+            "measured_width_rounds": 7
+          },
+          {
+            "group_id": "90287-1-0",
+            "width": 1,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 13,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90287-1-1",
+            "width": 1,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 13,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90287-1-2",
+            "width": 1,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 17,
+            "measured_width_rounds": 17
+          },
+          {
+            "group_id": "90287-4-0",
+            "width": 4,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 19,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90287-4-1",
+            "width": 4,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 16,
+            "measured_width_rounds": 9
+          },
+          {
+            "group_id": "90287-4-2",
+            "width": 4,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 16,
+            "measured_width_rounds": 9
+          }
+        ],
+        "resident_geometry_tensor_bytes": 490168
+      },
+      "perfect": {
+        "status": "passed",
+        "code_commit": "52bad29b41e1e1269430d7530f68fd7ecfac02c1",
+        "wall_seconds": 195,
+        "summary": {
+          "path": "results/raw/P2-R1-oracle-perfect-q8-001/perfect_summary.json",
+          "sha256": "c363d885321804f79d58ce0fd462c4921b4dbf56b4ae8565c23c9e7c6432aaf7"
+        },
+        "protocol": {
+          "path": "results/raw/P2-R1-oracle-perfect-q8-001/perfect_protocol.json",
+          "sha256": "0238578629c5d63a38e8eb0fe118c699d1ff8a6bfd143cdba97f385b77d2fd0c"
+        },
+        "cells": [
+          {
+            "width": 1,
+            "groups": 6,
+            "seed_count": 3,
+            "arms": {
+              "probe-recorded": {
+                "request_rounds": 6,
+                "accepted_drafts": 10,
+                "committed": 16,
+                "physical_queries": 48,
+                "live_queries": 48,
+                "committed_per_request_round": 2.6666666666666665,
+                "committed_per_physical_query": 0.3333333333333333,
+                "worker_ms_per_committed": 11.4145541875,
+                "median_worker_ms": 30.642926,
+                "serial_drafts_offered": null,
+                "serial_drafts_matched": null,
+                "first_ideal_rejections": 0,
+                "mean_commit_gain_vs_recorded": 0.0,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "probe-tree": {
+                "request_rounds": 6,
+                "accepted_drafts": 32,
+                "committed": 38,
+                "physical_queries": 48,
+                "live_queries": 48,
+                "committed_per_request_round": 6.333333333333333,
+                "committed_per_physical_query": 0.7916666666666666,
+                "worker_ms_per_committed": 4.535693078947368,
+                "median_worker_ms": 28.579485,
+                "serial_drafts_offered": 36,
+                "serial_drafts_matched": 32,
+                "first_ideal_rejections": 1,
+                "mean_commit_gain_vs_recorded": 3.6666666666666665,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  2.0,
+                  5.5
+                ]
+              },
+              "probe-chain": {
+                "request_rounds": 6,
+                "accepted_drafts": 32,
+                "committed": 38,
+                "physical_queries": 48,
+                "live_queries": 42,
+                "committed_per_request_round": 6.333333333333333,
+                "committed_per_physical_query": 0.7916666666666666,
+                "worker_ms_per_committed": 4.763298394736842,
+                "median_worker_ms": 30.0141405,
+                "serial_drafts_offered": 36,
+                "serial_drafts_matched": 32,
+                "first_ideal_rejections": 1,
+                "mean_commit_gain_vs_recorded": 3.6666666666666665,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  2.0,
+                  5.5
+                ]
+              }
+            }
+          },
+          {
+            "width": 4,
+            "groups": 5,
+            "seed_count": 3,
+            "arms": {
+              "probe-recorded": {
+                "request_rounds": 20,
+                "accepted_drafts": 3,
+                "committed": 23,
+                "physical_queries": 160,
+                "live_queries": 160,
+                "committed_per_request_round": 1.15,
+                "committed_per_physical_query": 0.14375,
+                "worker_ms_per_committed": 6.933486,
+                "median_worker_ms": 32.356174,
+                "serial_drafts_offered": null,
+                "serial_drafts_matched": null,
+                "first_ideal_rejections": 0,
+                "mean_commit_gain_vs_recorded": 0.0,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "probe-tree": {
+                "request_rounds": 20,
+                "accepted_drafts": 105,
+                "committed": 125,
+                "physical_queries": 160,
+                "live_queries": 160,
+                "committed_per_request_round": 6.25,
+                "committed_per_physical_query": 0.78125,
+                "worker_ms_per_committed": 1.242260688,
+                "median_worker_ms": 30.826055,
+                "serial_drafts_offered": 111,
+                "serial_drafts_matched": 105,
+                "first_ideal_rejections": 1,
+                "mean_commit_gain_vs_recorded": 5.1,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  4.625,
+                  5.75
+                ]
+              },
+              "probe-chain": {
+                "request_rounds": 20,
+                "accepted_drafts": 114,
+                "committed": 134,
+                "physical_queries": 160,
+                "live_queries": 140,
+                "committed_per_request_round": 6.7,
+                "committed_per_physical_query": 0.8375,
+                "worker_ms_per_committed": 1.457941776119403,
+                "median_worker_ms": 32.607843,
+                "serial_drafts_offered": 120,
+                "serial_drafts_matched": 114,
+                "first_ideal_rejections": 1,
+                "mean_commit_gain_vs_recorded": 5.55,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  5.25,
+                  5.75
+                ]
+              }
+            }
+          }
+        ],
+        "pairs": [
+          {
+            "group_id": "90281-1-0.first",
+            "width": 1,
+            "seed": 90281,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 2,
+                "rejections": [
+                  {
+                    "id": "90281-1-0.first.0",
+                    "prefix_sha256": "9dfa5e28f39f4bc0936c10fe9d4c8ac2e3287a58a12e043d79995f9465fb9d29",
+                    "depth": 3,
+                    "serial_token": 510,
+                    "target_token": 1447,
+                    "target_logits_dtype": "torch.float32",
+                    "target_top_ids": [
+                      1447,
+                      510
+                    ],
+                    "target_top_scores": [
+                      26.75,
+                      26.5
+                    ],
+                    "serial_token_target_score": 26.5
+                  }
+                ]
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 2,
+                "rejections": [
+                  {
+                    "id": "90281-1-0.first.0",
+                    "prefix_sha256": "9dfa5e28f39f4bc0936c10fe9d4c8ac2e3287a58a12e043d79995f9465fb9d29",
+                    "depth": 3,
+                    "serial_token": 510,
+                    "target_token": 1447,
+                    "target_logits_dtype": "torch.float32",
+                    "target_top_ids": [
+                      1447,
+                      510
+                    ],
+                    "target_top_scores": [
+                      26.75,
+                      26.5
+                    ],
+                    "serial_token_target_score": 26.5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "group_id": "90281-1-0.interior",
+            "width": 1,
+            "seed": 90281,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90281-4-0.first",
+            "width": 4,
+            "seed": 90281,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90281-4-0.interior",
+            "width": 4,
+            "seed": 90281,
+            "timepoint": "interior",
+            "valid": false,
+            "rejected": "probe-recorded did not match the exact re-prefilled prefix"
+          },
+          {
+            "group_id": "90283-1-0.first",
+            "width": 1,
+            "seed": 90283,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90283-1-0.interior",
+            "width": 1,
+            "seed": 90283,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90283-4-0.first",
+            "width": 4,
+            "seed": 90283,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 22,
+                "matched": 22,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90283-4-0.interior",
+            "width": 4,
+            "seed": 90283,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 21,
+                "matched": 15,
+                "rejections": [
+                  {
+                    "id": "90283-4-0.interior.1",
+                    "prefix_sha256": "05686c32fc40e227343b678dc715fa08030425bb871e84e9a22f47eeebf5786a",
+                    "depth": 1,
+                    "serial_token": 323,
+                    "target_token": 12440,
+                    "target_logits_dtype": "torch.float32",
+                    "target_top_ids": [
+                      12440,
+                      323
+                    ],
+                    "target_top_scores": [
+                      27.0,
+                      26.875
+                    ],
+                    "serial_token_target_score": 26.875
+                  }
+                ]
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 18,
+                "rejections": [
+                  {
+                    "id": "90283-4-0.interior.1",
+                    "prefix_sha256": "05686c32fc40e227343b678dc715fa08030425bb871e84e9a22f47eeebf5786a",
+                    "depth": 1,
+                    "serial_token": 323,
+                    "target_token": 12440,
+                    "target_logits_dtype": "torch.float32",
+                    "target_top_ids": [
+                      12440,
+                      323
+                    ],
+                    "target_top_scores": [
+                      27.0,
+                      26.875
+                    ],
+                    "serial_token_target_score": 26.875
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "group_id": "90287-1-0.first",
+            "width": 1,
+            "seed": 90287,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90287-1-0.interior",
+            "width": 1,
+            "seed": 90287,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90287-4-0.first",
+            "width": 4,
+            "seed": 90287,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 23,
+                "matched": 23,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90287-4-0.interior",
+            "width": 4,
+            "seed": 90287,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 21,
+                "matched": 21,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              }
+            }
+          }
+        ],
+        "serial_reference": {
+          "path": "results/raw/P2-R1-oracle-perfect-q8-001/serial_references.json",
+          "sha256": "e0eb369c803a0ba919d11b725f3c994da166cf2382317114ede3de8e6e195f9c"
+        },
+        "re_prefill_drifts": [
+          {
+            "id": "90281-4-0.interior.2",
+            "arm": "probe-tree",
+            "cached_prefix_sha256": "9179564fae2962bd260d269ac704fa95ced4a493cfa41de1c4300d9390a7131e",
+            "prefilled_prefix_sha256": "4224fe6c8d78c4012248788d1ac592b00c3e294e75a4461de626466e048cfd08",
+            "cached_anchor": 323,
+            "prefilled_anchor": 12440
+          },
+          {
+            "id": "90281-4-0.interior.2",
+            "arm": "probe-recorded",
+            "cached_prefix_sha256": "9179564fae2962bd260d269ac704fa95ced4a493cfa41de1c4300d9390a7131e",
+            "prefilled_prefix_sha256": "4224fe6c8d78c4012248788d1ac592b00c3e294e75a4461de626466e048cfd08",
+            "cached_anchor": 323,
+            "prefilled_anchor": 12440
+          },
+          {
+            "id": "90281-4-0.interior.2",
+            "arm": "probe-chain",
+            "cached_prefix_sha256": "9179564fae2962bd260d269ac704fa95ced4a493cfa41de1c4300d9390a7131e",
+            "prefilled_prefix_sha256": "4224fe6c8d78c4012248788d1ac592b00c3e294e75a4461de626466e048cfd08",
+            "cached_anchor": 323,
+            "prefilled_anchor": 12440
+          }
+        ],
+        "same_prefix_commit_drift": []
+      },
+      "online": {
+        "status": "passed",
+        "code_commit": "f1316f58ea446c29839f7f545704e30161701290",
+        "wall_seconds": 123,
+        "summary": {
+          "path": "results/raw/P2-R1-oracle-online-q8-001/online_summary.json",
+          "sha256": "e88cc7889cab4a446430628fafbc21142e94b2bd53a566ae5e5ba373e9e9766b"
+        },
+        "protocol": {
+          "path": "results/raw/P2-R1-oracle-online-q8-001/online_protocol.json",
+          "sha256": "8a1df90426af1ca8e73bf6aa6abf65a8d776a16faafee095417991761dee0c6f"
+        },
+        "coverage": {
+          "decode_batches": 242,
+          "decode_request_rounds": 3057,
+          "batches": {
+            "online_hit": 67,
+            "online_fallback": 175
+          },
+          "row_matches": {
+            "hit": 2702,
+            "used_replay": 373,
+            "prefix_mismatch": 341,
+            "round_absent": 14
+          },
+          "effective_replay_fraction": 0.12201504743212299,
+          "same_prefix_candidate_replays_with_commit_difference": 2,
+          "exact_client_requests": 53,
+          "complete_client_requests": 64
+        },
+        "commit_changes": [
+          {
+            "id": "90281-6",
+            "round": 0,
+            "prefix_sha256": "a104ef349700a40ca9783c92514f0dda027927cef01ace1e60a02b579749080c",
+            "recorded": [
+              594,
+              1438,
+              1495,
+              279,
+              3491,
+              3019,
+              553
+            ],
+            "replay": [
+              594,
+              1438,
+              419
+            ],
+            "batch_context": {
+              "online-record": {
+                "row_index": 6,
+                "request_ids": [
+                  "90281-0",
+                  "90281-1",
+                  "90281-2",
+                  "90281-3",
+                  "90281-4",
+                  "90281-5",
+                  "90281-6",
+                  "90281-7"
+                ],
+                "consumed_lengths": [
+                  102,
+                  35,
+                  59,
+                  15,
+                  18,
+                  71,
+                  58,
+                  59
+                ],
+                "retained_nodes": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "committed": [
+                  594,
+                  1438,
+                  1495,
+                  279,
+                  3491,
+                  3019,
+                  553
+                ]
+              },
+              "online-replay": {
+                "row_index": 6,
+                "request_ids": [
+                  "90281-0",
+                  "90281-1",
+                  "90281-2",
+                  "90281-3",
+                  "90281-4",
+                  "90281-5",
+                  "90281-6",
+                  "90281-7"
+                ],
+                "consumed_lengths": [
+                  117,
+                  51,
+                  80,
+                  25,
+                  21,
+                  71,
+                  58,
+                  59
+                ],
+                "retained_nodes": [
+                  0,
+                  1,
+                  2
+                ],
+                "committed": [
+                  594,
+                  1438,
+                  419
+                ]
+              }
+            }
+          },
+          {
+            "id": "90281-55",
+            "round": 1,
+            "prefix_sha256": "f6c5296de22c17171a3a7341ea411b861c9d0a70d835d7bdea29d62ea7383a16",
+            "recorded": [
+              1447
+            ],
+            "replay": [
+              510
+            ],
+            "batch_context": {
+              "online-record": {
+                "row_index": 15,
+                "request_ids": [
+                  "90281-28",
+                  "90281-38",
+                  "90281-39",
+                  "90281-40",
+                  "90281-42",
+                  "90281-43",
+                  "90281-44",
+                  "90281-47",
+                  "90281-48",
+                  "90281-49",
+                  "90281-50",
+                  "90281-51",
+                  "90281-52",
+                  "90281-53",
+                  "90281-54",
+                  "90281-55"
+                ],
+                "consumed_lengths": [
+                  135,
+                  78,
+                  172,
+                  166,
+                  54,
+                  64,
+                  68,
+                  146,
+                  30,
+                  79,
+                  62,
+                  66,
+                  25,
+                  24,
+                  17,
+                  44
+                ],
+                "retained_nodes": [
+                  0
+                ],
+                "committed": [
+                  1447
+                ]
+              },
+              "online-replay": {
+                "row_index": 15,
+                "request_ids": [
+                  "90281-28",
+                  "90281-38",
+                  "90281-39",
+                  "90281-40",
+                  "90281-42",
+                  "90281-43",
+                  "90281-44",
+                  "90281-47",
+                  "90281-48",
+                  "90281-49",
+                  "90281-50",
+                  "90281-51",
+                  "90281-52",
+                  "90281-53",
+                  "90281-54",
+                  "90281-55"
+                ],
+                "consumed_lengths": [
+                  133,
+                  78,
+                  172,
+                  166,
+                  54,
+                  65,
+                  68,
+                  148,
+                  32,
+                  75,
+                  64,
+                  67,
+                  27,
+                  23,
+                  16,
+                  44
+                ],
+                "retained_nodes": [
+                  0
+                ],
+                "committed": [
+                  510
+                ]
+              }
+            }
+          }
+        ],
+        "decode_width_histograms": {
+          "online-record": {
+            "1": 11,
+            "2": 1,
+            "8": 2,
+            "11": 6,
+            "12": 4,
+            "13": 8,
+            "14": 12,
+            "15": 37,
+            "16": 116,
+            "10": 9,
+            "9": 2,
+            "7": 2,
+            "6": 3,
+            "5": 3,
+            "4": 10,
+            "3": 11
+          },
+          "online-replay": {
+            "1": 9,
+            "2": 7,
+            "4": 16,
+            "5": 6,
+            "8": 3,
+            "11": 5,
+            "12": 3,
+            "13": 8,
+            "14": 5,
+            "15": 42,
+            "16": 118,
+            "10": 7,
+            "9": 1,
+            "7": 3,
+            "6": 2,
+            "3": 7
+          }
+        }
+      }
+    },
+    "16": {
+      "fixed": {
+        "status": "passed",
+        "code_commit": "2531e515b6dace3512755135d5face738ee76181",
+        "wall_seconds": 107,
+        "summary": {
+          "path": "results/raw/P2-R1-oracle-fixed-q16-001/fixed_summary.json",
+          "sha256": "3fd2b59cf09f9b601e852283f634677899ec7155e2223a88f2ca821ba7fc3419"
+        },
+        "protocol": {
+          "path": "results/raw/P2-R1-oracle-fixed-q16-001/fixed_protocol.json",
+          "sha256": "19179b0f9b2565e33652c2b4a3cae9804e7e7a12f3e4f1efaeca52994939527f"
+        },
+        "cells": [
+          {
+            "width": 1,
+            "groups": 9,
+            "seed_count": 3,
+            "matched_rounds": 120,
+            "matched_request_rounds": 120,
+            "physical_queries": 1920,
+            "live_queries": 1704,
+            "committed_tokens": 207,
+            "real_p50": {
+              "worker_ms": 37.822378,
+              "worker_cpu_ms": 37.791669999999996,
+              "prefix_ms": 0.054265,
+              "lookup_ms": 0.0027749999999999997,
+              "draft_ms": 9.601060499999999,
+              "geometry_ms": 0.48130700000000004
+            },
+            "replay_p50": {
+              "worker_ms": 30.479895499999998,
+              "worker_cpu_ms": 30.455424999999998,
+              "prefix_ms": 0.052105,
+              "lookup_ms": 0.0039299999999999995,
+              "draft_ms": 0.00019,
+              "geometry_ms": 0.00016
+            },
+            "wall_time_ratio": 1.2362730289160115,
+            "wall_time_ratio_95pct_seed_bootstrap": [
+              1.2222772981911785,
+              1.2478223593918556
+            ]
+          },
+          {
+            "width": 4,
+            "groups": 9,
+            "seed_count": 3,
+            "matched_rounds": 96,
+            "matched_request_rounds": 384,
+            "physical_queries": 6144,
+            "live_queries": 5817,
+            "committed_tokens": 680,
+            "real_p50": {
+              "worker_ms": 41.36524,
+              "worker_cpu_ms": 41.336415,
+              "prefix_ms": 0.074365,
+              "lookup_ms": 0.00231,
+              "draft_ms": 8.2802585,
+              "geometry_ms": 1.299797
+            },
+            "replay_p50": {
+              "worker_ms": 32.2795155,
+              "worker_cpu_ms": 32.25077,
+              "prefix_ms": 0.07949400000000001,
+              "lookup_ms": 0.00505,
+              "draft_ms": 0.00019500000000000002,
+              "geometry_ms": 0.00013
+            },
+            "wall_time_ratio": 1.268040754917949,
+            "wall_time_ratio_95pct_seed_bootstrap": [
+              1.237893503230161,
+              1.2936541103243882
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "group_id": "90281-1-0",
+            "width": 1,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 15,
+            "measured_width_rounds": 15
+          },
+          {
+            "group_id": "90281-1-1",
+            "width": 1,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 15,
+            "measured_width_rounds": 15
+          },
+          {
+            "group_id": "90281-1-2",
+            "width": 1,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 13,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90281-4-0",
+            "width": 4,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 19,
+            "measured_width_rounds": 16
+          },
+          {
+            "group_id": "90281-4-1",
+            "width": 4,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 15,
+            "measured_width_rounds": 7
+          },
+          {
+            "group_id": "90281-4-2",
+            "width": 4,
+            "seed": 90281,
+            "valid": true,
+            "identical_decode_rounds": 18,
+            "measured_width_rounds": 9
+          },
+          {
+            "group_id": "90283-1-0",
+            "width": 1,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 7,
+            "measured_width_rounds": 7
+          },
+          {
+            "group_id": "90283-1-1",
+            "width": 1,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 16,
+            "measured_width_rounds": 16
+          },
+          {
+            "group_id": "90283-1-2",
+            "width": 1,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 13,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90283-4-0",
+            "width": 4,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 17,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90283-4-1",
+            "width": 4,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 17,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90283-4-2",
+            "width": 4,
+            "seed": 90283,
+            "valid": true,
+            "identical_decode_rounds": 13,
+            "measured_width_rounds": 7
+          },
+          {
+            "group_id": "90287-1-0",
+            "width": 1,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 13,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90287-1-1",
+            "width": 1,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 12,
+            "measured_width_rounds": 12
+          },
+          {
+            "group_id": "90287-1-2",
+            "width": 1,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 16,
+            "measured_width_rounds": 16
+          },
+          {
+            "group_id": "90287-4-0",
+            "width": 4,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 18,
+            "measured_width_rounds": 13
+          },
+          {
+            "group_id": "90287-4-1",
+            "width": 4,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 15,
+            "measured_width_rounds": 9
+          },
+          {
+            "group_id": "90287-4-2",
+            "width": 4,
+            "seed": 90287,
+            "valid": true,
+            "identical_decode_rounds": 15,
+            "measured_width_rounds": 9
+          }
+        ],
+        "resident_geometry_tensor_bytes": 1037744
+      },
+      "perfect": {
+        "status": "passed",
+        "code_commit": "fa1aa96a6a841fda24c71877b087fac2f09483fb",
+        "wall_seconds": 157,
+        "summary": {
+          "path": "results/raw/P2-R1-oracle-perfect-q16-001/perfect_summary.json",
+          "sha256": "567e6332326511651404c20a5a14482ba66fa396949d64e4160539320b9b03b2"
+        },
+        "protocol": {
+          "path": "results/raw/P2-R1-oracle-perfect-q16-001/perfect_protocol.json",
+          "sha256": "5e842b89c33c8f7a11f651c0b91e43faaaaa8fa4e517f08bb76745763f98ca37"
+        },
+        "cells": [
+          {
+            "width": 1,
+            "groups": 6,
+            "seed_count": 3,
+            "arms": {
+              "probe-recorded": {
+                "request_rounds": 6,
+                "accepted_drafts": 11,
+                "committed": 17,
+                "physical_queries": 96,
+                "live_queries": 96,
+                "committed_per_request_round": 2.8333333333333335,
+                "committed_per_physical_query": 0.17708333333333334,
+                "worker_ms_per_committed": 10.070317235294118,
+                "median_worker_ms": 28.2169305,
+                "serial_drafts_offered": null,
+                "serial_drafts_matched": null,
+                "first_ideal_rejections": 0,
+                "mean_commit_gain_vs_recorded": 0.0,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "probe-tree": {
+                "request_rounds": 6,
+                "accepted_drafts": 32,
+                "committed": 38,
+                "physical_queries": 96,
+                "live_queries": 96,
+                "committed_per_request_round": 6.333333333333333,
+                "committed_per_physical_query": 0.3958333333333333,
+                "worker_ms_per_committed": 4.732710842105263,
+                "median_worker_ms": 29.402254,
+                "serial_drafts_offered": 36,
+                "serial_drafts_matched": 32,
+                "first_ideal_rejections": 1,
+                "mean_commit_gain_vs_recorded": 3.5,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  1.5,
+                  5.5
+                ]
+              },
+              "probe-chain": {
+                "request_rounds": 6,
+                "accepted_drafts": 32,
+                "committed": 38,
+                "physical_queries": 96,
+                "live_queries": 42,
+                "committed_per_request_round": 6.333333333333333,
+                "committed_per_physical_query": 0.3958333333333333,
+                "worker_ms_per_committed": 4.6381289210526315,
+                "median_worker_ms": 28.6882305,
+                "serial_drafts_offered": 36,
+                "serial_drafts_matched": 32,
+                "first_ideal_rejections": 1,
+                "mean_commit_gain_vs_recorded": 3.5,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  1.5,
+                  5.5
+                ]
+              }
+            }
+          },
+          {
+            "width": 4,
+            "groups": 6,
+            "seed_count": 3,
+            "arms": {
+              "probe-recorded": {
+                "request_rounds": 24,
+                "accepted_drafts": 4,
+                "committed": 28,
+                "physical_queries": 384,
+                "live_queries": 384,
+                "committed_per_request_round": 1.1666666666666667,
+                "committed_per_physical_query": 0.07291666666666667,
+                "worker_ms_per_committed": 7.312421392857142,
+                "median_worker_ms": 34.2826965,
+                "serial_drafts_offered": null,
+                "serial_drafts_matched": null,
+                "first_ideal_rejections": 0,
+                "mean_commit_gain_vs_recorded": 0.0,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "probe-tree": {
+                "request_rounds": 24,
+                "accepted_drafts": 131,
+                "committed": 155,
+                "physical_queries": 384,
+                "live_queries": 384,
+                "committed_per_request_round": 6.458333333333333,
+                "committed_per_physical_query": 0.4036458333333333,
+                "worker_ms_per_committed": 1.2858982129032257,
+                "median_worker_ms": 32.903536,
+                "serial_drafts_offered": 133,
+                "serial_drafts_matched": 131,
+                "first_ideal_rejections": 1,
+                "mean_commit_gain_vs_recorded": 5.291666666666667,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  5.25,
+                  5.375
+                ]
+              },
+              "probe-chain": {
+                "request_rounds": 24,
+                "accepted_drafts": 142,
+                "committed": 166,
+                "physical_queries": 384,
+                "live_queries": 168,
+                "committed_per_request_round": 6.916666666666667,
+                "committed_per_physical_query": 0.4322916666666667,
+                "worker_ms_per_committed": 1.450054439759036,
+                "median_worker_ms": 32.640726,
+                "serial_drafts_offered": 144,
+                "serial_drafts_matched": 142,
+                "first_ideal_rejections": 1,
+                "mean_commit_gain_vs_recorded": 5.75,
+                "mean_commit_gain_95pct_seed_bootstrap": [
+                  5.75,
+                  5.75
+                ]
+              }
+            }
+          }
+        ],
+        "pairs": [
+          {
+            "group_id": "90281-1-0.first",
+            "width": 1,
+            "seed": 90281,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 2,
+                "rejections": [
+                  {
+                    "id": "90281-1-0.first.0",
+                    "prefix_sha256": "9dfa5e28f39f4bc0936c10fe9d4c8ac2e3287a58a12e043d79995f9465fb9d29",
+                    "depth": 3,
+                    "serial_token": 510,
+                    "target_token": 1447,
+                    "target_logits_dtype": "torch.float32",
+                    "target_top_ids": [
+                      1447,
+                      510
+                    ],
+                    "target_top_scores": [
+                      26.875,
+                      26.75
+                    ],
+                    "serial_token_target_score": 26.75
+                  }
+                ]
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 2,
+                "rejections": [
+                  {
+                    "id": "90281-1-0.first.0",
+                    "prefix_sha256": "9dfa5e28f39f4bc0936c10fe9d4c8ac2e3287a58a12e043d79995f9465fb9d29",
+                    "depth": 3,
+                    "serial_token": 510,
+                    "target_token": 1447,
+                    "target_logits_dtype": "torch.float32",
+                    "target_top_ids": [
+                      1447,
+                      510
+                    ],
+                    "target_top_scores": [
+                      26.875,
+                      26.75
+                    ],
+                    "serial_token_target_score": 26.75
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "group_id": "90281-1-0.interior",
+            "width": 1,
+            "seed": 90281,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90281-4-0.first",
+            "width": 4,
+            "seed": 90281,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90281-4-0.interior",
+            "width": 4,
+            "seed": 90281,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 21,
+                "matched": 21,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90283-1-0.first",
+            "width": 1,
+            "seed": 90283,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90283-1-0.interior",
+            "width": 1,
+            "seed": 90283,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90283-4-0.first",
+            "width": 4,
+            "seed": 90283,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 22,
+                "matched": 22,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90283-4-0.interior",
+            "width": 4,
+            "seed": 90283,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 3,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 22,
+                "matched": 20,
+                "rejections": [
+                  {
+                    "id": "90283-4-0.interior.3",
+                    "prefix_sha256": "c646867de3109c48ebd4c5abf2142f73a7b487ac2e678d166660332e87ce8315",
+                    "depth": 5,
+                    "serial_token": 1380,
+                    "target_token": 508,
+                    "target_logits_dtype": "torch.float32",
+                    "target_top_ids": [
+                      1380,
+                      508
+                    ],
+                    "target_top_scores": [
+                      28.375,
+                      28.375
+                    ],
+                    "serial_token_target_score": 28.375
+                  }
+                ]
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 22,
+                "rejections": [
+                  {
+                    "id": "90283-4-0.interior.3",
+                    "prefix_sha256": "c646867de3109c48ebd4c5abf2142f73a7b487ac2e678d166660332e87ce8315",
+                    "depth": 5,
+                    "serial_token": 1380,
+                    "target_token": 508,
+                    "target_logits_dtype": "torch.float32",
+                    "target_top_ids": [
+                      1380,
+                      508
+                    ],
+                    "target_top_scores": [
+                      28.375,
+                      28.375
+                    ],
+                    "serial_token_target_score": 28.375
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "group_id": "90287-1-0.first",
+            "width": 1,
+            "seed": 90287,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90287-1-0.interior",
+            "width": 1,
+            "seed": 90287,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 1,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 6,
+                "matched": 6,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90287-4-0.first",
+            "width": 4,
+            "seed": 90287,
+            "timepoint": "first",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 23,
+                "matched": 23,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              }
+            }
+          },
+          {
+            "group_id": "90287-4-0.interior",
+            "width": 4,
+            "seed": 90287,
+            "timepoint": "interior",
+            "valid": true,
+            "re_prefilled_recorded_commits_matching_original": 4,
+            "acceptance": {
+              "probe-recorded": {
+                "planned": 0,
+                "matched": 0,
+                "rejections": []
+              },
+              "probe-tree": {
+                "planned": 21,
+                "matched": 21,
+                "rejections": []
+              },
+              "probe-chain": {
+                "planned": 24,
+                "matched": 24,
+                "rejections": []
+              }
+            }
+          }
+        ],
+        "serial_reference": {
+          "path": "results/raw/P2-R1-oracle-perfect-q16-001/serial_references.json",
+          "sha256": "7be4d7e69c3045e82a54e3ebf413a7e48346c75a2ffa3051320513a8ca19a65f"
+        },
+        "re_prefill_drifts": [],
+        "same_prefix_commit_drift": [
+          {
+            "id": "90283-4-0.interior.1",
+            "prefix_sha256": "05686c32fc40e227343b678dc715fa08030425bb871e84e9a22f47eeebf5786a",
+            "cached": [
+              12440
+            ],
+            "prefilled": [
+              323
+            ],
+            "cached_nodes": [
+              0
+            ],
+            "prefilled_nodes": [
+              0
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

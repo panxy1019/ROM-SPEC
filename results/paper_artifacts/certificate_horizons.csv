@@ -1,0 +1,25 @@
+model,horizon,exact_anchor,fit_matched_problems,calibration_matched_problems,heldout_matched_problems,heldout_error_observations,finite_estimates,unestimable,realized_linf_median,realized_linf_p90,predicted_epsilon_median,predicted_epsilon_p90,covered_finite,teacher_fp32_agreement,dynamic_top1_matched,projection_oracle_top1_matched,projection_oracle_top1_all,projection_oracle_all_n,position_gate_pass,reachable_gate_pass,reachable_gate_correct,reachable_gate_incorrect,status
+qwen,1,True,0,0,0,0,0,0,,,,,0,0,0,0,33,48,0,0,0,0,exact anchor
+qwen,2,False,128,48,48,48,48,0,31.40963363647461,47.77953338623047,50.81940460205078,61.766075134277344,45,48,15,34,34,48,0,0,0,0,finite estimates available
+qwen,3,False,47,17,15,15,15,0,33.04838180541992,45.884735107421875,50.9167366027832,61.14296340942383,14,15,6,12,32,48,0,0,0,0,finite estimates available
+qwen,4,False,18,5,6,6,6,0,32.671451568603516,41.217838287353516,59.62525177001953,66.8466567993164,6,6,2,5,36,48,0,0,0,0,finite estimates available
+qwen,5,False,3,2,2,2,0,2,38.04169845581055,43.10257339477539,,,0,2,1,2,26,48,0,0,0,0,unestimable
+qwen,6,False,1,0,1,1,0,1,36.85186767578125,36.85186767578125,,,0,1,0,1,33,48,0,0,0,0,unestimable
+qwen,7,False,0,0,0,0,0,0,,,,,0,0,0,0,36,48,0,0,0,0,no matched held-out rows
+qwen,8,False,0,0,0,0,0,0,,,,,0,0,0,0,30,48,0,0,0,0,no matched held-out rows
+llama,1,True,0,0,0,0,0,0,,,,,0,0,0,0,29,48,0,0,0,0,exact anchor
+llama,2,False,128,48,48,48,48,0,18.02545928955078,25.7567195892334,26.80927276611328,33.73445510864258,45,48,17,30,30,48,0,0,0,0,finite estimates available
+llama,3,False,44,11,17,17,17,0,16.439708709716797,21.807077407836914,29.152189254760742,32.668190002441406,17,17,6,11,30,48,0,0,0,0,finite estimates available
+llama,4,False,24,5,6,6,6,0,21.371784210205078,28.39838981628418,27.94347381591797,32.84558868408203,6,6,2,5,28,48,0,0,0,0,finite estimates available
+llama,5,False,13,4,2,2,2,0,18.58492660522461,19.420095443725586,33.175880432128906,33.294342041015625,2,2,0,2,28,48,0,0,0,0,finite estimates available
+llama,6,False,1,2,0,0,0,0,,,,,0,0,0,0,34,48,0,0,0,0,no matched held-out rows
+llama,7,False,0,0,0,0,0,0,,,,,0,0,0,0,32,48,0,0,0,0,no matched held-out rows
+llama,8,False,0,0,0,0,0,0,,,,,0,0,0,0,29,48,0,0,0,0,no matched held-out rows
+q14,1,True,0,0,0,0,0,0,,,,,0,0,0,0,31,48,0,0,0,0,exact anchor
+q14,2,False,128,48,48,48,48,0,35.793983459472656,50.74613571166992,48.950889587402344,59.78497314453125,43,48,16,31,31,48,0,0,0,0,finite estimates available
+q14,3,False,45,16,16,16,16,0,36.4818000793457,49.140525817871094,46.667694091796875,59.413124084472656,16,16,7,15,39,48,0,0,0,0,finite estimates available
+q14,4,False,12,10,7,7,7,0,38.178558349609375,49.922035217285156,51.20684051513672,55.63079833984375,6,7,2,5,33,48,0,0,0,0,finite estimates available
+q14,5,False,3,0,2,2,0,2,43.805946350097656,44.27265167236328,,,0,2,0,1,26,48,0,0,0,0,unestimable
+q14,6,False,0,0,0,0,0,0,,,,,0,0,0,0,26,48,0,0,0,0,no matched held-out rows
+q14,7,False,0,0,0,0,0,0,,,,,0,0,0,0,31,48,0,0,0,0,no matched held-out rows
+q14,8,False,0,0,0,0,0,0,,,,,0,0,0,0,36,48,0,0,0,0,no matched held-out rows

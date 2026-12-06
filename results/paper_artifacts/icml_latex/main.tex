@@ -1,0 +1,258 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{placeins,xurl}
+\usepackage{hyperref}
+\usepackage{icml2027}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\fi
+\icmltitlerunning{Reduced-Order Dynamics for Tree-Verified Language Model Decoding}
+\begin{document}
+\twocolumn[
+\icmltitle{ROM-Spec: Reduced-Order Dynamics for Tree-Verified Language Model Decoding}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anonymous@example.com}
+\icmlkeywords{speculative decoding, reduced-order models, conformal prediction, efficient inference}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+ROM-Spec models a frozen language model's hidden trajectories in reduced coordinates and composes its output head with a linear reconstruction. A calibrated margin-erosion bound gives a sufficient condition for recovering the reference winner on an aligned trajectory. The same statistic guides tree width, with held-out hit-ranking AUROCs of 0.757--0.806 across three targets. On one NVIDIA A40, using 64 common prompts and 128 generated tokens each, Qwen3-8B achieves paired median speedups of $2.042\times$ over eager Hugging Face generation and $1.806\times$ over a width-one CUDA graph at batch size one. Against the graph, speedups at batch size four are $1.443\times$, $1.441\times$ and $1.163\times$ for Qwen3-8B, Llama-3.1-8B and Qwen3-14B. Token Recycling is faster than ROM-Spec on Qwen3-8B at batch one (63.93 vs.\ 59.22 tokens/s), with the ordering reversed at batch four (129.24 vs.\ 161.95). A matched-width ablation isolates a $2.63\%$ single-sequence advantage for error-guided allocation. On full GSM8K and HumanEval the dynamic Qwen decoder obtains 91.43\% accuracy and 85.37\% pass@1, versus 90.90\% and 85.37\% for native greedy decoding.
+\end{abstract}
+
+\section{Introduction}
+Generating a token changes the input to the next decoder step. Speculative decoding shortens this serial dependency when a cheap proposal anticipates several decisions that a target model can check together \citep{leviathan2023}. Its usefulness depends on two costs. The drafter must produce candidates cheaply enough to justify running it at every verification round. The target must also evaluate a tree wide enough to contain plausible continuations without spending more on its unsuccessful branches than it saves on the accepted path.
+
+We investigate whether trajectories in a frozen target's final hidden state admit an inexpensive local transition model. A linear reconstruction map makes a useful computational trade possible. The vocabulary head can be composed with the reconstruction once, so repeated draft steps operate in reduced coordinates all the way through token scoring. There is a corresponding statistical cost. Directions carrying little average state variance can still determine the next word when two logits are close. For this reason, an energy-retention statistic alone is a poor criterion for dropping a branch.
+
+ROM-Spec estimates how much a candidate's predicted lead can erode at the full target head. A problem-level calibration yields a sufficient winner condition along a specified aligned reference trajectory. A separate empirical policy uses the error-to-margin ratio to allocate work between compact and wide verification trees. We test the two uses separately. Coverage counts assess the reference-domain statement. An ablation that reassigns widths between disjoint prompts asks whether using the current prefix to select a width helps at matched scheduled graph widths per original row-pass.
+
+The primary timing experiment pairs each ROM run with eager and width-one graph generation. We report committed tokens per original sequence slot as well as per active row. This matters empirically. A historical four-row run accepted 3.620 draft tokens per target call in aggregate but only 0.905 per original sequence slot. The operating point also changes across cohorts. On Qwen3-14B at batch four the graphed control was at parity on the earlier 32-token cohort, while the new 128-token comparison favors ROM-Spec. The two cohorts also differ in prompts, precluding attribution to horizon alone.
+
+\section{Related work}
+\paragraph{Verified proposals.}
+Blockwise parallel decoding checks several predicted positions at once \citep{blockwise}. Speculative sampling extends this idea to a distribution-preserving accept--correct rule \citep{leviathan2023}. SpecInfer shares prefix work across a tree of proposed continuations \citep{specinfer}. We adopt greedy verification on such a tree. Learned features in EAGLE, contextual selection in EAGLE-2 and hardware-aware trees in Sequoia provide precedents for the representation, routing and verification choices, respectively \citep{eagle,eagle2,sequoia}. Medusa trains auxiliary heads on a frozen model, Hydra conditions successive heads on earlier candidates, and DistillSpec aligns a drafter with its teacher \citep{medusa,hydra,distill}. Our question concerns the cost and accuracy of evolving a small continuous state before scoring candidates with the frozen head.
+
+\paragraph{Training-free and vocabulary-restricted drafting.}
+REST retrieves continuations from a corpus, whereas Token Recycling records target alternatives online and retrieves successors keyed by token identity \citep{rest,recycle}. Jacobi decoding solves for multiple positions by fixed-point iteration, and Lookahead Decoding reuses candidate $n$-grams from parallel trajectories \citep{jacobi,lookahead}. These approaches motivate a training-free comparator with the same target verifier. FR-Spec restricts draft readout to frequent tokens, and SpecVocab selects vocabulary subsets by decoding step \citep{frspec,specvocab}. We fix the shortlist within the matched representation ablation, so the relative cost of the readouts comes from their input dimensions.
+
+\paragraph{Reduced dynamics and uncertainty.}
+Snapshot POD and low-rank matrix approximation characterize the state subspace that minimizes squared reconstruction error \citep{sirovich,eckart}. Balanced POD incorporates input--output behavior into the choice of directions \citep{balanced,podfluid}. In projection-based dynamical systems, Galerkin methods project a known operator, operator inference fits dynamics from trajectories, and DEIM approximates nonlinear evaluations using selected components \citep{aubry,galerkin,opinf,deim}. ROM-Spec learns a token-conditioned transition from recorded target states and composes an affine readout exactly on the reconstruction. We use calibration scores on separate problems, following the inductive prediction and split-conformal construction \citep{confidence,lei,angelopoulos}. A learned scale can adapt an interval to observed covariates \citep{cqr}. Unlike a resampling-based predictive interval such as jackknife+ \citep{jackknife}, our order statistic requires a single fixed fit.
+
+\section{Method}
+Figure~\ref{fig:cycle} follows a single verification round from the last committed target state to the next.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/decoding_round.pdf}
+\caption{A Qwen3-8B decoding round. The drafter propagates continuous states along candidate token paths. The scheduler allocates target queries using the calibrated margin statistic. Only target-verified states feed the next round.}
+\label{fig:cycle}
+\end{figure*}
+\subsection{State coordinates and the projected vocabulary head}
+Let $h_t\in\mathbb R^d$ be the normalized target state after consuming token $u_t$, with next-token logits $Wh_t+b$. Center the $N$ fit snapshots at $\mu$ and set $S=\sigma I$ with $\sigma^2=(Nd)^{-1}\sum_t\|h_t-\mu\|_2^2$ (floored in implementation). Let $U_r$ contain the leading left singular vectors of the standardized snapshot matrix whose columns are $S^{-1}(h_t-\mu)$. We use randomized SVD \citep{halko}. Write $L$ for the diagonal matrix of fit RMS values of the retained coordinates. Encoding and reconstructing gives
+\begin{align}
+ z_t &= L^{-1}U_r^\top S^{-1}(h_t-\mu), \nonumber\\
+ \widetilde h_t&=\mu+D z_t,\qquad D=S U_r L .
+ \label{eq:coordinates}
+\end{align}
+The latent scaling cancels in the reconstruction. The remaining approximation comes from the projection $U_rU_r^\top$. In particular, directions discarded for having small variance can still change a token ranking.
+
+For any vocabulary subset $\mathcal V_s$, gathering the corresponding rows of the frozen head and distributing over the reconstruction gives
+\begin{align}
+ [W\widetilde h+b]_{\mathcal V_s}
+  &= W_{\mathcal V_s}D z+(W_{\mathcal V_s}\mu+b_{\mathcal V_s})\nonumber\\
+  &=\widetilde W_{\mathcal V_s}z+\widetilde b_{\mathcal V_s}.
+ \label{eq:main-head}
+\end{align}
+Thus $\widetilde W=WD$ is precomputed once, and an online readout of $m$ candidates uses $mr$ coefficients. This identity holds in real arithmetic for every reconstructed state, including a predicted one. Its discrepancy from target logits contains both state projection error and rollout error. For Qwen3-8B, $d=4{,}096$, $r=128$, and the full vocabulary has 151,936 rows. The basis retains 79.37\% of standardized fit-state energy. We score 8,192 shortlist rows ranked by twice the frequency of the target's fit labels plus the frequency of fit input tokens. Verification evaluates the full vocabulary.
+
+\subsection{Token-conditioned propagation}
+A verification round starts from an exact target hidden row and a known next token. For a candidate consumed token $u$, form $x=[z;e(u)]$, where $e(u)$ is a learned 64-dimensional token embedding. The transition combines an affine ridge predictor with a nonlinear residual,
+\begin{align}
+ v &= \operatorname{SiLU}(W_gx+b_g)\odot(W_vx+b_v),\\
+ F(z,u)&=Ax+c+W_ov+b_o .
+\end{align}
+The primary Qwen closure has an internal width of 512. Training begins at an encoded target row and propagates its own continuous predictions through four observed input tokens. At step $j$, a shortlist cross-entropy on the target's greedy label and a latent mean-square error with coefficient 0.15 receive weight $j^{-1/2}$. Labels outside the shortlist contribute to state supervision. The scaled archive contains 554,501 rows and 533,765 valid, potentially overlapping four-step window starts. Optimization uses 5,200 updates with 224 windows per update. These starts measure training exposure. Statistical inference below uses whole problems or prompt groups. Appendix~\ref{app:rom-details} gives the fitting details.
+
+\subsection{A directional certificate}
+At an aligned candidate node, let $a$ maximize the draft shortlist logits and let $\widehat\gamma$ be its lead over the shortlist runner-up. Evaluate the full frozen FP32 head on the archived target hidden row at the same consumed prefix. Its signed margin for the \emph{same} candidate is
+\begin{equation}
+ \delta=\ell^\star_a-\max_{j\ne a}\ell^\star_j,\qquad
+ E=\tfrac12(\widehat\gamma-\delta)_+ .
+ \label{eq:erosion}
+\end{equation}
+The maximum includes competitors outside the shortlist. For two draft logits separated by a large gap, an omitted target token can thus still produce a large measured erosion.
+
+\paragraph{Theorem 1 (directional winner condition and simultaneous coverage).}
+Fix the drafter, the positive error scale $s(\phi)$, the reference-head precision, and the rule that maps each problem to a nonempty set of eligible aligned depths $K_i$. Suppose the $n$ calibration problems and one fresh problem induce exchangeable scores. Set
+\begin{align}
+ R_i &= \max_{k\in K_i} E_{ik}/s(\phi_{ik}), \nonumber\\
+ j &= \lceil(n+1)(1-\alpha)\rceil,\quad
+ q=R_{(j)},\quad \widehat\varepsilon_k=q s(\phi_k),
+ \label{eq:main-cal}
+\end{align}
+using $+\infty$ if $j>n$. Conditional on the fixed fit, with probability at least $1-\alpha$ over calibration and a fresh problem, every eligible depth on the fresh problem satisfies $E_k\leq\widehat\varepsilon_k$. On this event, $\widehat\gamma_k>2\widehat\varepsilon_k$ implies that the proposed token uniquely maximizes the full reference logits at that depth.
+
+\emph{Proof.} From Eq.~\ref{eq:erosion}, $2E_k\geq\widehat\gamma_k-\delta_k$. Hence $\delta_k\geq\widehat\gamma_k-2\widehat\varepsilon_k>0$ on the stated event. For coverage, order the $n+1$ exchangeable problem scores, randomly breaking ties for the rank argument. The fresh score has uniform rank. A rank at most $j$ implies it is at most the $j$th calibration score, and using a weak inequality retains tied scores. The maximum within the score gives joint coverage over $K_i$ without independence across depths. \hfill$\square$
+
+We learn $s$ on 128 distinct fit problems using depth, shortlist margin, leading logit and latent magnitude. With 48 calibration problems and $\alpha=0.10$, $j=45$ and $q=36.484$ for Qwen3-8B. A lower-ranked draft choice can stay on a recorded trajectory if it consumes the recorded token. A branch that has already diverged cannot be evaluated against that trajectory. The theorem concerns the archived hidden state and full FP32 reference head. The 24-plus-24 source balance in the archived calibration split is fixed by construction. Applying the pooled rank result to a deployment population requires the stated score-exchangeability assumption; source balance alone does not imply it. Conditional success on a selected runtime node remains an empirical question. Appendix~\ref{app:cert-proof} specifies the alignment and eligibility rules.
+
+\subsection{Allocating and verifying physical queries}
+The compiled drafter expands a candidate pool through six speculative depths with up to eight live lanes and fanout eight. A learned router estimates probabilities for the top draft candidate, the second, and the remaining outcomes. The last category's mass is distributed among remaining shortlist entries using draft logits. Each retained nonroot node contributes one matched token if reached by the target. Given true path probabilities and equal per-node cost, the expected matched length equals the sum of the probabilities of retained nodes. Sorting by estimated path probability with ancestors first at ties produces a prefix-closed budgeted tree.
+
+The deployed policy uses the strict winner test to suppress alternatives and a looser empirical threshold to stop growing descendants of low-confidence nodes. For Qwen the latter threshold is $\widehat\varepsilon/\widehat\gamma>24$, with the leading path protected during the first four depths. The current candidate remains available for verification. To see when a ratio ordering helps, consider two equal-cost extensions with the same value upon a match and conditional hit probabilities $p_1,p_2$. Swapping a retained extension 2 for an omitted extension 1 changes expected accepted value by $(p_1-p_2)$ times that common value. If the hit probability decreases with the ratio, this exchange argument favors the lower ratio. Unequal continuation values and the shared GPU cost of a batch need additional information. The held-out curve measures the association between ratio and agreement on archived positions. A matched-width online control tests whether the scheduling policy exploits that association. Neither the exchange argument nor Theorem~1 identifies the numerical cutoff 24. For each row let $f$ be the fraction of finite live checks flagged for tail pruning after protection and remaining-width checks, $n_C$ the number of retained nonroot nodes at cap $C$, and $p_j$ their estimated path probabilities. Define
+\begin{equation}
+ G(C)=\frac{1+\sum_{j=1}^{n_C}p_j}{1+0.006\,n_C}.
+\end{equation}
+The system selects cap 16 when $f\geq0.15$ and $G(16)\geq G(28)$, otherwise cap 28. The cap includes the known anchor. When fewer nodes survive, the runtime may replay a smaller precompiled width. The constant models marginal query cost and the threshold 24 is a scheduling choice. Only the strict ratio below one half, on the coverage event, certifies a winner.
+
+The target verifies packed nodes with ancestor-only attention and position IDs determined by logical depth. Starting at the root, it follows matching child edges and supplies a correction or a leaf bonus. Only consumed KV entries are copied into the committed cache. Under exact arithmetic, identical prefix states and a consistent tie rule, induction recovers serial greedy decoding for any proposed tree. In BF16, different query shapes can change the ordering of nearby logits. The task evaluation therefore scores the responses actually generated. CUDA graphs replay the target backbone at preallocated widths. The vocabulary head, token selection, staging and commitment remain in the timed path.
+
+\section{Experimental design}
+\paragraph{Target models and data.}
+We use frozen Qwen3-8B, Llama-3.1-8B-Instruct and Qwen3-14B \citep{qwen3,llama3} on a single NVIDIA A40 with BF16 target computation and SDPA attention. The main Qwen state bank uses GSM8K training questions and MBPP code problems \citep{mbpp} split by problem. The expanded bank adds 2,400 GSM8K training questions and 2,400 Python standard-library excerpts, mixing reference continuations with greedy continuations generated by the frozen target. Transfer models use their own fitted drafters and certificates. The Llama tail threshold is 160. Hyperparameters for the compact-versus-wide selection rule are transferred from Qwen.
+
+\paragraph{Primary endpoint and controls.}
+We freeze a common panel of 32 GSM8K test questions and 32 HumanEval prompts before timing. Within each task we order eligible IDs by a seeded hash after excluding the previous timing panel and matching calibration texts. All policies generate exactly 128 tokens per prompt with EOS stopping disabled. Thus the endpoint measures sustained fixed-horizon greedy generation, including prefill. The panel gives 64 paired groups at $B=1$ and 16 intact groups at $B=4$. Public Hugging Face eager generation uses the default dynamic cache. The public graph arm replays a width-one target backbone using a 640-position static cache, with the output head, token selection and Python generation loop still timed. ROM-Spec uses the same frozen target and verifies a multi-query tree. Within a task the three arms run in a rotating counterbalanced order after warm-up. Compilation, graph capture and weight loading precede timing. We report groupwise median speedup, IQR, and a 95\% interval obtained by resampling intact groups within each task. Median throughput and paired median speedup are distinct estimands. Appendix~\ref{app:timing} retains the shorter 32-token public and shared-loop cohorts for comparison.
+
+\paragraph{External proposal mechanisms.}
+We implement a cap-matched version of Token Recycling \citep{recycle}. Each vocabulary row stores its three most recently observed successor \emph{candidates}, namely the three highest target logits at the most recent occurrence of the row's token. A breadth-first walk expands a fixed imbalanced tree with up to six speculative depths and 28 total query slots. Rejected as well as accepted target queries update the adjacency table. We empty it at the start of each measured batch-size sweep, retain it between groups in the frozen order, and share it across batch lanes. Its throughput therefore depends in part on the repetitions in that stream.
+
+For Qwen3-8B we also fit a full-width residual drafter in the spirit of auxiliary-head and shortlist methods \citep{medusa,frspec}. Dense-4096 evolves all 4,096 features and scores the same 8,192 output IDs. A 32-unit residual MLP has 270,368 trainable parameters, close to the production ROM's 263,296-parameter \emph{closure}. The ROM additionally trains its token lookup, while Dense-4096 reuses frozen target embedding channels. The original scaled shards store projected states. We replay the recorded token histories in their original padded batches and take the frozen target's full BF16 activations. Re-encoding reproduced all 66,899,968 stored FP16 coordinates and all 522,656 greedy labels of the expanded shards. The discarded coordinates have no archival fingerprint. The dense fit used every one of the 533,765 eligible four-step starts before resampling, across 5,200 updates in total. The comparison holds data, horizon and shortlist fixed while permitting each representation its own input map. We count incremental persistent storage of the configurations actually timed, including host adjacency or policy metadata and device drafter tensors. GPU allocator peaks also include the shared target and graph arenas and are recorded separately. The comparison with this implementation does not measure the performance of the authors' released Medusa or FR-Spec systems.
+
+Let $M$ count matched draft edges, $V$ post-prefill target verification calls, and $U$ tokens actually committed by these calls. For batch size $B$, we pool counts before division and report
+\begin{equation}
+ a=\frac{M}{BV},\qquad \tau=1+a,\qquad u=\frac{U}{BV}.
+\end{equation}
+Here $BV$ counts original batch slots, including completed rows. In the fixed-length timing protocol each active row leaves room for one target-supplied token, giving $U-M$ active row-passes. Consequently $M/(U-M)$ answers a different question about progress while a row is active. Within group $g$, define $u_g=U_g/(BV_g)$. For fixed $H>1$, the calls after prefill commit $U_g=B(H-1)$ tokens. Hence $V_g=(H-1)/u_g$. If $\bar c_R$ and $\bar c_N$ are the mean costs of a ROM round and a single-token native step on one group, its end-to-end speedup is
+\begin{equation}
+ \frac{t_{\rm pre,N}+(H-1)\bar c_N}
+      {t_{\rm pre,R}+(H-1)\bar c_R/u_g}.
+ \label{eq:round-cost}
+\end{equation}
+Here each prefill term absorbs all timed work outside the decode rounds, and each round includes all work between successive commits. With equal prefill costs the break-even condition is $\bar c_R/\bar c_N<u_g$. This is why we measure $u$ and paired elapsed time together.
+
+Task scoring uses greedy nonthinking prompts, EOS termination, a 1,024-token ceiling and B=16. GSM8K uses exact numerical equality on the prescribed final-answer marker \citep{gsm}. HumanEval measures pass@1 on the official test programs \citep{humaneval}.
+
+\section{Results}
+\input{upgrade_timing}
+\paragraph{Long-horizon paired timing.}
+For Qwen3-8B at $B=1$, the median throughput is 59.22 tokens/s for ROM-Spec, 29.01 for eager, and 32.78 for graph generation (Table~\ref{tab:longhorizon}). Paired median speedups are $2.042\times$ (95\% interval 1.969--2.178) and $1.806\times$ (1.736--1.924). At $B=4$, batching lifts aggregate ROM throughput to 161.95 tokens/s, but also lifts the two controls to 103.75 and 111.66. The corresponding speedups are $1.569\times$ and $1.443\times$. These values include target prefill on the same prompts.
+
+The Llama-3.1-8B graph comparison gives $1.912\times$ at $B=1$ and $1.441\times$ at $B=4$. At $B=4$ its eager control is slightly faster in absolute median throughput than its graph control. Qwen3-14B obtains $1.437\times$ over eager and $1.433\times$ over graph at $B=1$. At $B=4$, the tree reaches 80.95 tokens/s against 69.73 tokens/s for native graph generation. The paired gain is $1.163\times$ (95\% interval 1.046--1.228), with 1.368 realized commits per scheduled slot. On the earlier 16-prompt, 32-token cohort the analogous graph ratio was $0.999\times$. Prompt mix, horizon and cache capacity changed together.
+
+Exact sequence agreement depends on the native control too. At $B=1$ the two native Qwen arms agree on 31/64 entire continuations, and ROM agrees with the graphed native arm on 30/64. All three agree on the first emitted token for every prompt. At $B=4$ the two native arms agree on 64/64 sequences, and ROM agrees with the graph on 36/64. These are descriptive comparisons of 128-token sequences; the independently scored questions below address downstream quality.
+
+
+\input{upgrade_external}
+\paragraph{External drafters change the comparison.}
+At $B=1$ on Qwen3-8B, Token Recycling reaches 63.93 tokens/s and $1.955\times$ its own native graph control, ahead of ROM-Spec (59.22 tokens/s). Dense-4096 gives 54.23 tokens/s and $1.657\times$ its graph control. At $B=4$ the ordering changes: ROM-Spec reaches 161.95, Dense-4096 153.25 and Token Recycling 129.24 aggregate tokens/s (Table~\ref{tab:upgrade-external}). Each block includes a fresh graph control. Pairing by prompt group, the median ratio of graph-normalized speedups for ROM relative to recycling changes from 0.920 (95\% interval 0.870--0.963) at $B=1$ to 1.244 (1.221--1.272) at $B=4$. Relative to Dense-4096 it is 1.103 (1.078--1.134) and 1.074 (1.047--1.103), respectively. Appendix~\ref{app:long-external} gives the within-task intervals and order-dependent state protocol.
+
+\paragraph{Why the acceptance denominator matters.}
+In the earlier Qwen B=4 fixed-cap run, $1{,}028$ matched edges across 284 target calls give 3.620 matches per \emph{batch}. Per original sequence slot the result is 0.905, with nominal $\tau=1.905$ and 1.775 tokens actually committed per slot. The Llama confirmation run similarly gives 4,046 matches over 1,192 calls, or 0.849 per slot, nominal $\tau=1.849$ and 1.691 observed commits. Restricting attention to active row-passes gives 1.040 and 1.007 accepted drafts, respectively. These are historical fixed-cap policies. Appendix~\ref{app:accounting} gives the corresponding denominators and counters for all three models.
+
+\input{upgrade_reliability}
+
+\paragraph{Coverage on a whole problem.}
+Qwen3-8B's bound covers every eligible depth on 47/48 held-out problems (287/288 positions). On Llama it covers 45/48 problems, and on Qwen3-14B only 37/48. The latter result shows why marginal ranking performance and realized simultaneous coverage must both be reported. On the 14B model a ranking AUROC of 0.757 coexists with 37/48 covered problems under that model's own fitted scale.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/allocation_contrasts.pdf}
+\caption{Dynamic allocation on Qwen3-8B relative to each control. Markers show paired geometric mean speedup and bars give 95\% within-task bootstrap intervals. Width replay most closely matches scheduled graph slots per original row-pass.}
+\label{fig:contrasts}
+\end{figure}
+\paragraph{Does the error signal improve tree allocation?}
+On a separate, identical set of 64 task prompts at both batch sizes, we compared the dynamic policy with a fixed cap of 28 and an uncertified anchor-hash schedule targeting roughly 20.35 queries. At B=1 the three policies scheduled 20.184, 26.842 and 19.539 physical slots per sequence-pass, respectively, and accepted 1.168, 1.217 and 1.138 drafts. Reducing query width relative to fixed 28 did not improve throughput ($0.9943\times$, paired 95\% interval 0.9752--1.0194). At B=4 the dynamic policy scheduled 24.726 slots and the hash schedule 20.145. A single wide row can determine the width of a whole batch.
+
+To match scheduled graph slots per original row-pass at each batch size, we swapped actual dynamic width histograms between disjoint 16-prompt folds within each task. The control used the same learned rank router, disabled both error-based operations, and padded to its donor width. Dynamic and replay differed in scheduled slots by 0.06\% at B=1 and 0.08\% at B=4. The paired B=1 difference in accepted drafts was $+0.0599$ per original row-pass (95\% interval $+0.0089$ to $+0.1221$), with a $1.0263\times$ speedup (1.0039--1.0552). At B=4 the difference was $-0.0205$ ($-0.0464$ to $+0.0040$). The speed ratio was $0.9911\times$ (0.9777--1.0046). Bootstrap resampling \citep{efron} preserves paired times and complete batch groups. These ratios are geometric means of paired speed ratios with within-task prompt-group bootstrap intervals. Figure~\ref{fig:contrasts} shows how the conclusion depends on the comparator. Matching scheduled width per row-pass resolves a modest benefit only in the single-sequence setting. The number of passes and live queries remain outcomes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pod_dense.pdf}
+\caption{POD and full-width readouts at matched trainable size on the 64-prompt, four-draft chain ablation. Acceptance counts matched drafts per active sequence-pass. Latency isolates the bias-inclusive readout at the indicated precision on the A40. Both heads score the same 8,192 vocabulary entries.}
+\label{fig:main-dense}
+\end{figure*}
+\paragraph{Does a reduced state help at matched trainable size?}
+We refitted two four-draft chain models on the same 31,461 one-step transitions from 384 training problems with exact full-width states. The comparison holds the token input, shortlist, optimizer, training draws and update count fixed. A residual MLP operates either on 128 POD coordinates with a 702-unit hidden layer or on 4,096 standardized state coordinates with a 32-unit hidden layer. The two configurations have 270,398 and 270,368 trainable parameters. Changes in state dimension and available hidden width are both part of this fixed-budget comparison.
+
+On the same 64 prompts used for tree allocation (Fig.~\ref{fig:main-dense}), POD increases accepted drafts per active row-pass from 0.1416 to 0.1730 at B=1 and from 0.1454 to 0.1831 at B=4. The paired intervals for the gains are 0.0146--0.0487 and 0.0183--0.0588. The FP32 shortlist matrix occupies 4 MiB for POD and 128 MiB for the full-width state. POD additionally stores a 2 MiB basis. Bias-inclusive readout latency on A40 falls from 201.32 to 17.41 microseconds at B=1 and from 233.22 to 14.53 at B=4. Given a shared full-head reference costing 1.950 seconds, auxiliary CPU calibration takes 4.395 ms for POD and 67.680 ms for dense. The measured POD preparation stage costs 2.788 seconds. These costs have different amortization horizons. End-to-end production speed cannot be obtained by multiplying a head-only speedup by a draft acceptance factor.
+
+\begin{table}[t]
+\caption{Full Qwen3-8B task outcomes at B=16. Gains and losses count paired task outcomes relative to native generation.}
+\label{tab:quality}
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+Task & Policy & Passed & Gain/loss\\
+\midrule
+GSM8K & Native & 1199/1319 & ---\\
+ & Fixed 28 & 1210/1319 & 23/12\\
+ & Dynamic & 1206/1319 & 21/14\\
+HumanEval & Native & 140/164 & ---\\
+ & Fixed 28 & 140/164 & 0/0\\
+ & Dynamic & 140/164 & 1/1\\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Task quality and sequence agreement.}
+The dynamic Qwen decoder solves seven more GSM8K problems in aggregate and the same number of HumanEval problems as the frozen native decoder (Table~\ref{tab:quality}). Only 585/1,319 GSM8K completions and 140/164 HumanEval completions are token-identical. The conservative paired 95\% intervals on score differences are $[-0.97,+2.02]$ and $[-3.82,+3.82]$ percentage points. The finite-benchmark result is an observed absence of score degradation. Appendix~\ref{app:quality} constructs these bounds from exact binomial intervals for each direction of discordance \citep{clopper}. A population noninferiority margin was not specified prospectively.
+
+\FloatBarrier
+\section{Discussion and limitations}
+The strongest evidence concerns the cost of reading out a reduced state and the utility of scheduling at B=1. A 32-fold reduction in shortlist matrix coefficients translates into an 11.56- to 16.06-fold reduction in measured FP32 readout time. Conversely, a substantial reduction in tree width need not improve end-to-end speed when it removes accepted edges. Both effects bear directly on the design of feature-space drafters. Computing an inexpensive score is valuable only when the resulting proposals repay their verification cost.
+
+Total memory changes the interpretation of the head microbenchmark. The timed Qwen ROM retains the projected full vocabulary head as well as its learned embedding lookup, and uses approximately 115 MiB of extra persistent storage. The actual Dense-4096 drafter uses approximately 65 MiB and shares embedding storage with the target. Recycling uses less than 2 MiB of host state and requires no offline fit. On this Qwen cohort it is both faster and smaller than ROM at $B=1$. At $B=4$, the greater ROM throughput comes with higher storage. Llama-3.1-8B shows the same change in ordering: its median graph-normalized ROM-to-recycling ratio is 0.905 at $B=1$ and 1.214 at $B=4$. For Qwen3-14B the ratios are 0.727 and 0.959. The $B=4$ interval of [0.9201, 1.0002] includes parity despite the larger ROM storage. Thus a cheaper projection at a fixed shortlist is compatible with a more expensive deployed drafter. Offline preparation has a separate accounting: reconstructing hidden trajectories, training a transition, and setting a certificate threshold are different operations, with different opportunities for reuse.
+
+Iteration-level scheduling in Orca, KV memory management in PagedAttention, and IO-aware attention kernels change which costs a serving system can amortize \citep{orca,paged,flash}. Our fixed-group endpoint excludes request arrival, eviction and continuous batching. The study uses one accelerator, two prompt domains and greedy decoding. The primary timing panel fixes the output horizon, the short-chain representation ablation uses fewer trajectories than the production fit, and certificate coverage concerns archived aligned activations. Query width, kernel choice and masking can affect BF16 decisions. Full quality evaluation applies to Qwen3-8B under the stated scoring protocol. Serving stacks with continuous batching and independently optimized drafters require their own measurements. Our external results concern the specified shared-verifier implementations.
+
+\section{Conclusion}
+A frozen target's hidden states support an inexpensive reduced-coordinate drafter, and its projected head is substantially cheaper to evaluate at a matched candidate vocabulary. Target verification turns this approximation into useful single-sequence throughput on an A40. The matched-width experiment identifies a smaller, separately measurable contribution from error-guided allocation. Token Recycling gives the strongest single-sequence throughput on all three targets. At batch four ROM leads the external comparisons for both 8B models; a separate width-matched Qwen ablation finds little measurable gain from the particular width selector in that setting. An end-to-end advantage over native generation can therefore coexist with a weak marginal effect for an individual scheduling choice.
+
+\clearpage
+\section*{Impact Statement}
+Reducing inference time can lower the cost of access to language models. The same improvement can also increase the volume of inaccurate or harmful content generated with a fixed compute budget. Changes in a few greedy decisions can alter individual answers even when aggregate benchmark scores agree, which matters in applications requiring repeatable outputs. We measure latency and task outcomes. Energy consumption and downstream deployment effects remain unmeasured.
+
+\section*{AI Disclosure Statement}
+Generative AI coding agents assisted with developing the reduced-state formulation and its error analysis, implementing and debugging benchmark code, operating experiments, constructing and auditing tables and figures, interpreting results, and drafting this manuscript. Reported numerical values come from measured model runs. Checks included prompt-identity and graph-replay verification, recomputation from per-pair counters, and comparison of artifact hashes. Frozen target models also generated a subset of the training trajectories as described above. Downstream scores used numerical answer matching and executable tests.
+
+\bibliographystyle{icml2027}
+\bibliography{references}
+
+\clearpage
+\appendix
+\onecolumn
+\input{appendix_methods}
+\section{Long-horizon and external-baseline protocols}
+\label{app:long-external}
+\input{upgrade_timing_details}
+\input{upgrade_external_appendix}
+\input{appendix_results}
+\end{document}
